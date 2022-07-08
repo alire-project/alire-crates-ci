@@ -1,0 +1,69 @@
+Test ran at 2026-12-12 12:38:41.120393+00:00
+
+SOLUTION:
+blake2b=0.1.2: BLAKE2b (RFC 7693) in SPARK, proven against a tested specification
+Origin: commit fec91ab72758a7c5d1d06450f78615c793352440 from https://github.com/m-doughty/blake2b.git
+Properties:
+   Author: Matt Doughty
+   Build Switches: 
+   Description: BLAKE2b (RFC 7693) in SPARK, proven against a tested specification
+   License: BSD-3-Clause
+   Maintainer: Matt Doughty <matt@apogee.guru>
+   Maintainers_Logins: m-doughty
+   Name: blake2b
+   Tag: spark
+   Tag: blake2b
+   Tag: blake2
+   Tag: hash
+   Tag: crypto
+   Tag: proof
+   Version: 0.1.2
+   Website: https://github.com/m-doughty/blake2b
+
+
+LOG:
+[alr test] Testing blake2b=0.1.2
+[alr test] Spawning retrieval for remote crate: alr -d -n get blake2b=0.1.2
+Note: Deploying blake2b=0.1.2...
+
+blake2b=0.1.2 successfully retrieved.
+There are no dependencies.
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building blake2b=0.1.2/blake2b.gpr...
+Setup
+   [mkdir]        object directory for project Blake2b
+   [mkdir]        library directory for project Blake2b
+Compile
+   [Ada]          blake2b_config.ads
+   [Ada]          blake2b.ads
+   [Ada]          blake2b-streaming-theory.adb
+   [Ada]          blake2b-hashing.adb
+   [Ada]          blake2b-spec.ads
+gcc: error: unrecognized command-line option '-finline-stringops'
+blake2b-spec.ads:169:06: error: expression function must be enclosed in parentheses
+blake2b-spec.ads:169:06: error: expression function must be enclosed in parentheses
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+
+   compilation of blake2b-hashing.adb failed
+   compilation of blake2b-streaming-theory.adb failed
+   compilation of blake2b-spec.ads failed
+
+gprbuild: *** compilation phase failed
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/Users/runner/work/alire-crates-ci/alire-crates-ci/test/60c8ff3b-21ef-4de7-8d5d-03077f5a4de0/blake2b_0.1.2_fec91ab7/blake2b.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/Users/runner/work/alire-crates-ci/alire-crates-ci/test/60c8ff3b-21ef-4de7-8d5d-03077f5a4de0/blake2b_0.1.2_fec91ab7/blake2b.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: ALIRE.CHECKED_ERROR
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/Users/runner/work/alire-crates-ci/alire-crates-ci/test/60c8ff3b-21ef-4de7-8d5d-03077f5a4de0/blake2b_0.1.2_fec91ab7/blake2b.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+Load address: 0x102f84000
+Call stack traceback locations:
+0x103c900cc 0x103c9012c 0x1039e466c 0x103629568 0x1038ae594 0x1038af4f4 0x1037ed33c 0x1037ebb08 0x10380f78c 0x10386f56c 0x10386e99c 0x10380f868 0x10380f950 0x1037ec00c 0x1037ec174 0x102ff5730 0x102ff5070 0x102ff51e4 0x103092b38 0x10309dc78 0x102f869f8 0x102f8ba2c
+
+stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+stderr: alire-roots.adb:202
+stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+Load address: 0x102f84000
+Call stack traceback locations:
+0x103c900cc 0x103c9012c 0x1037ed640 0x1037ebb08 0x10380f78c 0x10386f56c 0x10386e99c 0x10380f868 0x10380f950 0x1037ec00c 0x1037ec174 0x102ff5730 0x102ff5070 0x102ff51e4 0x103092b38 0x10309dc78 0x102f869f8 0x102f8ba2c
+
+ERROR: Compilation failed.
