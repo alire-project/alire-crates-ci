@@ -1,0 +1,138 @@
+Test ran at 2026-12-08 01:17:13.995341+00:00
+
+SOLUTION:
+matreshka_amf_uml=21.0.0: Unified Modeling Language support for AMF
+Origin: commit 2d78ddd950f19e9806ff6e81b14b12b35385e7fe from https://github.com/reznikmm/matreshka-alire
+Properties:
+   Author: Vadim Godunko
+   Description: Unified Modeling Language support for AMF
+   License: BSD-3-Clause
+   Maintainer: Vadim Godunko <vgodunko@gmail.com>
+   Maintainer: Maxim Reznik <reznikmm@gmail.com>
+   Maintainers_Logins: godunko
+   Maintainers_Logins: reznikmm
+   Name: matreshka_amf_uml
+   Project_File: build_matreshka_amf_uml.gpr
+   Tag: uml
+   Tag: meta
+   Tag: diagram
+   Version: 21.0.0
+   Website: https://github.com/godunko/matreshka
+Dependencies (direct):
+   matreshka_amf_dd21.0.0
+   matreshka_league21.0.0
+Dependencies (solution):
+   gnat=14.3.0 (gnat_external)
+   make=4.4.1
+   matreshka_amf=21.0.0
+   matreshka_amf_dd=21.0.0
+   matreshka_league=21.0.0
+   matreshka_xml=21.0.0
+Dependencies (graph):
+   matreshka_amf=21.0.0     --> matreshka_league=21.0.0 (21.0.0)
+   matreshka_amf=21.0.0     --> matreshka_xml=21.0.0 (21.0.0)
+   matreshka_amf_dd=21.0.0  --> matreshka_amf=21.0.0 (21.0.0)
+   matreshka_amf_dd=21.0.0  --> matreshka_league=21.0.0 (21.0.0)
+   matreshka_amf_uml=21.0.0 --> matreshka_amf_dd=21.0.0 (21.0.0)
+   matreshka_amf_uml=21.0.0 --> matreshka_league=21.0.0 (21.0.0)
+   matreshka_league=21.0.0  --> gnat=14.3.0 (gnat_external) (<16)
+   matreshka_league=21.0.0  --> make=4.4.1 (*)
+   matreshka_xml=21.0.0     --> matreshka_league=21.0.0 (21.0.0)
+
+
+LOG:
+[alr test] Testing matreshka_amf_uml=21.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get matreshka_amf_uml=21.0.0
+Note: Deploying matreshka_amf_uml=21.0.0...
+Note: Deploying matreshka_amf=21.0.0...
+Note: Deploying matreshka_amf_dd=21.0.0...
+
+matreshka_amf_uml=21.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat             14.3.0 (new,gnat_external,indirect,executable in path)
+   +b make             4.4.1  (new,indirect,system package)
+   +  matreshka_amf    21.0.0 (new,indirect)
+   +  matreshka_amf_dd 21.0.0 (new)
+   +  matreshka_league 21.0.0 (new)
+   +  matreshka_xml    21.0.0 (new,indirect)
+   
+   i  The solution requires a toolchain that is
+      not yet installed. Accepting the solution
+      will download and install this toolchain.
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building matreshka_amf_uml=21.0.0/build_matreshka_amf_uml.gpr...
+kb: info: can't find a toolchain for the following configuration: language 'Ada', target 'x86_64-linux', default runtime
+kb: info: can't find a toolchain for the following configuration: language 'Ada', target 'x86_64-linux', default runtime
+Setup
+   [mkdir]        object directory for project Matreshka_AMF
+   [mkdir]        object directory for project Matreshka_AMF_DD
+   [mkdir]        object directory for project Matreshka_AMF_UML
+matreshka_amf_uml.gpr:65:25: warning: libraries are not supported on this platform
+matreshka_league.gpr:61:25: warning: libraries are not supported on this platform
+matreshka_amf.gpr:65:25: warning: libraries are not supported on this platform
+matreshka_xml.gpr:66:25: warning: libraries are not supported on this platform
+matreshka_amf_dd.gpr:64:25: warning: libraries are not supported on this platform
+matreshka_amf_dd.gpr:49:17: no compiler for language "Ada", cannot compile "amf-internals-factories-dg_factories.ads"
+gprbuild: *** compilation phase failed
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/home/runner/work/alire-crates-ci/alire-crates-ci/test/138c486f-9647-4c19-9a6c-8787f1f68c51/matreshka_amf_uml_21.0.0_2d78ddd9/build_matreshka_amf_uml.gpr", "-cargs:Ada", "-gnatwn"] exited with code 7
+ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/home/runner/work/alire-crates-ci/alire-crates-ci/test/138c486f-9647-4c19-9a6c-8787f1f68c51/matreshka_amf_uml_21.0.0_2d78ddd9/build_matreshka_amf_uml.gpr", "-cargs:Ada", "-gnatwn"] exited with code 7
+stderr: ALIRE.CHECKED_ERROR
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/home/runner/work/alire-crates-ci/alire-crates-ci/test/138c486f-9647-4c19-9a6c-8787f1f68c51/matreshka_amf_uml_21.0.0_2d78ddd9/build_matreshka_amf_uml.gpr", "-cargs:Ada", "-gnatwn"] exited with code 7
+stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+[/usr/bin/alr]
+0xe75bc6 Alire.Raise_Checked_Error at alire.adb:284
+0xac1a54 Alire.Os_Lib.Subprocess.Checked_Spawn at alire-os_lib-subprocess.adb:111
+0xd40276 Alire.Spawn.Command at alire-spawn.adb:22
+0xd412ee Alire.Spawn.Gprbuild at alire-spawn.adb:68
+0xc748cb Alire.Roots.Build at alire-roots.adb:189
+0xc7301a Alire.Roots.Build at alire-roots.adb:255
+0xc9832b Alire.Roots.Traverse at alire-roots.adb:2143
+0xcfee85 Alire.Solutions.Traverse.Visit at alire-solutions.adb:1472
+0xcfdfcc Alire.Solutions.Traverse at alire-solutions.adb:1555
+0xc9841e Alire.Roots.Traverse at alire-roots.adb:2147
+0xc984dd Alire.Roots.Traverse at alire-roots.adb:2127
+0xc7359b Alire.Roots.Build at alire-roots.adb:286
+0xc736d7 Alire.Roots.Build at alire-roots.adb:114
+0x49aa0d Alr.Commands.Build.Execute at alr-commands-build.adb:145
+0x49a36d Alr.Commands.Build.Execute at alr-commands-build.adb:113
+0x49a51f Alr.Commands.Build.Execute at alr-commands-build.adb:54
+0x53bbcc Alr.Commands.Sub_Cmd.Execute at clic-subcommand-instance.adb:749
+0x5472be Alr.Commands.Execute at alr-commands.adb:632
+0x43d48a Alr.Main at alr-main.adb:13
+0x4403a3 Main at b__alr-main.adb:2445
+[/usr/lib/x86_64-linux-gnu/libc.so.6]
+0x739c3148b5ff
+0x739c3148b716
+[/usr/bin/alr]
+0x43d323 _start at ???
+0xfffffffffffffffe
+
+stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+stderr: alire-roots.adb:202
+stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+[/usr/bin/alr]
+0xc74cc7 Alire.Roots.Build at alire-roots.adb:202
+0xc7301a Alire.Roots.Build at alire-roots.adb:255
+0xc9832b Alire.Roots.Traverse at alire-roots.adb:2143
+0xcfee85 Alire.Solutions.Traverse.Visit at alire-solutions.adb:1472
+0xcfdfcc Alire.Solutions.Traverse at alire-solutions.adb:1555
+0xc9841e Alire.Roots.Traverse at alire-roots.adb:2147
+0xc984dd Alire.Roots.Traverse at alire-roots.adb:2127
+0xc7359b Alire.Roots.Build at alire-roots.adb:286
+0xc736d7 Alire.Roots.Build at alire-roots.adb:114
+0x49aa0d Alr.Commands.Build.Execute at alr-commands-build.adb:145
+0x49a36d Alr.Commands.Build.Execute at alr-commands-build.adb:113
+0x49a51f Alr.Commands.Build.Execute at alr-commands-build.adb:54
+0x53bbcc Alr.Commands.Sub_Cmd.Execute at clic-subcommand-instance.adb:749
+0x5472be Alr.Commands.Execute at alr-commands.adb:632
+0x43d48a Alr.Main at alr-main.adb:13
+0x4403a3 Main at b__alr-main.adb:2445
+[/usr/lib/x86_64-linux-gnu/libc.so.6]
+0x739c3148b5ff
+0x739c3148b716
+[/usr/bin/alr]
+0x43d323 _start at ???
+0xfffffffffffffffe
+
+ERROR: Compilation failed.
