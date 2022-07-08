@@ -1,0 +1,62 @@
+Test ran at 2027-01-01 00:59:19.546834+00:00
+
+SOLUTION:
+shall=0.1.0: Proven building blocks for 'shall' requirements in control software
+Origin: commit 87f4ec00d536972cb34d2d690d9a59626d92000c from https://github.com/PureStateLabs/shall.git
+Properties:
+   Author: Pure State Labs, Inc.
+   Configuration: no modifiers
+   Description: Proven building blocks for 'shall' requirements in control software
+   License: Apache-2.0 WITH LLVM-exception
+   Long_Description: Ada/SPARK packages for "shall" sentences like these ones:
+
+"If electrical power at a panoramic irradiator is lost for longer than 10 seconds, the sources must automatically return to the shielded position." (10 CFR 36.37)
+
+"All alerters shall provide an audio alarm upon expiration of the timing cycle interval. An alerter on a locomotive that is placed in service for the first time on or after June 10, 2013, shall display a visual indication to the operator at least five seconds prior to an audio alarm." (49 CFR 229.140)
+
+"Visually annunciate until the alarm is manually acknowledged and the alarm condition is cleared; Audibly annunciate until manually acknowledged; Not prevent annunciation of subsequent alarms because of previous alarm acknowledgement" (46 CFR 62.25-20)
+
+There is one small package for each: Holds, Deadlines, Heartbeats, Alarms, Levels, Interlocks, Cycling, Voting, Rotation and Slew. All of it is proven with GNATprove 16.2.0. No heap, no exceptions, and you pass the time in. Not certified, and not run on real equipment.
+
+   Maintainer: Pure State Labs, Inc. <info@purestatelabs.com>
+   Maintainers_Logins: PureStateLabs
+   Name: shall
+   Tag: spark
+   Tag: embedded
+   Tag: requirements
+   Tag: safety
+   Tag: monitoring
+   Tag: debounce
+   Tag: watchdog
+   Tag: plc
+   Tag: control
+   Version: 0.1.0
+   Website: https://github.com/PureStateLabs/shall
+
+
+LOG:
+[alr test] Testing shall=0.1.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get shall=0.1.0
+Note: Deploying shall=0.1.0...
+
+shall=0.1.0 successfully retrieved.
+There are no dependencies.
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building shall=0.1.0/shall.gpr...
+"obj\static" created
+"lib\static" created
+[Ada Compile]     shall-alarms.adb
+[Ada Compile]     shall-cycling.adb
+[Ada Compile]     shall-deadlines.adb
+[Ada Compile]     shall-heartbeats.adb
+[Ada Compile]     shall-holds.adb
+[Ada Compile]     shall-interlocks.adb
+[Ada Compile]     shall-levels.ads
+[Ada Compile]     shall-rotation.adb
+[Ada Compile]     shall-slew.adb
+[Ada Compile]     shall-voting.adb
+[Ada Compile]     shall.ads
+[Archive]         libshall.a
+Success: Build finished successfully in 1.30 seconds.
+Found declared GPR file: shall.gpr
+[alr test] Test completed SUCCESSFULLY

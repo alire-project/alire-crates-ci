@@ -1,0 +1,747 @@
+badge: false
+crate: rand
+creation_timestamp: 1770858244.9744878
+distro: mingw64_nt-10.0-26100
+duration: 8.187000000000126
+gnat: 11.2.4
+last_attempt: 2026-12-01 12:56:12.162435+00:00
+log:
+- 'Test ran at 2026-12-01 12:56:12.162435+00:00
+
+
+  '
+- 'SOLUTION:
+
+  '
+- 'rand=0.1.0: Random number generation toolkit
+
+  '
+- 'Origin: commit 6d1af921227f1e7e0d61bf3cee431af701b99508 from https://github.com/AldanTanneo/rand-ada.git
+
+  '
+- 'Properties:
+
+  '
+- "   Author: C\xE9sar SAGAERT\n"
+- "   Build Switches: \n"
+- '   Description: Random number generation toolkit
+
+  '
+- '   License: Apache-2.0 WITH LLVM-exception
+
+  '
+- '   Long_Description: # Random number generation toolkit for Ada
+
+  '
+- '
+
+  '
+- 'Design principles mostly inspired by the [rand](https://github.com/rust-random/rand)
+  Rust crate.
+
+  '
+- '
+
+  '
+- 'The project is split into several subcrates. `rand_core`, `rand_chacha`, `rand_xoshiro256`
+  and `rand_distributions` can be used on embedded; However, `rand_sys` (and its dependent
+  `rand`, the main crate) pull entropy from system sources, using the [`system_random`](https://alire.ada.dev/crates/system_random)
+  Alire crate.
+
+  '
+- '
+
+  '
+- '## Usage examples
+
+  '
+- '
+
+  '
+- 'Get a thread local instance of a secure Random Number Generator (RNG), seeded with
+  system entropy:
+
+  '
+- '
+
+  '
+- '```ada
+
+  '
+- 'with Rand;
+
+  '
+- 'R : Rand.Rng := Rand.Thread_Rng;
+
+  '
+- '--  alternatively:
+
+  '
+- 'R : Rand.Rng := Rand.Small_Rng;
+
+  '
+- '   --  a fast, unsecure RNG seeded with system entropy
+
+  '
+- 'R : Rand.Rng := Rand.Sys.Get;
+
+  '
+- '   --  RNG based on system randomness sources
+
+  '
+- '   --  (OS-dependent)
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- 'Use convenience methods on the RNG to generate basic types:
+
+  '
+- '
+
+  '
+- '```ada
+
+  '
+- 'V1 : Float := R.Gen;        --  a float in the range [0, 1)
+
+  '
+- 'V2 : Long_Integer := R.Gen; --  a long integer over the whole range
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- 'You can also define your own random number generators by implementing the `Rand.Core_Rng`
+  interface (alias for `Rand_Core.Rng`).
+
+  '
+- '
+
+  '
+- 'Use `Next` and `Next_Bytes` to get the raw output of any RNG:
+
+  '
+- '
+
+  '
+- '```ada
+
+  '
+- 'Buf : Rand.Core.Bytes (1 .. 256);
+
+  '
+- 'R.Next_Bytes (Buf);
+
+  '
+- 'X : Rand.Core.U64 := R.Next;
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- 'Use a predefined random distribution to get finer random value selection:
+
+  '
+- '
+
+  '
+- '```ada
+
+  '
+- 'use Rand.Distributions;
+
+  '
+- 'D1 : Uniform_Nat.Distribution := Uniform_Nat.Create (8, 27);
+
+  '
+- 'S : Natural := D1.Sample (R);
+
+  '
+- '   --  sample in the inclusive range [8, 27]
+
+  '
+- '
+
+  '
+- 'D2 : Bernoulli := Bernoulli.Create (0.25);
+
+  '
+- 'S : Boolean := D2.Sample (R);
+
+  '
+- '   --  a boolean that is True 25% of the time
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- 'Or define your own distributions:
+
+  '
+- '
+
+  '
+- '```ada
+
+  '
+- 'use Rand.Distributions;
+
+  '
+- '
+
+  '
+- 'type Gaussian is new Long_Float_Distr.Distribution with record
+
+  '
+- '   Sigma : Long_Float;
+
+  '
+- 'end record;
+
+  '
+- '
+
+  '
+- 'overriding
+
+  '
+- 'function Sample (D : Gaussian; R : in out Rand.Rng) return Long_Float
+
+  '
+- 'is (...); --  sampling the custom distribution
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- 'Even on your own types:
+
+  '
+- '
+
+  '
+- '```ada
+
+  '
+- 'with Rand_Distributions; use Rand_Distributions;
+
+  '
+- '
+
+  '
+- 'type My_Rec is record
+
+  '
+- '   A : Integer;
+
+  '
+- '   B : Float;
+
+  '
+- 'end record;
+
+  '
+- '
+
+  '
+- 'package I is new Generic_Distribution (My_Rec);
+
+  '
+- '--  define the interface distributions over your type must implement
+
+  '
+- '
+
+  '
+- 'type My_Distr is new I.Distribution with null record;
+
+  '
+- '
+
+  '
+- 'overriding
+
+  '
+- 'function Sample (D : My_Distr; R : in out Rand.Rng) return My_Rec
+
+  '
+- 'is (A => 4, --  chosen by fair dice roll
+
+  '
+- '    B => R.Gen);
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- "   Maintainer: C\xE9sar SAGAERT <sagaert@adacore.com>\n"
+- '   Maintainers_Logins: AldanTanneo
+
+  '
+- '   Name: rand
+
+  '
+- '   Tag: random
+
+  '
+- '   Tag: chacha20
+
+  '
+- '   Tag: rng
+
+  '
+- '   Tag: getrandom
+
+  '
+- '   Tag: security
+
+  '
+- '   Version: 0.1.0
+
+  '
+- '   Website: https://github.com/AldanTanneo/rand-ada
+
+  '
+- 'Dependencies (direct):
+
+  '
+- '   rand_chacha~0.1.0
+
+  '
+- '   rand_core~0.1.0
+
+  '
+- '   rand_distributions~0.1.0
+
+  '
+- '   rand_sys~0.1.0
+
+  '
+- '   rand_xoshiro256~0.1.0
+
+  '
+- 'Dependencies (solution):
+
+  '
+- '   rand_chacha=0.1.0
+
+  '
+- '   rand_core=0.1.0
+
+  '
+- '   rand_distributions=0.1.0
+
+  '
+- '   rand_sys=0.1.0
+
+  '
+- '   rand_xoshiro256=0.1.0
+
+  '
+- '   system_random=1.0.0
+
+  '
+- 'Dependencies (graph):
+
+  '
+- '   rand=0.1.0               --> rand_chacha=0.1.0 (~0.1.0)
+
+  '
+- '   rand=0.1.0               --> rand_core=0.1.0 (~0.1.0)
+
+  '
+- '   rand=0.1.0               --> rand_distributions=0.1.0 (~0.1.0)
+
+  '
+- '   rand=0.1.0               --> rand_sys=0.1.0 (~0.1.0)
+
+  '
+- '   rand=0.1.0               --> rand_xoshiro256=0.1.0 (~0.1.0)
+
+  '
+- '   rand_chacha=0.1.0        --> rand_core=0.1.0 (~0.1.0)
+
+  '
+- '   rand_distributions=0.1.0 --> rand_core=0.1.0 (~0.1.0)
+
+  '
+- '   rand_sys=0.1.0           --> rand_core=0.1.0 (~0.1.0)
+
+  '
+- '   rand_sys=0.1.0           --> system_random=1.0.0 (^1.0.0)
+
+  '
+- '   rand_xoshiro256=0.1.0    --> rand_core=0.1.0 (~0.1.0)
+
+  '
+- '
+
+  '
+- '
+
+  LOG:
+
+  '
+- '[alr test] Testing rand=0.1.0
+
+  '
+- '[alr test] Spawning retrieval for remote crate: alr -d -n get rand=0.1.0
+
+  '
+- 'Note: Deploying rand=0.1.0...
+
+  '
+- 'Note: Deploying rand_core=0.1.0...
+
+  '
+- 'Note: Deploying system_random=1.0.0...
+
+  '
+- '
+
+  '
+- 'rand=0.1.0 successfully retrieved.
+
+  '
+- 'Dependencies were solved as follows:
+
+  '
+- '
+
+  '
+- '   + rand_chacha        0.1.0 (new)
+
+  '
+- '   + rand_core          0.1.0 (new)
+
+  '
+- '   + rand_distributions 0.1.0 (new)
+
+  '
+- '   + rand_sys           0.1.0 (new)
+
+  '
+- '   + rand_xoshiro256    0.1.0 (new)
+
+  '
+- '   + system_random      1.0.0 (new,indirect)
+
+  '
+- '[alr test] Spawning default test for remote crate: alr -d -n build --release --
+  -cargs:Ada -gnatwn
+
+  '
+- 'Note: Building rand=0.1.0/rand.gpr...
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\60d73207546c13b1a8dc2fc45f5821f83c531bba90f6a0d48438b8e521bf54fd\rand_core\obj\release"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\60d73207546c13b1a8dc2fc45f5821f83c531bba90f6a0d48438b8e521bf54fd\rand_core\lib"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\system_random_1.0.0_3db7f76e\add9407b332e5c24d6848f6393051c5f011df249505842525abaa898e15a3435\obj"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\system_random_1.0.0_3db7f76e\add9407b332e5c24d6848f6393051c5f011df249505842525abaa898e15a3435\lib"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\63742c716df83e993ab4157bb69e80da86fd9c44651590d58f5871f0dedd823e\rand_xoshiro256\obj\release"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\63742c716df83e993ab4157bb69e80da86fd9c44651590d58f5871f0dedd823e\rand_xoshiro256\lib"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\687f2380ae354aa24a65caa3f721bb235c2aed54c3a22d4259af9eda5ad0ab79\rand_sys\obj\release"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\687f2380ae354aa24a65caa3f721bb235c2aed54c3a22d4259af9eda5ad0ab79\rand_sys\lib"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\6b498e82678a7e580c0bcef9fe86164f7899b6af69eb8e0c7112d75a5149914d\rand_distributions\obj\release"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\6b498e82678a7e580c0bcef9fe86164f7899b6af69eb8e0c7112d75a5149914d\rand_distributions\lib"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\de97fb7957deaeb111e094a9ca2af3cc9385ceac50b026ae0e8187cc42aa0440\rand_chacha\obj\release"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\rand_ada_6d1af921\de97fb7957deaeb111e094a9ca2af3cc9385ceac50b026ae0e8187cc42aa0440\rand_chacha\lib"
+  created
+
+  '
+- '"obj\release" created
+
+  '
+- '"lib" created
+
+  '
+- '[Ada Compile]     rand_core-generators.adb
+
+  '
+- '[Ada Compile]     rand_core-utils.adb
+
+  '
+- '[Ada Compile]     rand_core.ads
+
+  '
+- '[Ada Compile]     rand_core_config.ads
+
+  '
+- '[Ada Compile]     rand_xoshiro256.adb
+
+  '
+- '[Ada Compile]     rand_xoshiro256_config.ads
+
+  '
+- '[Ada Compile]     rand_sys.adb
+
+  '
+- '[Ada Compile]     rand_sys_config.ads
+
+  '
+- '[Archive]         libRand_Xoshiro256.a
+
+  '
+- '[Archive]         libRand_Core.a
+
+  '
+- '[Ada Compile]     rand_distributions-bernoulli.ads
+
+  '
+- '[Ada Compile]     rand_distributions-uniform.adb
+
+  '
+- 'rand_distributions-bernoulli.ads:38:29: warning: no primitive operations for "Distribution"
+  after this line
+
+  '
+- 'rand_distributions-bernoulli.ads:40:13: this primitive operation is declared too
+  late
+
+  '
+- 'rand_distributions.gpr: error: [Ada Compile] rand_distributions-bernoulli.ads (rand_distributions.gpr)
+  failed with status 1
+
+  '
+- 'stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\88c4f1b7-50b0-4939-b02a-75938a6a5d9c\rand_0.1.0_6d1af921\rand.gpr",
+  "-cargs:Ada", "-gnatwn"] exited with code 4
+
+  '
+- 'ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\88c4f1b7-50b0-4939-b02a-75938a6a5d9c\rand_0.1.0_6d1af921\rand.gpr",
+  "-cargs:Ada", "-gnatwn"] exited with code 4
+
+  '
+- 'stderr: ALIRE.CHECKED_ERROR
+
+  '
+- 'stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\88c4f1b7-50b0-4939-b02a-75938a6a5d9c\rand_0.1.0_6d1af921\rand.gpr",
+  "-cargs:Ada", "-gnatwn"] exited with code 4
+
+  '
+- 'stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+
+  '
+- '[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+
+  '
+- '0x7ff6a6e2da2a Semantic_Versioning.Basic.Restrictions.First_Index at alire.adb:284
+
+  '
+- '0x7ff6a6a2595b Semantic_Versioning.Basic.Restrictions.First_Index at alire-os_lib-subprocess.adb:111
+
+  '
+- '0x7ff6a6cdcba1 Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:22
+
+  '
+- '0x7ff6a6cddd5d Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:68
+
+  '
+- '0x7ff6a6c02d64 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:189
+
+  '
+- '0x7ff6a6c011da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+
+  '
+- '0x7ff6a6c2912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+
+  '
+- '0x7ff6a6c982f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+
+  '
+- '0x7ff6a6c97424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+
+  '
+- '0x7ff6a6c2922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+
+  '
+- '0x7ff6a6c292fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+
+  '
+- '0x7ff6a6c017a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+
+  '
+- '0x7ff6a6c01912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+
+  '
+- '0x7ff6a6373baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+
+  '
+- '0x7ff6a637341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+
+  '
+- '0x7ff6a63735ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+
+  '
+- '0x7ff6a6425dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+
+  '
+- '0x7ff6a6432b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+
+  '
+- '0x7ff6a63016a0 Alr.Main at alr-main.adb:13
+
+  '
+- '0x7ff6a6305270 Main at b__alr-main.adb:2454
+
+  '
+- '0x7ff6a630133e __tmainCRTStartup at ???
+
+  '
+- '0x7ff6a6301144 mainCRTStartup at ???
+
+  '
+- '[C:\Windows\System32\KERNEL32.DLL]
+
+  '
+- '0x7ff9e4e6dd35
+
+  '
+- '[C:\Windows\SYSTEM32\ntdll.dll]
+
+  '
+- '0x7ff9e61ff2ba
+
+  '
+- '
+
+  '
+- 'stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+
+  '
+- 'stderr: alire-roots.adb:202
+
+  '
+- 'stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+
+  '
+- '[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+
+  '
+- '0x7ff6a6c0313c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:202
+
+  '
+- '0x7ff6a6c011da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+
+  '
+- '0x7ff6a6c2912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+
+  '
+- '0x7ff6a6c982f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+
+  '
+- '0x7ff6a6c97424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+
+  '
+- '0x7ff6a6c2922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+
+  '
+- '0x7ff6a6c292fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+
+  '
+- '0x7ff6a6c017a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+
+  '
+- '0x7ff6a6c01912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+
+  '
+- '0x7ff6a6373baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+
+  '
+- '0x7ff6a637341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+
+  '
+- '0x7ff6a63735ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+
+  '
+- '0x7ff6a6425dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+
+  '
+- '0x7ff6a6432b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+
+  '
+- '0x7ff6a63016a0 Alr.Main at alr-main.adb:13
+
+  '
+- '0x7ff6a6305270 Main at b__alr-main.adb:2454
+
+  '
+- '0x7ff6a630133e __tmainCRTStartup at ???
+
+  '
+- '0x7ff6a6301144 mainCRTStartup at ???
+
+  '
+- '[C:\Windows\System32\KERNEL32.DLL]
+
+  '
+- '0x7ff9e4e6dd35
+
+  '
+- '[C:\Windows\SYSTEM32\ntdll.dll]
+
+  '
+- '0x7ff9e61ff2ba
+
+  '
+- '
+
+  '
+- 'ERROR: Compilation failed.
+
+  '
+platform: windows
+status: failing
+version: 0.1.0

@@ -1,0 +1,69 @@
+Test ran at 2027-01-01 12:36:23.598032+00:00
+
+SOLUTION:
+swig4ada=1.0.0: A fork of SWIG which generates Ada bindings to C and C++ libraries.
+Origin: commit 298cb942703cd2fe0629a502ccf79e6b7a60d7c0 from https://github.com/charlie5/swig4ada.git
+Available when: (case OS is Linux => True, others => False)
+Properties:
+   Author: Rod Kay
+   Author: The SWIG developers
+   Configuration: no modifiers
+   Description: A fork of SWIG which generates Ada bindings to C and C++ libraries.
+   Environment: PATH=${CRATE_ROOT}/ada-build:${PATH}
+   Executable: swig4ada
+   GPR Scenario: Swig4ada_Build_Mode := debug | release | fast | small
+   License: GPL-3.0-or-later
+   Long_Description: SWIG 4.5.1 with a language module, '-ada', which generates a thin Ada binding to a library of C or of C++:
+
+   $ swig4ada -ada [-c++] [-I<dir>] [-outdir <dir>] foo.i
+
+writes a family of Ada specs and the wrapper file 'foo_wrap.c' (or 'foo_wrap.cxx'), which a program compiles
+and links with the library. The specs need the packages of the crate 'swig4ada_support'.
+
+The tool is built with the GMP and PCRE2 libraries of the system, and with the binding to GMP of the crate
+'cbound_gmp', which swig4ada itself generated.
+
+The tool is 'swig4ada' and never 'swig'. 'alr install' installs it as '<prefix>/bin/swig4ada' and the library
+of SWIG, the folder 'Lib' of the crate, as '<prefix>/share/swig/4.5.1'. The tool reads the library from where
+it stands beside its own executable, installed ('../share/swig/4.5.1') or in the crate ('../Lib'), so it finds
+it under any prefix; the folder which the variable SWIG_LIB names comes ahead of both. The crate sets no
+SWIG_LIB, as a SWIG which is not this one reads that variable too.
+
+The crate is for Linux: the tool has not been built on macOS, and is not ready for Windows (it would not find
+its library there, and cBound's binding to GMP takes the integer types of C as Linux has them).
+
+   Maintainer: Rod Kay <rodakay5@gmail.com>
+   Maintainers_Logins: charlie5
+   Name: swig4ada
+   Project_File: ada-build/swig_applet.gpr
+   Tag: binding
+   Tag: generator
+   Tag: swig
+   Tag: c
+   Tag: cxx
+   Version: 1.0.0
+   Website: https://github.com/charlie5/swig4ada
+Dependencies (direct):
+   cbound_gmp^1.0.0
+   gnat>=12
+   libgmp*
+   libpcre2*
+   swig4ada_support^1.0.0
+Dependencies (solution):
+   gnat=12.2.1 (gnat_native)
+   libgmp=6.3.0
+   libpcre2=10.49.0
+   swig4ada_support=1.0.0
+Dependencies (missing):
+   cbound_gmp^1.0.0 (direct,missed:unavailable)
+Dependencies (graph):
+   swig4ada=1.0.0         --> cbound_gmp^1.0.0
+   swig4ada=1.0.0         --> gnat=12.2.1 (gnat_native) (>=12)
+   swig4ada=1.0.0         --> libgmp=6.3.0 (*)
+   swig4ada=1.0.0         --> libpcre2=10.49.0 (*)
+   swig4ada=1.0.0         --> swig4ada_support=1.0.0 (^1.0.0)
+   swig4ada_support=1.0.0 --> gnat=12.2.1 (gnat_native) (>=12)
+Dependencies cannot be met
+
+
+LOG:

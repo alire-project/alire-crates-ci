@@ -1,0 +1,198 @@
+Test ran at 2027-01-02 12:22:10.396231+00:00
+
+SOLUTION:
+amv=0.2.2: Machine vision library in Ada with proved SPARK kernels and a C API
+Origin: commit 61290a36521a7aa9b754e88cf52ebdd242483a92 from https://github.com/gomurin0428/AdaMachineVision.git
+Properties:
+   Author: Go Komura
+   Configuration: no modifiers
+   Description: Machine vision library in Ada with proved SPARK kernels and a C API
+   License: PolyForm-Noncommercial-1.0.0 OR custom-commercial
+   Long_Description: AdaMachineVision (AMV) is a machine vision library written in Ada 2022. It has
+images with coordinate space trees, shapes and regions, and vision tools: blob
+analysis, calipers, line and circle finding, measuring and fitting, image
+processing, correlation search, geometric pattern location, a code reader
+(linear barcodes, Data Matrix, QR Code), fixtures and calibration.
+
+The logic is written in SPARK and proved free of run-time errors, and the same
+kernels are the C API (include/amv.h). AMV uses no other library.
+
+The crate builds the library only. The repository also has examples, a GigE
+Vision camera adapter and a no-code flow editor, which are built apart from it.
+
+AMV is free for noncommercial use, under the PolyForm Noncommercial License
+1.0.0. Commercial use needs a paid commercial licence: see LICENSING.md.
+
+   Maintainer: Go Komura <contact@comcomponent.com>
+   Maintainers_Logins: gomurin0428
+   Name: amv
+   Project_File: amv.gpr
+   Tag: vision
+   Tag: image
+   Tag: imageprocessing
+   Tag: machinevision
+   Tag: blob
+   Tag: caliper
+   Tag: barcode
+   Tag: qrcode
+   Tag: spark
+   Version: 0.2.2
+   Website: https://comcomponent.com/products/ada-machine-vision/
+Dependencies (direct):
+   gnat>=16
+Dependencies (solution):
+   gnat=16.1.0 (gnat_native)
+Dependencies (graph):
+   amv=0.2.2 --> gnat=16.1.0 (gnat_native) (>=16)
+
+
+LOG:
+[alr test] Testing amv=0.2.2
+[alr test] Spawning retrieval for remote crate: alr -d -n get amv=0.2.2
+Note: Deploying amv=0.2.2...
+
+amv=0.2.2 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat 16.1.0 (new,gnat_native,binary)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building amv=0.2.2/amv.gpr...
+Setup
+   [mkdir]        object directory for project AMV
+   [mkdir]        library directory for project AMV
+Compile
+   [Ada]          amv-kernels-shape_match-poses.adb
+   [Ada]          amv-kernels-calib_fix-dof_fits.adb
+   [Ada]          amv-kernels-calib_fix-checkerboard.adb
+   [Ada]          amv-kernels-ip_one_image-common.adb
+   [Ada]          amv-calib_fix.adb
+   [Ada]          amv-kernels-dimensioning.adb
+   [Ada]          amv-kernels-ip_one_image-pointwise.adb
+   [Ada]          amv-kernels-caliper.adb
+   [Ada]          amv-geometry.adb
+   [Ada]          amv-shared_handles.adb
+   [Ada]          amv-checks.adb
+   [Ada]          amv-spec-pixel_map.ads
+   [Ada]          amv-kernels-calib_fix.adb
+   [Ada]          amv-kernels-blob-segmentation.adb
+   [Ada]          amv-kernels.adb
+   [Ada]          amv-kernels-blob-ordering.adb
+   [Ada]          amv-kernels-code_reader-reed_solomon.adb
+   [Ada]          amv-kernels-code_reader-views.adb
+   [Ada]          amv-tool_block.adb
+   [Ada]          amv-kernels-blob-extrema.adb
+   [Ada]          amv-kernels-ncc_search-correlation.adb
+   [Ada]          amv-coordinate_spaces.adb
+   [Ada]          amv-kernels-ip_one_image-smoothing.adb
+   [Ada]          amv-spec.ads
+   [Ada]          amv-kernels-image_sharpness.adb
+   [Ada]          amv-transforms.adb
+   [Ada]          amv-kernels-filter_inputs.adb
+   [Ada]          amv-kernels-dimensioning-ellipses.adb
+   [Ada]          amv-kernels-code_reader-qr_code-finder.adb
+   [Ada]          amv-kernels-ip_one_image-flip_rotate.adb
+   [Ada]          amv-kernels-code_reader-profiles.adb
+   [Ada]          amv-misc.adb
+   [Ada]          amv-kernels-transforms.adb
+   [Ada]          amv-kernels-dimensioning-fitting.adb
+   [Ada]          amv-kernels-histogram-region_modes.adb
+   [Ada]          amv-kernels-ncc_search-levels.adb
+   [Ada]          amv-kernels-dimensioning-planar.adb
+   [Ada]          amv-shapes-region_holders.ads
+   [Ada]          amv-kernels-code_reader-linear.adb
+   [Ada]          amv-kernels-code_reader-data_matrix-finder.adb
+   [Ada]          amv-kernels-blob.adb
+   [Ada]          amv-kernels-shape_match-training.adb
+   [Ada]          amv-image_processing-sobel_edge.adb
+   [Ada]          amv-kernels-shape_match.adb
+   [Ada]          amv-image_processing-sharpness.adb
+   [Ada]          amv-kernels-ip_one_image-sampling.adb
+   [Ada]          amv-ncc_search.adb
+   [Ada]          amv-image_math.adb
+   [Ada]          amv-kernels-sobel_edge.adb
+   [Ada]          amv-kernels-misc.adb
+   [Ada]          amv-caliper-find_circle.adb
+   [Ada]          amv-kernels-pixel_map.adb
+   [Ada]          amv-kernels-affine_transform.adb
+   [Ada]          amv-kernels-calib_fix-radial.adb
+   [Ada]          amv-kernels-blob-labelling.adb
+   [Ada]          amv.ads
+   [Ada]          amv-image_processing-copy_region.adb
+   [Ada]          amv-shape_match.adb
+   [Ada]          amv-shapes.adb
+   [Ada]          amv-image_processing-ip_one_image.adb
+   [Ada]          amv-coordinate_spaces-kernel_trees.adb
+   [Ada]          amv-image_file.adb
+   [Ada]          amv-kernels-otsu.adb
+   [Ada]          amv-kernels-find_circle.adb
+   [Ada]          amv-kernels-image_sampling.adb
+   [Ada]          amv-kernels-sobel_edge-region_modes.adb
+   [Ada]          amv-kernels-blob-tree.adb
+   [Ada]          amv-tools.adb
+   [Ada]          amv-kernels-ncc_search-search.adb
+   [Ada]          amv-kernels-find_line.adb
+   [Ada]          amv-images-kernel_images.adb
+   [Ada]          amv-kernels-copy_region.adb
+   [Ada]          amv-kernels-shape_match-masks.adb
+   [Ada]          amv-kernels-code_reader-qr_code.adb
+   [Ada]          amv-kernels-image_convert.adb
+   [Ada]          amv-shapes-kernel_shapes.adb
+   [Ada]          amv-images-image_holders.ads
+   [Ada]          amv-kernels-image_math.adb
+   [Ada]          amv-dimensioning.adb
+   [Ada]          amv-kernels-regions.adb
+   [Ada]          amv-dimensioning-create_shapes.adb
+   [Ada]          amv-blob.adb
+   [Ada]          amv-kernels-create_shapes.adb
+   [Ada]          amv-kernels-images.adb
+   [Ada]          amv-dimensioning-fitting.adb
+   [Ada]          amv-image_processing-histogram.adb
+   [Ada]          amv-image_processing-pixel_map.adb
+   [Ada]          amv-kernels-shapes.adb
+   [Ada]          amv-images.adb
+   [Ada]          amv-kernels-ip_one_image-region_modes.adb
+   [Ada]          amv-kernels-blob-measures.adb
+   [Ada]          amv-code_reader.adb
+   [Ada]          amv-kernels-ip_one_image-morphology.adb
+   [Ada]          amv-kernels-polar_unwrap.adb
+   [Ada]          amv-spec-image_convert.ads
+   [Ada]          amv-image_processing-affine_transform.adb
+   [Ada]          amv-kernels-ip_one_image.adb
+   [Ada]          amv-spec-ip_two_image.ads
+   [Ada]          amv-kernels-calib_fix-warp.adb
+   [Ada]          amv-kernels-code_reader-data_matrix.adb
+   [Ada]          amv-kernels-code_reader.adb
+   [Ada]          amv-tool_group.adb
+   [Ada]          amv-kernels-geometry.adb
+   [Ada]          amv-kernels-ip_one_image-convolution.adb
+   [Ada]          amv-kernels-dimensioning-fit_ellipse.adb
+   [Ada]          amv-kernels-code_reader-dark_areas.adb
+   [Ada]          amv-image_processing-polar_unwrap.adb
+   [Ada]          amv-caliper.adb
+   [Ada]          amv-kernels-shape_match-overlaps.adb
+   [Ada]          amv-kernels-ncc_search.adb
+   [Ada]          amv-image_processing-ip_two_image.adb
+   [Ada]          amv-kernels-numerics.adb
+   [Ada]          amv-caliper-find_line.adb
+   [Ada]          amv-kernels-shape_match-search.adb
+   [Ada]          amv-kernels-calib_fix-solver.adb
+   [Ada]          amv-kernels-shape_match-pyramids.adb
+   [Ada]          amv-regions-kernel_regions.adb
+   [Ada]          amv-kernels-ip_one_image-median.adb
+   [Ada]          amv-image_processing.ads
+   [Ada]          amv-kernels-tool_group.adb
+   [Ada]          amv-kernels-ncc_search-region_modes.adb
+   [Ada]          amv-kernels-ip_two_image.adb
+   [Ada]          amv-image_processing-image_convert.adb
+   [Ada]          amv-regions.adb
+   [Ada]          amv-kernels-image_file.adb
+   [Ada]          amv-kernels-shape_match-refinement.adb
+   [Ada]          amv-kernels-coordinate_spaces.adb
+   [Ada]          amv-kernels-histogram.adb
+Build Libraries
+   [gprlib]       amv.lexch
+   [archive]      libamv.a
+   [index]        libamv.a
+Success: Build finished successfully in 28.61 seconds.
+Found declared GPR file: amv.gpr
+[alr test] Test completed SUCCESSFULLY

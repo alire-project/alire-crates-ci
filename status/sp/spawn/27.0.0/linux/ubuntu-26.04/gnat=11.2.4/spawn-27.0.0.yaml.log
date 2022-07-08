@@ -1,0 +1,73 @@
+Test ran at 2026-12-26 12:21:21.443719+00:00
+
+SOLUTION:
+spawn=27.0.0: A simple library to spawn processes and communicate with them.
+Origin: source archive 27.0.tar.gz at https://github.com/AdaCore/spawn/archive/refs/heads/release/27.0.tar.gz with hash sha512:d8338b77150c4afacc20ec52845f150bbd38a3c487743a03c7af51c9a553423f7d0393bad6a82f7ecbca09da9d352cbab728f89ac0f17b6c6433d585a41300ec
+Properties:
+   Author: AdaCore
+   Build Switches: 
+   Configuration: no modifiers
+   Description: A simple library to spawn processes and communicate with them.
+   GPR Scenario: SPAWN_BUILD_MODE := dev | prod | coverage | AddressSanitizer
+   GPR Scenario: SPAWN_LIBRARY_TYPE := static | static-pic | relocatable
+   GPR Scenario: SPAWN_OS := unix | osx | Windows_NT
+   case OS is
+      when Macos => GPR External: SPAWN_OS := osx
+      when Windows => GPR External: SPAWN_OS := Windows_NT
+      when others => GPR External: SPAWN_OS := unix
+   License: Apache-2.0 WITH LLVM-exception
+   Long_Description: This is Glib independent implementation of a spawn processes interface.
+   Maintainer: Vadim Godunko <vgodunko@gmail.com>
+   Maintainer: Max Reznik <reznikmm@gmail.com>
+   Maintainer: sagaert@adacore.com
+   Maintainers_Logins: godunko
+   Maintainers_Logins: reznikmm
+   Maintainers_Logins: AldanTanneo
+   Name: spawn
+   Project_File: gnat/spawn.gpr
+   Tag: process
+   Tag: launch
+   Tag: pipe
+   Version: 27.0.0
+   Website: https://github.com/AdaCore/spawn
+
+
+LOG:
+[alr test] Testing spawn=27.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get spawn=27.0.0
+Note: Deploying spawn=27.0.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+##O=#  #                                                                       
+
+spawn=27.0.0 successfully retrieved.
+There are no dependencies.
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building spawn=27.0.0/gnat/spawn.gpr...
+Setup
+   [mkdir]        object directory for project Spawn
+   [mkdir]        library directory for project Spawn
+Compile
+   [c]            posix_const.c
+   [Ada]          spawn-processes.adb
+   [Ada]          spawn.ads
+   [Ada]          spawn-posix.ads
+   [Ada]          spawn-process_listeners.ads
+   [Ada]          spawn-environments.adb
+   [Ada]          spawn-common.adb
+   [Ada]          spawn-string_vectors.ads
+   [Ada]          spawn-polls-posix_polls.adb
+   [Ada]          spawn-polls.ads
+   [Ada]          spawn-processes-monitor_loop.adb
+   [Ada]          spawn-channels__posix.adb
+   [Ada]          spawn-internal__posix.adb
+   [Ada]          spawn-environments-internal__posix.adb
+   [Ada]          spawn-internal-monitor__posix.adb
+Build Libraries
+   [gprlib]       spawn.lexch
+   [archive]      libspawn.a
+   [index]        libspawn.a
+Success: Build finished successfully in 2.87 seconds.
+Found declared GPR file: gnat/spawn.gpr
+[alr test] Test completed SUCCESSFULLY
