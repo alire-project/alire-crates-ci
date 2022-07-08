@@ -1,0 +1,104 @@
+Test ran at 2026-12-04 12:41:50.624032+00:00
+
+SOLUTION:
+powerjoular=2.0.0: Monitor the power consumption of platforms, processes and applications
+Origin: commit 109d5550430f63e0cb1d0ce5a55084dc186abc23 from https://github.com/joular/powerjoular.git
+Available when: (case OS is Freebsd => True, Linux => True, Macos => True, Windows => True, others => False)
+Properties:
+   Author: Adel Noureddine
+   Description: Monitor the power consumption of platforms, processes and applications
+   Executable: powerjoular
+   GPR Scenario: POWERJOULAR_LINKING := default | full
+   License: GPL-3.0-only
+   Long_Description: PowerJoular monitors, in real time, the power consumption of hardware components (CPU, GPU), processes and applications, on Linux, macOS, Windows and FreeBSD.
+It follows one process or one whole application, and exports power values to the terminal, to CSV files, and to a shared memory ring buffer.
+
+   Maintainer: Adel Noureddine <adel.noureddine@outlook.com>
+   Maintainers_Logins: adelnoureddine
+   Name: powerjoular
+   Tag: linux
+   Tag: windows
+   Tag: macos
+   Tag: freebsd
+   Tag: power
+   Tag: energy
+   Tag: cpu
+   Tag: gpu
+   Tag: monitoring
+   Version: 2.0.0
+   Website: https://www.noureddine.org/research/joular/powerjoular
+Dependencies (direct):
+   cpuload~0.1.0
+   joularcore~0.1.1
+Dependencies (solution):
+   cpuload=0.1.0
+   joularcore=0.1.1
+Dependencies (graph):
+   powerjoular=2.0.0 --> cpuload=0.1.0 (~0.1.0)
+   powerjoular=2.0.0 --> joularcore=0.1.1 (~0.1.1)
+
+
+LOG:
+[alr test] Testing powerjoular=2.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get powerjoular=2.0.0
+Note: Deploying powerjoular=2.0.0...
+Note: Deploying cpuload=0.1.0...
+Note: Deploying joularcore=0.1.1...
+
+powerjoular=2.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   + cpuload    0.1.0 (new)
+   + joularcore 0.1.1 (new)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building powerjoular=2.0.0/powerjoular.gpr...
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\cpuload_0.1.0_d805113b\ac6a6c6556a1638d55656c34665a4957bfd3d4716f812a5741b5e01d4f658de9\obj\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\cpuload_0.1.0_d805113b\ac6a6c6556a1638d55656c34665a4957bfd3d4716f812a5741b5e01d4f658de9\lib\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\joularcore_0.1.1_28e7645f\bf7d5ed97a00d65197e12ae9374d0291fdb1e19e124a718ed3bebdca7fe38bd5\obj\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\joularcore_0.1.1_28e7645f\bf7d5ed97a00d65197e12ae9374d0291fdb1e19e124a718ed3bebdca7fe38bd5\lib\static" created
+"obj" created
+"bin" created
+[Ada Compile]     cpu_load-c_api.adb
+[Ada Compile]     cpu_load-platform.adb
+[Ada Compile]     cpu_load.adb
+[Ada Compile]     joular_core-c_api.adb
+cpu_load-c_api.ads:15:08: warning: unrecognized pragma "Interrupts_System_By_Default" [-gnatwg]
+[Ada Compile]     joular_core-cpu_monitor.adb
+[Ada Compile]     joular_core-dynamic_library.adb
+joular_core-c_api.ads:16:08: warning: unrecognized pragma "Interrupts_System_By_Default" [-gnatwg]
+[Ada Compile]     joular_core-energy_counters.adb
+[Ada Compile]     joular_core-file_utils.adb
+[Archive]         libcpuload.a
+[Ada Compile]     joular_core-gpu_amd_adlx.adb
+[Ada Compile]     joular_core-gpu_monitor.adb
+[Ada Compile]     joular_core-gpu_nvidia_nvml.adb
+[Ada Compile]     joular_core-msr_hubblo.adb
+[Ada Compile]     joular_core-msr_pawnio.adb
+[Ada Compile]     joular_core-pawnio_modules.ads
+[Ada Compile]     joular_core-processor.adb
+[Ada Compile]     joular_core-rapl_emi_windows.adb
+[Ada Compile]     joular_core-rapl_msr.adb
+[Ada Compile]     joular_core-rapl_msr_windows.adb
+[Ada Compile]     joular_core-rapl_windows.adb
+[Ada Compile]     joular_core-win32.ads
+[Ada Compile]     joular_core.adb
+[Ada Compile]     powerjoular-csv.adb
+[Ada Compile]     powerjoular-formatting.adb
+[Ada Compile]     powerjoular-help.adb
+[Archive]         libjoularcore.a
+[Ada Compile]     powerjoular-monitor.adb
+[Ada Compile]     powerjoular-options.adb
+[Ada Compile]     powerjoular-platform.adb
+[Ada Compile]     powerjoular-ring_buffer.adb
+[Ada Compile]     powerjoular-stop.adb
+[Ada Compile]     powerjoular-terminal.adb
+[Ada Compile]     powerjoular-virtual_machine.adb
+[Ada Compile]     powerjoular.ads
+[Ada Compile]     powerjoular_main.adb
+[Winres Compile]  powerjoular.rc
+[Ada Bind]        powerjoular_main
+[Ada Post-Bind]   b__powerjoular_main.adb
+[Link]            powerjoular.exe
+Success: Build finished successfully in 5.92 seconds.
+Found declared GPR file: powerjoular.gpr
+[alr test] Test completed SUCCESSFULLY

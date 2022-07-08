@@ -1,0 +1,92 @@
+Test ran at 2026-11-30 12:32:10.890894+00:00
+
+SOLUTION:
+espidfada=0.3.0: ESP-IDF/Ada: base types and shared utilities
+Origin: commit 4b7631993a24d7592b4bd24e5d9033ac826bf7fa from https://github.com/godunko/espidfada.git
+Properties:
+   Author: Vadim Godunko
+   Configuration: no modifiers
+   Description: ESP-IDF/Ada: base types and shared utilities
+   License: Apache-2.0 WITH LLVM-exception
+   Long_Description: Base library for Ada bindings to the Espressif IoT Development Framework (ESP-IDF).
+
+Provides common definitions and utilities used by the `espidfada_*` bindings crates:
+- C-compatible types and ESP-IDF error codes;
+- C string handling and conversion between Ada and C strings;
+- error checking that raises `ESPIDF_Error` for unsuccessful ESP-IDF calls;
+- ESP-IDF build integration for generating bindings constants for the current target and configuration.
+
+Peripheral and service bindings are provided by separate crates.
+
+   Maintainer: Vadim Godunko <vgodunko@gmail.com>
+   Maintainers_Logins: godunko
+   Name: espidfada
+   Tag: a0b
+   Tag: embedded
+   Tag: esp
+   Tag: esp32
+   Tag: espidf
+   Version: 0.3.0
+   Website: https://github.com/godunko/espidfada
+Dependencies (direct):
+   a0b_base^0.6.0
+Dependencies (solution):
+   a0b_base=0.6.0
+   gnat=16.1.0 (gnat_native)
+Dependencies (graph):
+   a0b_base=0.6.0  --> gnat=16.1.0 (gnat_native) (>16)
+   espidfada=0.3.0 --> a0b_base=0.6.0 (^0.6.0)
+
+
+LOG:
+[alr test] Testing espidfada=0.3.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get espidfada=0.3.0
+Note: Deploying espidfada=0.3.0...
+Note: Deploying a0b_base=0.6.0...
+Warning: Possible tilde intended instead of caret for a 0.x version.
+   Alire does not change the meaning of caret and tilde for pre/post-1.0 versions.
+   The suspicious dependency is: a0b_base^0.6.0
+   You can disable this warning by setting the option warning.caret to false.
+
+espidfada=0.3.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +  a0b_base 0.6.0  (new)
+   +b gnat     16.1.0 (new,gnat_native,indirect,binary)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building espidfada=0.3.0/espidfada.gpr...
+Setup
+   [mkdir]        object directory for project A0B_Base
+   [mkdir]        library directory for project A0B_Base
+   [mkdir]        object directory for project ESPIDFAda
+   [mkdir]        library directory for project ESPIDFAda
+Compile
+   [Ada]          a0b-types-enumerable.ads
+   [Ada]          a0b-types.ads
+   [Ada]          a0b-types-gcc_builtins.ads
+   [Ada]          a0b.ads
+   [Ada]          a0b-types-arrays.ads
+   [Ada]          a0b-storage.ads
+   [Ada]          a0b-storage-address_to_access_conversions.ads
+   [Ada]          a0b-types-big_endian.adb
+   [Ada]          a0b-types-svd.ads
+   [Ada]          a0b-peripherals.ads
+   [Ada]          espidf-soc-clk_tree.ads
+   [Ada]          espidf-driver.ads
+   [Ada]          espidf-c_strings.adb
+   [Ada]          espidf-ada_esp_check_error.adb
+   [Ada]          espidf-soc.ads
+   [Ada]          espidf-hal.ads
+   [Ada]          espidf.ads
+   [Ada]          espidf-constants.ads
+espidf-c_strings.ads:130:54: (style) bad casing of "NUL" declared in Standard [-gnatyn]
+Build Libraries
+   [gprlib]       a0b_base.lexch
+   [gprlib]       adaespidf.lexch
+   [archive]      liba0b_base.a
+   [index]        liba0b_base.a
+   [archive]      libadaespidf.a
+   [index]        libadaespidf.a
+Success: Build finished successfully in 0.56 seconds.
+Found declared GPR file: espidfada.gpr
+[alr test] Test completed SUCCESSFULLY
