@@ -1,13 +1,17 @@
-#!/bin/bash -x
+#!/bin/bash
 # Script to be run before invoking jekyll
 
 set -o errexit
 
 # Clone the results branch
-rm -rf /tmp/results
-git clone https://github.com/alire-project/alire-crates-ci --depth=1 --single-branch --branch results /tmp/results
+scratch_dir=$(mktemp -d "${TMPDIR:-/tmp}/alire-publisher.XXXXXX")
+trap 'rm -rf "$scratch_dir"' EXIT
+results_dir="$scratch_dir/results"
+git clone https://github.com/alire-project/alire-crates-ci --depth=1 --single-branch --branch results "$results_dir"
 rm -rf status
-cp -r /tmp/results/status status
+stamp=$(TZ=UTC git -C "$results_dir" show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)
+printf 'as_of: "%s"\n' "$stamp" > _data/results.yml
+cp -r "$results_dir/status" status
 echo '*' > status/.gitignore
 
 # Generate website
@@ -24,15 +28,12 @@ rm -f {_badges,_crates,_data,status}/.gitignore
 
 remote_repo="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 remote_branch="gh-pages"
-local_dir="${HOME}/000"
-PUBLISH_DIR="."
+local_dir="$scratch_dir/publish"
 
 git clone --depth=1 --single-branch --branch "${remote_branch}" "${remote_repo}" "${local_dir}"
 cd "${local_dir}"
 git rm -r '*'
-find "${GITHUB_WORKSPACE}/${PUBLISH_DIR}" -maxdepth 1 | \
-        tail -n +2 | \
-        xargs -I % cp -rf % "${local_dir}/"
+rsync -a --exclude='.git' "${GITHUB_WORKSPACE}/" "${local_dir}/"
 
 # push to publishing branch
 git config user.name "${GITHUB_ACTOR}"

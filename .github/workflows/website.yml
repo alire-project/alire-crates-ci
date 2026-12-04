@@ -5,23 +5,30 @@ on:
   push:
     branches: [ "master", "website" ]
   workflow_dispatch: # Allow manual triggering
+permissions: {}
+concurrency: {group: publish-site, cancel-in-progress: false}
 jobs:
   build:
+    permissions: {contents: write, pages: write}
     runs-on: ubuntu-latest
     steps:
 
-      - uses: actions/checkout@master
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: {persist-credentials: false}
 
       - name: Set up Python dependencies
-        run: pip3 install -r requirements.txt
+        run: >-
+          pip3 install --require-hashes --only-binary=:all: -r requirements-publisher.lock
 
       - run: bash -v prepare-site.sh
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAGES_UPDATE }}
+          GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Request Github Pages build job
+      - name: Request GitHub Pages build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: >-
-          curl -L -X POST
-          -H "Content-Type: application/json"
-          -H "Authorization: token ${{ secrets.GH_PAGES_UPDATE }}"
-          "https://api.github.com/repos/${{ github.repository }}/pages/builds"
+          curl --fail-with-body --request POST
+          -H "Accept: application/vnd.github+json"
+          -H "Authorization: Bearer ${GITHUB_TOKEN}"
+          "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/pages/builds"
