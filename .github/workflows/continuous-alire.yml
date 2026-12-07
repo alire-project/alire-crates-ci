@@ -42,6 +42,10 @@ jobs:
     steps:
     - name: Check out repository
       uses: actions/checkout@v2
+      env: # Silence git's init.defaultBranch hint (actions/checkout#427)
+        GIT_CONFIG_COUNT: 1
+        GIT_CONFIG_KEY_0: init.defaultBranch
+        GIT_CONFIG_VALUE_0: master
 
     - name: Set up stable `alr`
       uses: alire-project/setup-alire@v5

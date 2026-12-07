@@ -26,6 +26,10 @@ jobs:
     steps:
 
       - uses: actions/checkout@master
+        env: # Silence git's init.defaultBranch hint (actions/checkout#427)
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: master
 
       - name: Set up Python dependencies
         run: pip3 install -r requirements.txt
