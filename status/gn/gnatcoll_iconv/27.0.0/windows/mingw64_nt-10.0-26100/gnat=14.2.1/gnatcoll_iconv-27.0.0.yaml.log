@@ -1,0 +1,76 @@
+Test ran at 2026-12-25 12:54:07.781636+00:00
+
+SOLUTION:
+gnatcoll_iconv=27.0.0: GNAT Components Collection - iconv binding
+Origin: source archive 27.0.tar.gz at https://github.com/AdaCore/gnatcoll-bindings/archive/refs/heads/release/27.0.tar.gz with hash sha512:052c85a34f18b0a19bbc55cc009559c3f7bf8710a816e8ebc56838aff7f1d27c6aeb9633bb471ed382c07a8a5008eab8cadd6ae655d7b0a89cf65208e36029e7
+Properties:
+   Author: AdaCore
+   Configuration: no modifiers
+   Description: GNAT Components Collection - iconv binding
+   GPR Scenario: GNATCOLL_BUILD_MODE := DEBUG | PROD
+   GPR Scenario: LIBRARY_TYPE := static | relocatable | static-pic
+   case OS is
+      when Linux => GPR External: GNATCOLL_ICONV_OPT := -v
+   License: GPL-3.0-or-later WITH GCC-exception-3.1
+   Maintainer: chouteau@adacore.com
+   Maintainer: sagaert@adacore.com
+   Maintainers_Logins: Fabien-Chouteau
+   Maintainers_Logins: AldanTanneo
+   Name: gnatcoll_iconv
+   Project_File: iconv/gnatcoll_iconv.gpr
+   Tag: gnatcoll
+   Tag: bindings
+   Tag: iconv
+   Tag: i18n
+   Version: 27.0.0
+   Website: https://github.com/adacore/gnatcoll-bindings
+Dependencies (direct):
+   case Distribution is
+      when Macports => libiconv*
+   case OS is
+      when Windows => libiconv*
+   gnatcoll~27.0.0
+Dependencies (solution):
+   gnat=14.2.1 (gnat_native)
+   gnatcoll=27.0.0
+   gnatcoll_minimal=27.0.0
+   libiconv=1.19.1
+Dependencies (graph):
+   gnatcoll=27.0.0         --> gnat=14.2.1 (gnat_native) (>=14)
+   gnatcoll=27.0.0         --> gnatcoll_minimal=27.0.0 (~27.0.0)
+   gnatcoll_iconv=27.0.0   --> gnatcoll=27.0.0 (~27.0.0)
+   gnatcoll_iconv=27.0.0   --> libiconv=1.19.1 (*)
+   gnatcoll_minimal=27.0.0 --> gnat=14.2.1 (gnat_native) (>=14)
+
+
+LOG:
+[alr test] Testing gnatcoll_iconv=27.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get gnatcoll_iconv=27.0.0
+Note: Deploying gnatcoll_iconv=27.0.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+
+gnatcoll_iconv=27.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat             14.2.1 (new,gnat_native,indirect,binary)
+   +  gnatcoll         27.0.0 (new)
+   +  gnatcoll_minimal 27.0.0 (new,indirect)
+   +b libiconv         1.19.1 (new,system package)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building gnatcoll_iconv=27.0.0/iconv/gnatcoll_iconv.gpr...
+"obj\static" created
+"lib\static" created
+gnatcoll-os-dir-read__win32.adb:27:18: warning: unit "Ada.Calendar.Conversions" is not referenced [-gnatwu]
+gnatcoll-os-dir-read__win32.adb:28:16: warning: unit "Interfaces.C" is not referenced [-gnatwu]
+gnatcoll-refcount.ads:90:04: warning: in instantiation at gnatcoll-storage_pools-headers.adb:57 [enabled by default]
+gnatcoll-refcount.ads:90:04: warning: possible aliasing problem for type "Header_Access" [enabled by default]
+gnatcoll-refcount.ads:90:04: warning: use -fno-strict-aliasing switch for references [enabled by default]
+gnatcoll-refcount.ads:90:04: warning: or use "pragma No_Strict_Aliasing (Header_Access);" [enabled by default]
+[Ada Compile]     gnatcoll-iconv.adb
+[C Compile]       iconv_support.c
+[Archive]         libgnatcoll_iconv.a
+Success: Build finished successfully in 2.30 seconds.
+Found declared GPR file: iconv/gnatcoll_iconv.gpr
+[alr test] Test completed SUCCESSFULLY

@@ -1,0 +1,734 @@
+badge: false
+crate: file_formats_java_class
+creation_timestamp: 1761222434.3093767
+distro: mingw64_nt-10.0-26100
+duration: 6.25
+gnat: 10.3.2
+last_attempt: 2026-12-31 12:48:35.870709+00:00
+log:
+- 'Test ran at 2026-12-31 12:48:35.869772+00:00
+
+
+  '
+- 'SOLUTION:
+
+  '
+- 'file_formats_java_class=7.0.0: File format reader for the Java programming language
+  CLASS file format
+
+  '
+- 'Origin: commit 1d232835ecd6829259d9124859fcaf62f111f924 from https://github.com/Bread-Experts-Group/file_formats_java_class.git
+
+  '
+- 'Properties:
+
+  '
+- '   Author: Miko Elbrecht
+
+  '
+- '   Description: File format reader for the Java programming language CLASS file
+  format
+
+  '
+- '   License: Apache-2.0 WITH LLVM-exception
+
+  '
+- '   Long_Description: `file_formats_java_class` provides the facilities for reading
+  CLASS files defined
+
+  '
+- 'in the [Java Virtual Machine Specification](https://docs.oracle.com/javase/specs/),
+
+  '
+- '[Java SE 7, CLASS major file version 51](https://docs.oracle.com/javase/specs/jvms/se7/html/index.html),
+
+  '
+- '[chapter 4](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html).
+
+  '
+- '
+
+  '
+- 'Supported Elements (Java SE 7)
+
+  '
+- '------------------------------
+
+  '
+- '- Class Access Flags (Table 4.1)
+
+  '
+- '  - `ACC_PUBLIC`
+
+  '
+- '  - `ACC_FINAL`
+
+  '
+- '  - `ACC_SUPER`
+
+  '
+- '  - `ACC_INTERFACE`
+
+  '
+- '  - `ACC_ABSTRACT`
+
+  '
+- '  - `ACC_SYNTHETIC`
+
+  '
+- '  - `ACC_ANNOTATION`
+
+  '
+- '  - `ACC_ENUM`
+
+  '
+- '- Constant Pool (Table 4.3)
+
+  '
+- '  - `CONSTANT_Class_info`
+
+  '
+- '  - `CONSTANT_Fieldref_info`
+
+  '
+- '  - `CONSTANT_Methodref_info`
+
+  '
+- '  - `CONSTANT_InterfaceMethodref_info`
+
+  '
+- '  - `CONSTANT_String_info`
+
+  '
+- '  - `CONSTANT_Integer_info`
+
+  '
+- '  - `CONSTANT_Float_info`
+
+  '
+- '  - `CONSTANT_Long_info`
+
+  '
+- '  - `CONSTANT_Double_info`
+
+  '
+- '  - `CONSTANT_NameAndType_info`
+
+  '
+- '  - `CONSTANT_Utf8_info`
+
+  '
+- '  - `CONSTANT_MethodHandle_info`
+
+  '
+- '  - `CONSTANT_MethodType_info`
+
+  '
+- '  - `CONSTANT_InvokeDynamic_info`
+
+  '
+- '- Field Access Flags (Table 4.4)
+
+  '
+- '  - `ACC_PUBLIC`
+
+  '
+- '  - `ACC_PRIVATE`
+
+  '
+- '  - `ACC_PROTECTED`
+
+  '
+- '  - `ACC_STATIC`
+
+  '
+- '  - `ACC_FINAL`
+
+  '
+- '  - `ACC_VOLATILE`
+
+  '
+- '  - `ACC_TRANSIENT`
+
+  '
+- '  - `ACC_SYNTHETIC`
+
+  '
+- '  - `ACC_ENUM`
+
+  '
+- '- Method Access Flags (Table 4.5)
+
+  '
+- '  - `ACC_PUBLIC`
+
+  '
+- '  - `ACC_PRIVATE`
+
+  '
+- '  - `ACC_PROTECTED`
+
+  '
+- '  - `ACC_STATIC`
+
+  '
+- '  - `ACC_FINAL`
+
+  '
+- '  - `ACC_SYNCHRONIZED`
+
+  '
+- '  - `ACC_BRIDGE`
+
+  '
+- '  - `ACC_VARARGS`
+
+  '
+- '  - `ACC_NATIVE`
+
+  '
+- '  - `ACC_ABSTRACT`
+
+  '
+- '  - `ACC_STRICT`
+
+  '
+- '  - `ACC_SYNTHETIC`
+
+  '
+- '- Attributes (Table 4.6)
+
+  '
+- '  - `ConstantValue`
+
+  '
+- '  - `Code`
+
+  '
+- '  - `StackMapTable`
+
+  '
+- '  - `Exceptions`
+
+  '
+- '  - `InnerClasses`
+
+  '
+- '  - `EnclosingMethod`
+
+  '
+- '  - `Synthetic`
+
+  '
+- '  - `Signature`
+
+  '
+- '  - `SourceFile`
+
+  '
+- '  - `SourceDebugExtension`
+
+  '
+- '  - `LineNumberTable`
+
+  '
+- '  - `LocalVariableTable`
+
+  '
+- '  - `LocalVariableTypeTable`
+
+  '
+- '  - `Deprecated`
+
+  '
+- '  - `RuntimeVisibleAnnotations`
+
+  '
+- '  - `RuntimeInvisibleAnnotations`
+
+  '
+- '  - `RuntimeVisibleParameterAnnotations`
+
+  '
+- '  - `RuntimeInvisibleParameterAnnotations`
+
+  '
+- '  - `AnnotationDefault`
+
+  '
+- '  - `BootstrapMethods`
+
+  '
+- '  - `Other` - Used for unrecognized/private attributes
+
+  '
+- '  - **NOTE:** All restrictions put in place of each attribute for determining the
+  validity of a CLASS file may not be fully implemented at the current time.
+
+  '
+- '
+
+  '
+- 'Example Use
+
+  '
+- '-----------
+
+  '
+- "All pertinent types and subprograms are available within the package \n"
+- '`File_Formats_Java_Class`. Reading `Class_File` is done primarily through the `Input`
+  aspect,
+
+  '
+- 'as shown below.
+
+  '
+- '```ada
+
+  '
+- 'with Ada.Text_IO;
+
+  '
+- '
+
+  '
+- 'with File_Formats_Java_Class;
+
+  '
+- 'use  File_Formats_Java_Class;
+
+  '
+- '
+
+  '
+- 'procedure Read_Class_File is
+
+  '
+- '    F : File_Type;
+
+  '
+- '    S : Stream_Access;
+
+  '
+- 'begin
+
+  '
+- '    Open (F, In_File, "Example.class");
+
+  '
+- '    S := Stream (F);
+
+  '
+- '    Ada.Text_IO.Put_Line (Class_File''Input (S));
+
+  '
+- '    Close (F);
+
+  '
+- 'end Read_Class_File;
+
+  '
+- '```
+
+  '
+- '
+
+  '
+- 'Development Status
+
+  '
+- '------------------
+
+  '
+- 'This crate does not yet define operations for writing to CLASS files, but this
+  is a priority.
+
+  '
+- 'After writing is complete, this crate will be updated to support CLASS files of
+  Java SE 8+.
+
+  '
+- 'You are free to report issues and contribute at the crate''s [GitHub repository](https://github.com/Bread-Experts-Group/file_formats_java_class).
+
+  '
+- '
+
+  '
+- '   Maintainer: Miko Elbrecht <pmt.mailservice@gmail.com>
+
+  '
+- '   Maintainers_Logins: ATPStorages
+
+  '
+- '   Name: file_formats_java_class
+
+  '
+- '   Tag: file
+
+  '
+- '   Tag: formats
+
+  '
+- '   Tag: java
+
+  '
+- '   Tag: class
+
+  '
+- '   Version: 7.0.0
+
+  '
+- '   Website: https://github.com/Bread-Experts-Group/file_formats_java_class
+
+  '
+- 'Dependencies (direct):
+
+  '
+- '   byteflippers^1.0.0
+
+  '
+- 'Dependencies (solution):
+
+  '
+- '   byteflippers=1.1.0
+
+  '
+- 'Dependencies (graph):
+
+  '
+- '   file_formats_java_class=7.0.0 --> byteflippers=1.1.0 (^1.0.0)
+
+  '
+- '
+
+  '
+- '
+
+  LOG:
+
+  '
+- '[alr test] Testing file_formats_java_class=7.0.0
+
+  '
+- '[alr test] Spawning retrieval for remote crate: alr -d -n get file_formats_java_class=7.0.0
+
+  '
+- 'Note: Deploying file_formats_java_class=7.0.0...
+
+  '
+- 'Note: Deploying byteflippers=1.1.0...
+
+  '
+- '
+
+  '
+- 'file_formats_java_class=7.0.0 successfully retrieved.
+
+  '
+- 'Dependencies were solved as follows:
+
+  '
+- '
+
+  '
+- '   + byteflippers 1.1.0 (new)
+
+  '
+- '[alr test] Spawning default test for remote crate: alr -d -n build --release --
+  -cargs:Ada -gnatwn
+
+  '
+- 'Note: Building file_formats_java_class=7.0.0/file_formats_java_class.gpr...
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\byteflippers_1.1.0_6a0c43ea\98668175fea87412e38e9d23fb118b8094086bbfc4aa621ea9072762d8b4b490\obj\release"
+  created
+
+  '
+- '"C:\Users\runneradmin\AppData\Local\alire\cache\builds\byteflippers_1.1.0_6a0c43ea\98668175fea87412e38e9d23fb118b8094086bbfc4aa621ea9072762d8b4b490\lib"
+  created
+
+  '
+- '"obj\release" created
+
+  '
+- '"lib" created
+
+  '
+- '[Ada Compile]     byteflipper_generics.adb
+
+  '
+- '[Ada Compile]     byteflippers.ads
+
+  '
+- '[Ada Compile]     byteflippers_config.ads
+
+  '
+- '[Ada Compile]     file_formats_java_class.adb
+
+  '
+- 'byteflipper_generics.adb:16:25: illegal character, replaced by "("
+
+  '
+- 'byteflipper_generics.adb:26:23: illegal character, replaced by "("
+
+  '
+- 'byteflippers.gpr: error: [Ada Compile] byteflipper_generics.adb (byteflippers.gpr)
+  failed with status 1
+
+  '
+- 'byteflippers.ads:93:29: modulus exceeds limit (2 ** 64)
+
+  '
+- 'byteflippers.ads:95:04: first argument for shift must have size 8, 16, 32 or 64
+
+  '
+- 'byteflippers.ads:95:04: incorrect intrinsic subprogram, see spec
+
+  '
+- 'byteflippers.ads:99:23: integer type definition bounds out of range
+
+  '
+- 'byteflippers.ads:101:04: first argument for shift must have size 8, 16, 32 or 64
+
+  '
+- 'byteflippers.ads:101:04: incorrect intrinsic subprogram, see spec
+
+  '
+- 'byteflippers.gpr: error: [Ada Compile] byteflippers.ads (byteflippers.gpr) failed
+  with status 1
+
+  '
+- 'file_formats_java_class.adb:1:08: warning: unrecognized pragma "Ada_2022"
+
+  '
+- 'file_formats_java_class.ads:57:48: warning: predicate is redundant (always True)
+
+  '
+- 'byteflippers.ads:93:29: modulus exceeds limit (2 ** 64)
+
+  '
+- 'byteflippers.ads:95:04: first argument for shift must have size 8, 16, 32 or 64
+
+  '
+- 'byteflippers.ads:95:04: incorrect intrinsic subprogram, see spec
+
+  '
+- 'byteflippers.ads:99:23: integer type definition bounds out of range
+
+  '
+- 'byteflippers.ads:101:04: first argument for shift must have size 8, 16, 32 or 64
+
+  '
+- 'byteflippers.ads:101:04: incorrect intrinsic subprogram, see spec
+
+  '
+- 'file_formats_java_class-read_constant_pool_map.adb:230:39: target_name is an Ada
+  2020 feature
+
+  '
+- 'file_formats_java_class-read_constant_pool_map.adb:237:39: target_name is an Ada
+  2020 feature
+
+  '
+- 'file_formats_java_class-read_constant_pool_map.adb:487:33: target_name is an Ada
+  2020 feature
+
+  '
+- 'file_formats_java_class-read_attribute_vector.adb:335:59: missing argument for
+  "Image" attribute
+
+  '
+- 'file_formats_java_class.gpr: error: [Ada Compile] file_formats_java_class.adb (file_formats_java_class.gpr)
+  failed with status 1
+
+  '
+- 'stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\a161988f-4bf5-4721-9b7c-9c4e58da6894\file_formats_java_class_7.0.0_1d232835\file_formats_java_class.gpr",
+  "-cargs:Ada", "-gnatwn"] exited with code 4
+
+  '
+- 'ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\a161988f-4bf5-4721-9b7c-9c4e58da6894\file_formats_java_class_7.0.0_1d232835\file_formats_java_class.gpr",
+  "-cargs:Ada", "-gnatwn"] exited with code 4
+
+  '
+- 'stderr: ALIRE.CHECKED_ERROR
+
+  '
+- 'stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\a161988f-4bf5-4721-9b7c-9c4e58da6894\file_formats_java_class_7.0.0_1d232835\file_formats_java_class.gpr",
+  "-cargs:Ada", "-gnatwn"] exited with code 4
+
+  '
+- 'stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+
+  '
+- '[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+
+  '
+- '0x7ff7c357da2a Semantic_Versioning.Basic.Restrictions.First_Index at alire.adb:284
+
+  '
+- '0x7ff7c317595b Semantic_Versioning.Basic.Restrictions.First_Index at alire-os_lib-subprocess.adb:111
+
+  '
+- '0x7ff7c342cba1 Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:22
+
+  '
+- '0x7ff7c342dd5d Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:68
+
+  '
+- '0x7ff7c3352d64 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:189
+
+  '
+- '0x7ff7c33511da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+
+  '
+- '0x7ff7c337912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+
+  '
+- '0x7ff7c33e82f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+
+  '
+- '0x7ff7c33e7424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+
+  '
+- '0x7ff7c337922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+
+  '
+- '0x7ff7c33792fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+
+  '
+- '0x7ff7c33517a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+
+  '
+- '0x7ff7c3351912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+
+  '
+- '0x7ff7c2ac3baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+
+  '
+- '0x7ff7c2ac341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+
+  '
+- '0x7ff7c2ac35ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+
+  '
+- '0x7ff7c2b75dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+
+  '
+- '0x7ff7c2b82b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+
+  '
+- '0x7ff7c2a516a0 Alr.Main at alr-main.adb:13
+
+  '
+- '0x7ff7c2a55270 Main at b__alr-main.adb:2454
+
+  '
+- '0x7ff7c2a5133e __tmainCRTStartup at ???
+
+  '
+- '0x7ff7c2a51144 mainCRTStartup at ???
+
+  '
+- '[C:\Windows\System32\KERNEL32.DLL]
+
+  '
+- '0x7ff9c8e3dd35
+
+  '
+- '[C:\Windows\SYSTEM32\ntdll.dll]
+
+  '
+- '0x7ff9c9d5f2da
+
+  '
+- '
+
+  '
+- 'stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+
+  '
+- 'stderr: alire-roots.adb:202
+
+  '
+- 'stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+
+  '
+- '[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+
+  '
+- '0x7ff7c335313c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:202
+
+  '
+- '0x7ff7c33511da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+
+  '
+- '0x7ff7c337912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+
+  '
+- '0x7ff7c33e82f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+
+  '
+- '0x7ff7c33e7424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+
+  '
+- '0x7ff7c337922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+
+  '
+- '0x7ff7c33792fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+
+  '
+- '0x7ff7c33517a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+
+  '
+- '0x7ff7c3351912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+
+  '
+- '0x7ff7c2ac3baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+
+  '
+- '0x7ff7c2ac341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+
+  '
+- '0x7ff7c2ac35ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+
+  '
+- '0x7ff7c2b75dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+
+  '
+- '0x7ff7c2b82b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+
+  '
+- '0x7ff7c2a516a0 Alr.Main at alr-main.adb:13
+
+  '
+- '0x7ff7c2a55270 Main at b__alr-main.adb:2454
+
+  '
+- '0x7ff7c2a5133e __tmainCRTStartup at ???
+
+  '
+- '0x7ff7c2a51144 mainCRTStartup at ???
+
+  '
+- '[C:\Windows\System32\KERNEL32.DLL]
+
+  '
+- '0x7ff9c8e3dd35
+
+  '
+- '[C:\Windows\SYSTEM32\ntdll.dll]
+
+  '
+- '0x7ff9c9d5f2da
+
+  '
+- '
+
+  '
+- 'ERROR: Compilation failed.
+
+  '
+platform: windows
+status: failing
+version: 7.0.0

@@ -1,0 +1,116 @@
+Test ran at 2027-01-01 12:38:55.487414+00:00
+
+SOLUTION:
+swig4ada_gui=1.0.0: A GUI to draft, edit and check the interface files of swig4ada.
+Origin: commit b7f2b31ff78b62cd0dafc88a2e60333b235c2b95 from https://github.com/charlie5/swig4ada-gui.git
+Available when: (case OS is Linux => True, others => False)
+Properties:
+   Author: Rod Kay
+   Configuration: no modifiers
+   Description: A GUI to draft, edit and check the interface files of swig4ada.
+   Executable: swig4ada_gui
+   GPR Scenario: Lace_Build_Mode := debug | fast | profile | small
+   GPR Scenario: Swig4ada_GUI_Toolchain := system | alire
+   GPR External: Swig4ada_GUI_Toolchain := alire
+   License: MIT
+   Long_Description: An editor of the interface files ('.i') of swig4ada, a fork of SWIG 4.5.1 whose module '-ada' generates Ada
+bindings to libraries of C and of C++. It drafts an interface file from the headers of a library, or of a package
+of pkg-config, runs swig4ada on it, compiles the binding which it writes and links it with the library, and makes
+the fixes of the messages which can not be wrong, round after round, until the binding builds. It then writes a
+project which builds the binding, for a program to 'with'.
+
+   $ alr run [-- foo.i]
+
+The window is of GtkAda (GTK 3). The GUI runs, as it needs them, the 'swig4ada' of the PATH (not upstream SWIG,
+which has no '-ada'), gcc, g++, gprbuild and pkg-config, and the pretty printers of the system where it has them
+('gnatpp', 'clang-format'). It asks once for the folder of swig4ada's support packages, which every binding needs;
+but run by 'alr exec' within a crate which depends on the crate 'swig4ada_support', it takes that crate's, and the
+project which it writes of a binding 'with's that crate's project.
+
+'documents/users_guide.md' is the guide to the window. The tests are not of the crate: they need Ahven, which the
+index has not, and are built with gprbuild ('applet/test/suite').
+
+The crate is for Linux, as the GUI reads the folders of its headers and libraries as Linux has them.
+
+   Maintainer: Rod Kay <rodakay5@gmail.com>
+   Maintainers_Logins: charlie5
+   Name: swig4ada_gui
+   Project_File: applet/launcher/launcher.gpr
+   Tag: binding
+   Tag: swig
+   Tag: gui
+   Tag: gtk
+   Tag: editor
+   Version: 1.0.0
+   Website: https://github.com/charlie5/swig4ada-gui
+Dependencies (direct):
+   gnat^15
+   gtkada>=26
+Dependencies (solution):
+   gnat=15.3.1 (gnat_native)
+   gtkada=27.0.0
+   libgtk3=3.24.52
+   make=4.4.1
+   pkg_config=2.5.1
+Dependencies (graph):
+   gtkada=27.0.0      --> libgtk3=3.24.52 (>=3.24.24)
+   gtkada=27.0.0      --> make=4.4.1 (*)
+   gtkada=27.0.0      --> pkg_config=2.5.1 (*)
+   swig4ada_gui=1.0.0 --> gnat=15.3.1 (gnat_native) (^15)
+   swig4ada_gui=1.0.0 --> gtkada=27.0.0 (>=26)
+
+
+LOG:
+[alr test] Testing swig4ada_gui=1.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get swig4ada_gui=1.0.0
+Note: Deploying swig4ada_gui=1.0.0...
+
+swig4ada_gui=1.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat       15.3.1  (new,gnat_native,binary)
+   +  gtkada     27.0.0  (new)
+   +b libgtk3    3.24.52 (new,indirect,system package)
+   +b make       4.4.1   (new,indirect,system package)
+   +b pkg_config 2.5.1   (new,indirect,system package)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building swig4ada_gui=1.0.0/applet/launcher/launcher.gpr...
+Setup
+   [mkdir]        object directory for project Swig4Ada_GUI
+   [mkdir]        object directory for project Launcher
+Compile
+   [Ada]          launcher.adb
+   [Ada]          swig4ada_gui.ads
+   [Ada]          swig4ada_gui-main_window.adb
+   [Ada]          swig4ada_gui-bound.adb
+   [Ada]          swig4ada_gui-compiler.adb
+   [Ada]          swig4ada_gui-coverage.adb
+   [Ada]          swig4ada_gui-declaration.adb
+   [Ada]          swig4ada_gui-directive.adb
+   [Ada]          swig4ada_gui-draft.adb
+   [Ada]          swig4ada_gui-filenames.adb
+   [Ada]          swig4ada_gui-fix.adb
+   [Ada]          swig4ada_gui-generator.adb
+   [Ada]          swig4ada_gui-header.adb
+   [Ada]          swig4ada_gui-history.adb
+   [Ada]          swig4ada_gui-macro.adb
+   [Ada]          swig4ada_gui-message.adb
+   [Ada]          swig4ada_gui-module.adb
+   [Ada]          swig4ada_gui-pkg_config.adb
+   [Ada]          swig4ada_gui-pretty.adb
+   [Ada]          swig4ada_gui-saved_options.adb
+   [Ada]          swig4ada_gui-saved_runs.adb
+   [Ada]          swig4ada_gui-search.adb
+   [Ada]          swig4ada_gui-syntax.adb
+   [Ada]          swig4ada_gui-text_file.adb
+   [Ada]          swig4ada_gui-counts.adb
+   [Ada]          swig4ada_gui-exports.adb
+   [Ada]          swig4ada_gui-template.adb
+Bind
+   [gprbind]      launcher.bexch
+   [Ada]          launcher.ali
+Link
+   [link]         launcher.adb
+Success: Build finished successfully in 32.85 seconds.
+Found declared GPR file: applet/launcher/launcher.gpr
+[alr test] Test completed SUCCESSFULLY

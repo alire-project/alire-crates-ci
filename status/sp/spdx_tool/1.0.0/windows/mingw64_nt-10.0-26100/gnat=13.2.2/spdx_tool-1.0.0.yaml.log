@@ -1,0 +1,322 @@
+Test ran at 2026-12-30 01:00:35.041763+00:00
+
+SOLUTION:
+spdx_tool=1.0.0: SPDX license detection and management tool
+Origin: commit a2c70523a2c712053ef6f4780b1dc0e875782058 from https://gitlab.com/stcarrez/spdx-tool.git
+Properties:
+   Post_Fetch run: sh ./alire-setup.sh (from ${CRATE_ROOT}/.)
+   Author: ciceron
+   Description: SPDX license detection and management tool
+   Executable: spdx-tool
+   case OS is
+      when Freebsd => GPR External: USE_MAGICADA := no
+      when Linux => GPR External: USE_MAGICADA := yes
+      when Macos => GPR External: USE_MAGICADA := no
+      when Windows => GPR External: USE_MAGICADA := no
+   License: Apache-2.0
+   Long_Description: spdx-tool scans the source files to identify licenses and allows to update them in order to use the
+SPDX license format.  It can be used to:
+
+* identify the license used in source files of a project,
+* produce a JSON/XML report for the licenses found with the list of files,
+* replace a license header by the [SPDX license](https://spdx.org/licenses/) tag equivalent.
+
+Identify licenses used in a project:
+
+```
+spdx-tool
+```
+
+Identify files matching a given license:
+
+```
+spdx-tool --only-licenses=Apache-2.0 -f
+```
+
+Check the license header before replacing it:
+
+```
+spdx-tool --only-licenses=Apache-2.0 --print-license --line-number src
+```
+
+Replace the license header by the `SPDX-License-Identifier` header:
+
+```
+spdx-tool --only-licenses=Apache-2.0 --update=spdx src
+```
+
+Build an XML or JSON report of files with their licenses:
+
+```
+spdx-tool --output-xml=report.xml
+```
+
+## Documentation
+
+* Man page: [spdx-tool (1)](https://gitlab.com/stcarrez/spdx-tool/-/blob/main/docs/spdx-tool.md?ref_type=heads)
+
+
+   Maintainer: ciceron <Stephane.Carrez@gmail.com>
+   Maintainers_Logins: stcarrez
+   Name: spdx_tool
+   Project_File: spdx_tool.gpr
+   Tag: tools
+   Tag: spdx
+   Tag: license
+   Version: 1.0.0
+   Website: https://github.com/stcarrez/spdx-tool
+Dependencies (direct):
+   case OS is
+      when Linux => magicada^1
+   ada_toml~0.5.0
+   ansiada^1.0.0
+   intl^1.0.1
+   printer_toolkit~0.2.0
+   sciada~0.4.0
+   spdx~0.2.0
+   utilada^2.8.0
+   utilada_xml^2.8.0
+Dependencies (solution):
+   ada_toml=0.5.0
+   ansiada=1.1.0
+   gnat=13.2.2 (gnat_native)
+   intl=1.0.1
+   printer_toolkit=0.2.0
+   sciada=0.4.0
+   spdx=0.2.0
+   utilada=2.9.0
+   utilada_xml=2.9.0
+   xmlada=25.0.0
+Dependencies (graph):
+   printer_toolkit=0.2.0 --> ansiada=1.1.0 (^1.0.0)
+   spdx_tool=1.0.0       --> ada_toml=0.5.0 (~0.5.0)
+   spdx_tool=1.0.0       --> ansiada=1.1.0 (^1.0.0)
+   spdx_tool=1.0.0       --> intl=1.0.1 (^1.0.1)
+   spdx_tool=1.0.0       --> printer_toolkit=0.2.0 (~0.2.0)
+   spdx_tool=1.0.0       --> sciada=0.4.0 (~0.4.0)
+   spdx_tool=1.0.0       --> spdx=0.2.0 (~0.2.0)
+   spdx_tool=1.0.0       --> utilada=2.9.0 (^2.8.0)
+   spdx_tool=1.0.0       --> utilada_xml=2.9.0 (^2.8.0)
+   utilada_xml=2.9.0     --> utilada=2.9.0 (^2.9.0)
+   utilada_xml=2.9.0     --> xmlada=25.0.0 (^24.0|^25.0)
+   xmlada=25.0.0         --> gnat=13.2.2 (gnat_native) (>=11)
+
+
+LOG:
+[alr test] Testing spdx_tool=1.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get spdx_tool=1.0.0
+Note: Deploying spdx_tool=1.0.0...
+Note: Deploying ada_toml=0.5.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+##O=#  #                                                                       
+Note: Deploying ansiada=1.1.0...
+Note: Deploying intl=1.0.1...
+Note: Deploying sciada=0.4.0...
+Note: Deploying spdx=0.2.0...
+Note: Deploying utilada=2.9.0...
+Note: Deploying printer_toolkit=0.2.0...
+Note: Deploying xmlada=25.0.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+##O=#  #                                                                       
+#-#O=#  #                                                                      
+ #-#O=#   #                                                                    
+Note: Deploying utilada_xml=2.9.0...
+
+spdx_tool=1.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +  ada_toml        0.5.0  (new)
+   +  ansiada         1.1.0  (new)
+   +b gnat            13.2.2 (new,gnat_native,indirect,binary)
+   +  intl            1.0.1  (new)
+   +  printer_toolkit 0.2.0  (new)
+   +  sciada          0.4.0  (new)
+   +  spdx            0.2.0  (new)
+   +  utilada         2.9.0  (new)
+   +  utilada_xml     2.9.0  (new)
+   +  xmlada          25.0.0 (new,indirect)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Running post-fetch actions for xmlada=25.0.0...
+configure: loading site script /usr/local/etc/config.site
+checking build system type... x86_64-pc-mingw64
+checking host system type... x86_64-pc-mingw64
+checking target system type... x86_64-pc-mingw64
+checking whether gnat can build shared libs... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether ln -s works... no, using cp -pR
+configure: creating ./config.status
+config.status: creating xmlada_shared.gpr
+config.status: creating Makefile
+config.status: creating tests/dom/default.gpr
+Note: Running post-fetch actions for spdx_tool=1.0.0...
+Note: Building spdx_tool=1.0.0/spdx_tool.gpr...
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\ada_toml_0.5.0_33dcb0dd\0fc349855bfabd9a54eb4b265de021e334d32dc7c12749899a284bedceb998e9\obj\static\dev" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\ada_toml_0.5.0_33dcb0dd\0fc349855bfabd9a54eb4b265de021e334d32dc7c12749899a284bedceb998e9\lib\static\dev" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\spdx_0.2.0_2df9b118\190bec186b88c12baf3f32b3bd94bc238426cd355a6b1dd89088b2d7678ab13e\obj" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\spdx_0.2.0_2df9b118\190bec186b88c12baf3f32b3bd94bc238426cd355a6b1dd89088b2d7678ab13e\lib" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\intl_1.0.1_881966ea\a0a28f6937500cef33da537b6c4046a34f898b1cf16725d34f32c424a781b2fb\obj\development" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\intl_1.0.1_881966ea\a0a28f6937500cef33da537b6c4046a34f898b1cf16725d34f32c424a781b2fb\lib" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\ansiada_1.1.0_405f110b\8f7a288179bac9e6a68edf4f8c0ffecab1798eb7faac0e5fddcd25fc3fa18162\obj\release" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\ansiada_1.1.0_405f110b\8f7a288179bac9e6a68edf4f8c0ffecab1798eb7faac0e5fddcd25fc3fa18162\lib" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\sciada_0.4.0_af24740d\d97285f2f9793130d6ba456ef806b2f8cab371009580cbb50cf18cfd2ea0df04\obj\scicada\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\sciada_0.4.0_af24740d\d97285f2f9793130d6ba456ef806b2f8cab371009580cbb50cf18cfd2ea0df04\lib\sciada\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\utilada_2.9.0_bd635f55\eab756f82f4109c5a7e4c1ceb743ef182baeb130522acf65766758a9762e57b0\obj\utilada_core\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\utilada_2.9.0_bd635f55\eab756f82f4109c5a7e4c1ceb743ef182baeb130522acf65766758a9762e57b0\lib\utilada_core\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\printer_toolkit_0.2.0_dcd7470e\a4c4f9739629a28fb5bf091b2fa8ab89a123182a54815b03055bac716df32396\obj\printer_toolkit\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\printer_toolkit_0.2.0_dcd7470e\a4c4f9739629a28fb5bf091b2fa8ab89a123182a54815b03055bac716df32396\lib\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\xmlada_25.0.0_7f12fe3a\b0131ab91b91aa28704f2c86cc19d71588851835808f51b4132600c1599b3c69\sax\obj\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\xmlada_25.0.0_7f12fe3a\b0131ab91b91aa28704f2c86cc19d71588851835808f51b4132600c1599b3c69\sax\lib\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\utilada_2.9.0_bd635f55\eab756f82f4109c5a7e4c1ceb743ef182baeb130522acf65766758a9762e57b0\obj\utilada_sys\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\utilada_2.9.0_bd635f55\eab756f82f4109c5a7e4c1ceb743ef182baeb130522acf65766758a9762e57b0\lib\utilada_sys\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\ada_util_bd635f55\2eb100ed4f8ed25381fb279b3c989fd6eaa5fa0ee79c6a1f750a5efcaf74c98e\obj\utilada_xml\static" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\ada_util_bd635f55\2eb100ed4f8ed25381fb279b3c989fd6eaa5fa0ee79c6a1f750a5efcaf74c98e\lib\utilada_xml\static" created
+"obj\development" created
+"bin" created
+[Ada Compile]     toml-file_io.adb
+[Ada Compile]     toml-generic_dump.adb
+[Ada Compile]     toml-generic_parse.adb
+[Ada Compile]     toml.adb
+[Ada Compile]     util-serialize-io-xml.adb
+[Ada Compile]     ansiada.ads
+[Ada Compile]     ansiada_config.ads
+[Ada Compile]     intl__none.adb
+[Archive]         libAnsiada.a
+[Ada Compile]     pt-charts-barcharts.adb
+[Archive]         libIntl.a
+[Archive]         libutilada_xml.a
+[Ada Compile]     pt-charts.adb
+[Ada Compile]     pt-colors.adb
+[Ada Compile]     pt-drivers-texts-gnat_io.adb
+[Ada Compile]     pt-drivers-texts.adb
+[Ada Compile]     pt-drivers.ads
+[Ada Compile]     pt-texts.adb
+[Ada Compile]     pt.adb
+[C Compile]       terminal.c
+[Ada Compile]     sci-correlations-pearson.adb
+[Ada Compile]     sci-correlations.ads
+[Ada Compile]     sci-numbers.ads
+[Ada Compile]     sci-occurrences-arrays.adb
+[Ada Compile]     sci-occurrences-finites.adb
+[Ada Compile]     sci-occurrences.ads
+[Ada Compile]     sci-similarities-coo_arrays.adb
+[Ada Compile]     sci-similarities-indefinite_hashed_sets.adb
+[Ada Compile]     sci-similarities-indefinite_ordered_sets.adb
+[Ada Compile]     sci-similarities.adb
+[Archive]         libada_toml.a
+[Ada Compile]     sci-sparse-coo_arrays.adb
+[Ada Compile]     sci-sparse.ads
+[Ada Compile]     sci-statistics-descriptive.adb
+[Ada Compile]     sci-statistics.ads
+[Ada Compile]     sci-vectorizers-counters.adb
+[Ada Compile]     sci-vectorizers-indefinite_counters.adb
+[Ada Compile]     sci-vectorizers-transformers.adb
+[Archive]         libprinter_toolkit.a
+[Ada Compile]     sci-vectorizers.ads
+[Ada Compile]     sci.ads
+[Ada Compile]     spdx-exceptions.adb
+[Ada Compile]     spdx-licenses.adb
+[Ada Compile]     spdx.adb
+[Archive]         libsciada.a
+[Ada Compile]     util-beans-basic-lists.adb
+[Ada Compile]     util-beans-basic-ranges.adb
+[Ada Compile]     util-beans-basic.ads
+[Ada Compile]     util-beans-factory.adb
+[Ada Compile]     util-beans-lists-strings.adb
+[Ada Compile]     util-beans-lists.ads
+[Ada Compile]     util-beans-methods.ads
+[Ada Compile]     util-beans-objects-datasets.adb
+[Ada Compile]     util-beans-objects-enums.adb
+[Ada Compile]     util-beans-objects-hash.adb
+[Ada Compile]     util-beans-objects-iterators.adb
+[Ada Compile]     util-beans-objects-lists.adb
+[Ada Compile]     util-beans-objects-maps.adb
+[Ada Compile]     util-beans-objects-pairs.adb
+[Ada Compile]     util-beans-objects-records.adb
+[Ada Compile]     util-beans-objects-time.adb
+[Ada Compile]     util-beans-objects-to_access.adb
+[Archive]         libSpdx.a
+[Ada Compile]     util-beans-objects-vectors.adb
+[Ada Compile]     util-beans-objects.adb
+[Ada Compile]     util-beans-ranges.ads
+[Ada Compile]     util-beans.ads
+[Ada Compile]     util-commands-consoles-text.adb
+[Ada Compile]     util-commands-consoles.adb
+[Ada Compile]     util-commands-drivers.adb
+[Ada Compile]     util-commands-parsers-gnat_parser.adb
+[Ada Compile]     util-commands-parsers.adb
+[Ada Compile]     util-commands-raw_io.ads
+[Ada Compile]     util-commands-text_io.ads
+[Ada Compile]     util-commands.adb
+[Ada Compile]     util-dates-formats.adb
+[Ada Compile]     util-dates-iso8601.adb
+[Ada Compile]     util-dates-rfc7231.adb
+[Ada Compile]     util-dates-simple_format.adb
+[Ada Compile]     util-dates.adb
+util-dates-to_ada_time_64.adb:17:43: error: "To_Duration_64" not declared in "Conversions"
+util-dates-to_ada_time_64.adb:19:22: error: "To_Ada_Time_64" not declared in "Conversions"
+utilada_base.gpr: error: [Ada Compile] util-dates.adb (utilada_base.gpr) failed with status 1
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\3d061933-4063-463a-b1d0-cced32c0df3e\spdx_tool_1.0.0_a2c70523\spdx_tool.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\3d061933-4063-463a-b1d0-cced32c0df3e\spdx_tool_1.0.0_a2c70523\spdx_tool.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: ALIRE.CHECKED_ERROR
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\3d061933-4063-463a-b1d0-cced32c0df3e\spdx_tool_1.0.0_a2c70523\spdx_tool.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+0x7ff6f279da2a Semantic_Versioning.Basic.Restrictions.First_Index at alire.adb:284
+0x7ff6f239595b Semantic_Versioning.Basic.Restrictions.First_Index at alire-os_lib-subprocess.adb:111
+0x7ff6f264cba1 Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:22
+0x7ff6f264dd5d Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:68
+0x7ff6f2572d64 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:189
+0x7ff6f25711da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+0x7ff6f259912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+0x7ff6f26082f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+0x7ff6f2607424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+0x7ff6f259922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+0x7ff6f25992fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+0x7ff6f25717a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+0x7ff6f2571912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+0x7ff6f1ce3baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+0x7ff6f1ce341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+0x7ff6f1ce35ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+0x7ff6f1d95dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+0x7ff6f1da2b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+0x7ff6f1c716a0 Alr.Main at alr-main.adb:13
+0x7ff6f1c75270 Main at b__alr-main.adb:2454
+0x7ff6f1c7133e __tmainCRTStartup at ???
+0x7ff6f1c71144 mainCRTStartup at ???
+[C:\Windows\System32\KERNEL32.DLL]
+0x7ffff617dd35
+[C:\Windows\SYSTEM32\ntdll.dll]
+0x7ffff755f2da
+
+stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+stderr: alire-roots.adb:202
+stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+0x7ff6f257313c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:202
+0x7ff6f25711da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+0x7ff6f259912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+0x7ff6f26082f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+0x7ff6f2607424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+0x7ff6f259922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+0x7ff6f25992fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+0x7ff6f25717a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+0x7ff6f2571912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+0x7ff6f1ce3baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+0x7ff6f1ce341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+0x7ff6f1ce35ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+0x7ff6f1d95dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+0x7ff6f1da2b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+0x7ff6f1c716a0 Alr.Main at alr-main.adb:13
+0x7ff6f1c75270 Main at b__alr-main.adb:2454
+0x7ff6f1c7133e __tmainCRTStartup at ???
+0x7ff6f1c71144 mainCRTStartup at ???
+[C:\Windows\System32\KERNEL32.DLL]
+0x7ffff617dd35
+[C:\Windows\SYSTEM32\ntdll.dll]
+0x7ffff755f2da
+
+ERROR: Compilation failed.

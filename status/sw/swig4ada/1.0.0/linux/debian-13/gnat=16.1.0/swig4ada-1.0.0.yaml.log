@@ -1,0 +1,547 @@
+Test ran at 2027-01-01 13:11:16.875889+00:00
+
+SOLUTION:
+swig4ada=1.0.0: A fork of SWIG which generates Ada bindings to C and C++ libraries.
+Origin: commit 298cb942703cd2fe0629a502ccf79e6b7a60d7c0 from https://github.com/charlie5/swig4ada.git
+Available when: (case OS is Linux => True, others => False)
+Properties:
+   Author: Rod Kay
+   Author: The SWIG developers
+   Configuration: no modifiers
+   Description: A fork of SWIG which generates Ada bindings to C and C++ libraries.
+   Environment: PATH=${CRATE_ROOT}/ada-build:${PATH}
+   Executable: swig4ada
+   GPR Scenario: Swig4ada_Build_Mode := debug | release | fast | small
+   License: GPL-3.0-or-later
+   Long_Description: SWIG 4.5.1 with a language module, '-ada', which generates a thin Ada binding to a library of C or of C++:
+
+   $ swig4ada -ada [-c++] [-I<dir>] [-outdir <dir>] foo.i
+
+writes a family of Ada specs and the wrapper file 'foo_wrap.c' (or 'foo_wrap.cxx'), which a program compiles
+and links with the library. The specs need the packages of the crate 'swig4ada_support'.
+
+The tool is built with the GMP and PCRE2 libraries of the system, and with the binding to GMP of the crate
+'cbound_gmp', which swig4ada itself generated.
+
+The tool is 'swig4ada' and never 'swig'. 'alr install' installs it as '<prefix>/bin/swig4ada' and the library
+of SWIG, the folder 'Lib' of the crate, as '<prefix>/share/swig/4.5.1'. The tool reads the library from where
+it stands beside its own executable, installed ('../share/swig/4.5.1') or in the crate ('../Lib'), so it finds
+it under any prefix; the folder which the variable SWIG_LIB names comes ahead of both. The crate sets no
+SWIG_LIB, as a SWIG which is not this one reads that variable too.
+
+The crate is for Linux: the tool has not been built on macOS, and is not ready for Windows (it would not find
+its library there, and cBound's binding to GMP takes the integer types of C as Linux has them).
+
+   Maintainer: Rod Kay <rodakay5@gmail.com>
+   Maintainers_Logins: charlie5
+   Name: swig4ada
+   Project_File: ada-build/swig_applet.gpr
+   Tag: binding
+   Tag: generator
+   Tag: swig
+   Tag: c
+   Tag: cxx
+   Version: 1.0.0
+   Website: https://github.com/charlie5/swig4ada
+Dependencies (direct):
+   cbound_gmp^1.0.0
+   gnat>=12
+   libgmp*
+   libpcre2*
+   swig4ada_support^1.0.0
+Dependencies (solution):
+   cbound_gmp=1.0.0
+   gnat=16.1.0 (gnat_native)
+   libgmp=6.3.0
+   libpcre2=10.46.0
+   swig4ada_support=1.0.0
+Dependencies (graph):
+   cbound_gmp=1.0.0       --> gnat=16.1.0 (gnat_native) (>=12)
+   cbound_gmp=1.0.0       --> libgmp=6.3.0 (>=6.3.0)
+   cbound_gmp=1.0.0       --> swig4ada_support=1.0.0 (^1.0.0)
+   swig4ada=1.0.0         --> cbound_gmp=1.0.0 (^1.0.0)
+   swig4ada=1.0.0         --> gnat=16.1.0 (gnat_native) (>=12)
+   swig4ada=1.0.0         --> libgmp=6.3.0 (*)
+   swig4ada=1.0.0         --> libpcre2=10.46.0 (*)
+   swig4ada=1.0.0         --> swig4ada_support=1.0.0 (^1.0.0)
+   swig4ada_support=1.0.0 --> gnat=16.1.0 (gnat_native) (>=12)
+
+
+LOG:
+[alr test] Testing swig4ada=1.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get swig4ada=1.0.0
+Note: Deploying swig4ada=1.0.0...
+Note: Deploying libpcre2=10.46.0...
+The system package 'libpcre2-dev' is about to be installed.
+This action might require admin privileges and impact your system installation.
+Do you want Alire to install this system package?
+Using default: Yes
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 28822 files and directories currently installed.)
+Preparing to unpack .../libpcre2-8-0_10.46-1~deb13u3_amd64.deb ...
+Unpacking libpcre2-8-0:amd64 (10.46-1~deb13u3) over (10.45-1) ...
+Setting up libpcre2-8-0:amd64 (10.46-1~deb13u3) ...
+Selecting previously unselected package libpcre2-16-0:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 28822 files and directories currently installed.)
+Preparing to unpack .../libpcre2-16-0_10.46-1~deb13u3_amd64.deb ...
+Unpacking libpcre2-16-0:amd64 (10.46-1~deb13u3) ...
+Selecting previously unselected package libpcre2-32-0:amd64.
+Preparing to unpack .../libpcre2-32-0_10.46-1~deb13u3_amd64.deb ...
+Unpacking libpcre2-32-0:amd64 (10.46-1~deb13u3) ...
+Selecting previously unselected package libpcre2-posix3:amd64.
+Preparing to unpack .../libpcre2-posix3_10.46-1~deb13u3_amd64.deb ...
+Unpacking libpcre2-posix3:amd64 (10.46-1~deb13u3) ...
+Selecting previously unselected package libpcre2-dev:amd64.
+Preparing to unpack .../libpcre2-dev_10.46-1~deb13u3_amd64.deb ...
+Unpacking libpcre2-dev:amd64 (10.46-1~deb13u3) ...
+Setting up libpcre2-16-0:amd64 (10.46-1~deb13u3) ...
+Setting up libpcre2-32-0:amd64 (10.46-1~deb13u3) ...
+Setting up libpcre2-posix3:amd64 (10.46-1~deb13u3) ...
+Setting up libpcre2-dev:amd64 (10.46-1~deb13u3) ...
+Processing triggers for libc-bin (2.41-12) ...
+Note: Deploying swig4ada_support=1.0.0...
+Note: Deploying cbound_gmp=1.0.0...
+
+swig4ada=1.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +  cbound_gmp       1.0.0   (new)
+   +b gnat             16.1.0  (new,gnat_native,binary)
+   +b libgmp           6.3.0   (new,system package)
+   +b libpcre2         10.46.0 (new,system package)
+   +  swig4ada_support 1.0.0   (new)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building swig4ada=1.0.0/ada-build/swig_applet.gpr...
+Setup
+   [mkdir]        object directory for project swig4ada_Support
+   [mkdir]        object directory for project GMP_c
+   [mkdir]        library directory for project GMP_c
+   [mkdir]        library ALI directory for project GMP_c
+   [mkdir]        object directory for project swig_Applet_C
+Compile
+   [C++]          swigmain.cxx
+   [Ada]          ada_language.adb
+   [C]            swig_core_wrap.c
+   [C]            doh_wrap.c
+   [C]            expr.c
+   [C]            cpp.c
+   [C]            templ.c
+   [C]            util.c
+   [C]            parser.c
+   [C]            cscanner.c
+   [C]            typesys.c
+   [C]            include.c
+   [C]            wrapfunc.c
+   [C]            typemap.c
+   [C]            extend.c
+   [C]            stype.c
+   [C]            typeobj.c
+   [C]            fragment.c
+   [C]            constraints.c
+   [C]            error.c
+   [C]            tree.c
+   [C]            misc.c
+   [C]            cwrap.c
+   [C]            getopt.c
+   [C]            scanner.c
+   [C]            parms.c
+   [C]            deprecate.c
+   [C]            naming.c
+   [C]            symbol.c
+   [C]            list.c
+   [C]            void.c
+   [C]            fio.c
+   [C]            base.c
+   [C]            file.c
+   [C]            hash.c
+   [C]            memory.c
+   [C]            string.c
+   [C++]          gmp_wrap.cxx
+   [ada]          gmp_c-mpz_ptr.ads
+   [ada]          gmp_c-pointer_pointers.ads
+gmp_c-mpz_ptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mp_rat.ads
+gmp_c-mp_rat.ads:4:16: warning: no entities of "Interfaces.C" are referenced [-gnatwu]
+gmp_c-mp_rat.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-mp_rat.ads:6:18: warning: unit "Interfaces.C.Pointers" is not referenced [-gnatwu]
+   [ada]          gmp_c-mpq_srcptr.ads
+gmp_c-mpq_srcptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mp_srcptr.ads
+gmp_c-pointer_pointers.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mpf_srcptr.ads
+gmp_c-mp_srcptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c.ads
+gmp_c-mpf_srcptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-a_a_mpz_struct.ads
+gmp_c.ads:5:06: warning: redundant with clause [-gnatwr]
+gmp_c.ads:6:01: warning: use clause for package "C" has no effect [-gnatwu]
+   [ada]          gmp_c-gmp_randstate_t.ads
+gmp_c-a_a_mpz_struct.ads:4:06: warning: redundant with clause [-gnatwr]
+gmp_c-a_a_mpz_struct.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-gmp_randstate_srcptr.ads
+gmp_c-gmp_randstate_t.ads:6:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-gmp_randstate_t.ads:31:09: warning: array aggregate using () is an obsolescent syntax, use [] instead [-gnatwj]
+   [ada]          gmp_c-mp_ptr.ads
+gmp_c-gmp_randstate_srcptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads
+gmp_c-mp_ptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mpf_t.ads
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: in instantiation at i-cpoint.adb:160 [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: Unchecked_Union discriminants cannot be determined [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: Program_Error will be raised for equality operation [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: in instantiation at i-cpoint.adb:206 [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: Unchecked_Union discriminants cannot be determined [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: Program_Error will be raised for equality operation [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: in instantiation at i-cpoint.adb:287 [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: Unchecked_Union discriminants cannot be determined [enabled by default]
+gmp_c-a_a_gmp_randstate_struct_a_mp_algdata.ads:36:04: warning: Program_Error will be raised for equality operation [enabled by default]
+   [ada]          gmp_c-mpq_ptr.ads
+   [ada]          gmp_c-mp_int.ads
+gmp_c-mp_int.ads:4:16: warning: no entities of "Interfaces.C" are referenced [-gnatwu]
+gmp_c-mp_int.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-mp_int.ads:6:18: warning: unit "Interfaces.C.Pointers" is not referenced [-gnatwu]
+   [ada]          gmp_c-a_a_mpq_struct.ads
+gmp_c-mpf_t.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-mpf_t.ads:27:09: warning: array aggregate using () is an obsolescent syntax, use [] instead [-gnatwj]
+   [ada]          gmp_c-a_a_mpf_struct.ads
+gmp_c-mpq_ptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-a_a_gmp_randstate_struct.ads
+gmp_c-a_a_mpq_struct.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mpq_t.ads
+gmp_c-a_a_mpf_struct.ads:4:06: warning: redundant with clause [-gnatwr]
+gmp_c-a_a_mpf_struct.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mpz_srcptr.ads
+gmp_c-a_a_gmp_randstate_struct.ads:6:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-a_a_gmp_randstate_struct.ads:36:12: warning: array aggregate using () is an obsolescent syntax, use [] instead [-gnatwj]
+   [ada]          gmp_c-gmp_randstate_ptr.ads
+gmp_c-mpz_srcptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-mpz_t.ads
+gmp_c-mpq_t.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-mpq_t.ads:27:09: warning: array aggregate using () is an obsolescent syntax, use [] instead [-gnatwj]
+   [ada]          gmp_c-mpf_ptr.ads
+gmp_c-gmp_randstate_ptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-binding.ads
+gmp_c-mpf_ptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [ada]          gmp_c-pointers.ads
+gmp_c-mpz_t.ads:5:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+gmp_c-mpz_t.ads:27:09: warning: array aggregate using () is an obsolescent syntax, use [] instead [-gnatwj]
+   [ada]          gmp.ads
+   [ada]          gmp-discrete.adb
+gmp_c-binding.ads:18:06: warning: redundant with clause [-gnatwr]
+gmp_c-binding.ads:19:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [C++]          swigmod_wrap.cxx
+   [C++]          platform_macros.cxx
+gmp_c-pointers.ads:4:01: warning: "C" is already use-visible through previous use_clause at gmp_c.ads:6 [-gnatwr]
+   [C++]          doxyparser.cxx
+   [C++]          doxytranslator.cxx
+   [C++]          pydoc.cxx
+   [C++]          doxyentity.cxx
+   [C++]          javadoc.cxx
+   [C++]          csharpdoc.cxx
+   [C++]          guile.cxx
+   [C++]          emit.cxx
+   [C++]          lang.cxx
+   [C++]          c.cxx
+   [C++]          xml.cxx
+   [C++]          directors.cxx
+   [C++]          tcl8.cxx
+   [C++]          overload.cxx
+   [C++]          php.cxx
+   [C++]          typepass.cxx
+   [C++]          ocaml.cxx
+   [C++]          contract.cxx
+   [C++]          r.cxx
+   [C++]          csharp.cxx
+   [C++]          interface.cxx
+   [C++]          go.cxx
+   [C++]          lua.cxx
+   [C++]          utils.cxx
+   [C++]          python.cxx
+   [C++]          main.cxx
+   [C++]          ruby.cxx
+   [C++]          perl5.cxx
+   [C++]          d.cxx
+   [C++]          nested.cxx
+   [C++]          allocate.cxx
+   [C++]          java.cxx
+   [C++]          scilab.cxx
+   [C++]          javascript.cxx
+   [C++]          octave.cxx
+   [Ada]          swig.ads
+   [Ada]          swig-pointers.ads
+swig-pointers.ads:11:08: warning: "Interfaces" is already use-visible through previous use_clause at swig.ads:12 [-gnatwr]
+ada_language.adb:19:06: warning: redundant with clause in body [-gnatwr]
+ada_language.adb:25:06: warning: redundant with clause in body [-gnatwr]
+ada_language.adb:26:06: warning: redundant with clause in body [-gnatwr]
+ada_language.adb:36:06: warning: redundant with clause in body [-gnatwr]
+ada_language.adb:431:07: warning: use clause for type "DOH_Pointer" defined at dohs-pointers.ads:17 has no effect [-gnatwu]
+ada_language.adb:491:07: warning: use clause for package "Utility" has no effect [-gnatwu]
+ada_language.adb:656:23: warning: "Strings" is already use-visible through previous use_clause at line 41 [-gnatwr]
+ada_language.adb:1502:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language.adb:1554:80: warning: redundant conversion, expression is of type "Node_Pointer" [-gnatwr]
+ada_language.adb:1651:14: warning: "Strings" is already use-visible through previous use_clause at line 41 [-gnatwr]
+ada_language.adb:1652:22: warning: "Fixed" is already use-visible through previous use_clause at line 41 [-gnatwr]
+ada_language.adb:2046:20: warning: redundant conversion, expression is of type "String_Pointer" [-gnatwr]
+ada_language.adb:2244:13: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:2244:13: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:3599:85: warning: redundant conversion, expression is of type "View" [-gnatwr]
+ada_language.adb:4809:07: warning: use clause for type "swig_Module_view" defined at swig_module.ads:35 has no effect [-gnatwu]
+ada_language.adb:4828:10: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:4828:10: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:5004:16: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:5004:16: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:5409:13: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:5409:13: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:5959:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:5959:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:6128:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:6128:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:6235:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:6235:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:6739:07: warning: use clause for type "swig_Module_view" defined at swig_module.ads:35 has no effect [-gnatwu]
+ada_language.adb:6989:10: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:6989:10: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:7210:10: warning: use clause for type "Interfaces.C.int" has no effect [-gnatwu]
+ada_language.adb:7250:28: warning: "Fixed" is already use-visible through previous use_clause at line 41 [-gnatwr]
+ada_language.adb:7312:20: warning: "Strings" is already use-visible through previous use_clause at line 41 [-gnatwr]
+ada_language.adb:7313:28: warning: "Fixed" is already use-visible through previous use_clause at line 41 [-gnatwr]
+ada_language.adb:8432:07: warning: use clause for type "Interfaces.C.int" has no effect [-gnatwu]
+ada_language.adb:11608:07: warning: use clause for type "Ada.Containers.Hash_Type" has no effect [-gnatwu]
+ada_language.adb:12301:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:12301:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:13619:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:13619:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:14113:13: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language.adb:14113:13: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language.adb:14740:07: warning: use clause for type "doh_Node" defined at doh_support.ads:23 has no effect [-gnatwu]
+ada_language.adb:14814:14: warning: "swig_type_Maps_of_c_type" is already use-visible through previous use_clause at ada_language.ads:278 [-gnatwr]
+ada_language.adb:15674:10: warning: "Int" is already use-visible through previous use_type_clause at line 15643 [-gnatwr]
+ada_language.adb:15674:10: warning: use clause for type "Interfaces.C.int" has no effect [-gnatwu]
+ada_language-array_aggregate.adb:68:77: warning: array aggregate using () is an obsolescent syntax, use [] instead [-gnatwj]
+ada_language-constantwrapper.adb:47:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language-classhandler.adb:117:83: warning: redundant conversion, "node_Type" is of type "SwigType_Pointer" [-gnatwr]
+ada_language-classhandler.adb:651:13: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-destructorhandler.adb:229:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language-bind_constructors_of_abstract_class.adb:32:04: warning: use clause for type "swig_Module_view" defined at swig_module.ads:35 has no effect [-gnatwu]
+ada_language-bind_constructors_of_abstract_class.adb:331:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-bind_constructors_of_abstract_class.adb:358:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-bind_constructors_of_abstract_class.adb:397:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-bind_the_director.adb:31:04: warning: use clause for type "swig_Module_view" defined at swig_module.ads:35 has no effect [-gnatwu]
+ada_language-new_c_function.adb:117:72: warning: redundant conversion, "the_swigType" is of type "SwigType_Pointer" [-gnatwr]
+   [Ada]          ada_language-c_expression_resolver.adb
+   [Ada]          ada_language-forge.adb
+   [Ada]          ada_language-source_generator.adb
+   [Ada]          ada_module.ads
+   [Ada]          ada_utility.adb
+   [Ada]          c_comments.adb
+ada_language-c_expression_resolver.adb:14:17: warning: "Pointers" is already use-visible through previous use_clause at ada_language.ads:49 [-gnatwr]
+ada_language-c_expression_resolver.adb:23:07: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:23:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:92:07: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:92:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:103:07: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:103:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:121:07: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:121:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:130:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language-c_expression_resolver.adb:130:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:170:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language-c_expression_resolver.adb:170:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:239:07: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language-c_expression_resolver.adb:239:07: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:270:10: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:270:10: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:339:10: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:339:10: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:381:10: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:381:10: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:442:10: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:442:10: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:480:10: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:480:10: warning: use clause for type "DOH_Pointer" defined at dohs-pointers.ads:17 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:480:10: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:530:10: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:530:10: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:837:07: warning: use clause for type "Interfaces.C.int" has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:868:07: warning: "Pointer" is already use-visible through previous use_type_clause at ada_language.ads:230 [-gnatwr]
+ada_language-c_expression_resolver.adb:868:07: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+ada_language-c_expression_resolver.adb:928:07: warning: use clause for package "c_Expressions" has no effect [-gnatwu]
+ada_language-c_expression_resolver-value_of_an_argument.adb:11:04: warning: use clause for type "Node_Pointer" defined at swig_core-pointers.ads:129 has no effect [-gnatwu]
+   [Ada]          cpp_mangling.adb
+   [Ada]          dohs.ads
+dohs.ads:5:06: warning: redundant with clause [-gnatwr]
+dohs.ads:6:01: warning: use clause for package "C" has no effect [-gnatwu]
+   [Ada]          dohs-binding.ads
+dohs-binding.ads:9:06: warning: redundant with clause [-gnatwr]
+dohs-binding.ads:10:01: warning: "C" is already use-visible through previous use_clause at dohs.ads:6 [-gnatwr]
+   [Ada]          dohs-const_string_or_char_ptr.ads
+dohs-const_string_or_char_ptr.ads:5:01: warning: "C" is already use-visible through previous use_clause at dohs.ads:6 [-gnatwr]
+   [Ada]          dohs-pointers.ads
+dohs-pointers.ads:4:01: warning: "C" is already use-visible through previous use_clause at dohs.ads:6 [-gnatwr]
+   [Ada]          logger.adb
+   [Ada]          pointer_hash.adb
+   [Ada]          swig_core.ads
+swig_core.ads:6:06: warning: redundant with clause [-gnatwr]
+swig_core.ads:7:01: warning: use clause for package "C" has no effect [-gnatwu]
+   [Ada]          swig_core-binding.ads
+swig_core-binding.ads:12:06: warning: redundant with clause [-gnatwr]
+swig_core-binding.ads:13:01: warning: "C" is already use-visible through previous use_clause at swig_core.ads:7 [-gnatwr]
+   [Ada]          swig_core-wrapper.ads
+swig_core-wrapper.ads:4:01: warning: "C" is already use-visible through previous use_clause at swig_core.ads:7 [-gnatwr]
+   [Ada]          swigg.ads
+   [Ada]          swigg-utility.adb
+   [Ada]          swigmod.ads
+swigmod.ads:7:06: warning: redundant with clause [-gnatwr]
+swigmod.ads:8:01: warning: use clause for package "C" has no effect [-gnatwu]
+   [Ada]          swigmod-binding.ads
+swigmod-binding.ads:12:06: warning: redundant with clause [-gnatwr]
+swigmod-binding.ads:13:01: warning: "C" is already use-visible through previous use_clause at swigmod.ads:8 [-gnatwr]
+swigmod-binding.ads:209:07: warning: "do_base_top.Self" involves a tagged type which does not correspond to any C type [-gnatwx]
+   [Ada]          swigmod-dispatcher.ads
+swigmod-dispatcher.ads:6:06: warning: redundant with clause [-gnatwr]
+swigmod-dispatcher.ads:7:01: warning: "C" is already use-visible through previous use_clause at swigmod.ads:8 [-gnatwr]
+swigmod-dispatcher.ads:9:06: warning: no entities of "System" are referenced [-gnatwu]
+swigmod-dispatcher.ads:10:20: warning: unit "System.Address_To_Access_Conversions" is not referenced [-gnatwu]
+swigmod-dispatcher.ads:280:11: (style) bad capitalization, mixed case required [-gnatyp]
+   [Ada]          transformer.adb
+   [Ada]          ada_package.adb
+ada_package.adb:359:25: warning: "Vectors" is already use-visible through previous use_clause at line 11 [-gnatwr]
+ada_package.adb:370:23: warning: "Vectors" is already use-visible through previous use_clause at line 11 [-gnatwr]
+   [Ada]          ada_parameter.adb
+   [Ada]          ada_subprogram.adb
+   [Ada]          ada_type.adb
+   [Ada]          ada_variable.adb
+   [Ada]          c_declarable.adb
+   [Ada]          c_expressions.adb
+   [Ada]          c_function.adb
+   [Ada]          c_namespace.adb
+transformer.adb:2811:37: warning: use clause for package "Vectors" has no effect [-gnatwu]
+   [Ada]          c_parameter.adb
+   [Ada]          c_type.adb
+   [Ada]          c_variable.adb
+   [Ada]          doh_support.adb
+   [Ada]          swig_core-pointers.ads
+   [Ada]          swig_module.adb
+swig_core-pointers.ads:4:01: warning: "C" is already use-visible through previous use_clause at swig_core.ads:7 [-gnatwr]
+   [Ada]          swigmod-language.ads
+swigmod-language.ads:11:06: warning: redundant with clause [-gnatwr]
+swigmod-language.ads:12:01: warning: "C" is already use-visible through previous use_clause at swigmod.ads:8 [-gnatwr]
+swigmod-language.ads:655:11: (style) bad capitalization, mixed case required [-gnatyp]
+   [Ada]          dohs-dohiterator.ads
+dohs-dohiterator.ads:5:06: warning: redundant with clause [-gnatwr]
+dohs-dohiterator.ads:6:01: warning: "C" is already use-visible through previous use_clause at dohs.ads:6 [-gnatwr]
+   [Ada]          dohs-p_f_p_doh_p_doh_ret_int.ads
+dohs-p_f_p_doh_p_doh_ret_int.ads:5:06: warning: redundant with clause [-gnatwr]
+dohs-p_f_p_doh_p_doh_ret_int.ads:6:01: warning: "C" is already use-visible through previous use_clause at dohs.ads:6 [-gnatwr]
+   [Ada]          swig_core-pointer_pointers.ads
+swig_core-pointer_pointers.ads:5:01: warning: "C" is already use-visible through previous use_clause at swig_core.ads:7 [-gnatwr]
+   [Ada]          swigmod-dispatcher_pointer.ads
+   [Ada]          ada_type-a_subtype.adb
+   [Ada]          ada_type-elementary.ads
+   [Ada]          ada_type-elementary-scalar.adb
+   [Ada]          ada_type-elementary-scalar-discrete.adb
+   [Ada]          ada_type-elementary-scalar-discrete-enumeration.adb
+   [Ada]          ada_context.adb
+   [Ada]          ada_type-composite.ads
+   [Ada]          ada_type-composite-a_record.adb
+   [Ada]          ada_type-composite-an_array.adb
+   [Ada]          ada_type-elementary-an_access.ads
+ada_context.adb:60:35: warning: use of an anonymous access type allocator [-gnatw_a]
+   [Ada]          ada_type-elementary-an_access-to_type.adb
+   [Ada]          ada_type-elementary-scalar-discrete-integer.ads
+   [Ada]          ada_type-elementary-scalar-discrete-integer-modular.adb
+   [Ada]          ada_type-elementary-scalar-discrete-integer-signed.adb
+   [Ada]          ada_type-elementary-scalar-real.adb
+   [Ada]          ada_type-elementary-scalar-real-float.adb
+   [Ada]          ada_type-elementary-an_access-to_subprogram.adb
+   [Ada]          ada_type-elementary-an_access-to_type-interfaces_c_pointer.adb
+   [Ada]          c_module.ads
+   [Ada]          swigmod-language_pointer.ads
+   [Ada]          swigmod-pointers.ads
+   [Ada]          ada_dependence.adb
+swigmod-pointers.ads:4:01: warning: "C" is already use-visible through previous use_clause at swigmod.ads:8 [-gnatwr]
+ada_language-source_generator.adb:3458:10: warning: use clause for type "View" defined at ada_subprogram.ads:101 has no effect [-gnatwu]
+ada_language-source_generator.adb:5594:10: warning: use clause for type "a_value_Kind" defined at ada_variable.ads:21 has no effect [-gnatwu]
+ada_language-source_generator.adb:9088:10: warning: "View" is already use-visible through previous use_type_clause at ada_language.ads:273 [-gnatwr]
+ada_language-source_generator.adb:9088:10: warning: use clause for type "View" defined at c_type.ads:26 has no effect [-gnatwu]
+ada_language-source_generator.adb:9595:31: warning: "Handling" is already use-visible through previous use_clause at line 50 [-gnatwr]
+ada_language-source_generator.adb:9596:13: warning: use clause for type "View" defined at ada_subprogram.ads:101 has no effect [-gnatwu]
+ada_language-source_generator.adb:9596:13: warning: use clause for type "Ada.Containers.Count_Type" has no effect [-gnatwu]
+ada_language-source_generator.adb:9779:13: warning: use clause for type "View" defined at ada_type-composite-a_record.ads:14 has no effect [-gnatwu]
+ada_language-source_generator.adb:9815:07: warning: use clause for type "View" defined at ada_type.ads:21 has no effect [-gnatwu]
+   [Ada]          a_namespace.adb
+   [Ada]          ada_layout.adb
+   [Ada]          ada_rings.adb
+ada_layout.adb:1004:82: warning: aspect Unreferenced specified for "Unused" [enabled by default]
+ada_layout.adb:1165:07: warning: use clause for type "View" defined at ada_type-composite-a_record.ads:14 has no effect [-gnatwu]
+ada_layout.adb:1604:64: warning: aspect Unreferenced specified for "Unused" [enabled by default]
+ada_rings.adb:17:04: warning: use clause for type "Package_view" defined at ada_type.ads:24 has no effect [-gnatwu]
+Build Libraries
+   [gprlib]       GMP_c.lexch
+   [gprlib]       GMP.lexch
+   [archive]      libGMP_c.a
+   [index]        libGMP_c.a
+   [archive]      libGMP.a
+   [index]        libGMP.a
+Bind
+   [gprbind]      swigmain.bexch
+   [Ada]          ada_language.ali -n
+Link
+   [archive]      libswig_applet.a
+   [archive]      libswig_applet.a
+   [index]        libswig_applet.a
+   [link]         swigmain.cxx
+Success: Build finished successfully in 178.01 seconds.
+Found declared GPR file: ada-build/swig_applet.gpr
+[alr test] Test completed SUCCESSFULLY

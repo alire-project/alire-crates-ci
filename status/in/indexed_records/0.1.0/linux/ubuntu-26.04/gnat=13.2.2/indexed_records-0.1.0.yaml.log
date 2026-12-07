@@ -1,0 +1,68 @@
+Test ran at 2027-01-01 00:57:53.418459+00:00
+
+SOLUTION:
+indexed_records=0.1.0: Indexed variable-length records in Zstandard seekable archives
+Origin: commit 8c68832cdc314f4604bf89f4349d22fd75807ab2 from https://github.com/ItsMeSamey/ada-indexed-records.git
+Available when: (case Distribution is Arch => (case Host_Arch is X86_64 => True, others => False), Debian => (case Host_Arch is X86_64 => True, others => False), Ubuntu => (case Host_Arch is X86_64 => True, others => False), others => False)
+Properties:
+   Description: Indexed variable-length records in Zstandard seekable archives
+   License: MIT
+   Maintainer: sanyamsingh504@gmail.com
+   Maintainers_Logins: ItsMeSamey
+   Name: indexed_records
+   Project_File: indexed_records.gpr
+   Project_File: records_cli.gpr
+   Tag: compression
+   Tag: archive
+   Tag: zstd
+   Tag: records
+   Tag: storage
+   Version: 0.1.0
+   Website: https://github.com/ItsMeSamey/ada-indexed-records
+Dependencies (direct):
+   libzstd>=1.5.5 & <2
+Dependencies (solution):
+   libzstd=1.5.7
+Dependencies (graph):
+   indexed_records=0.1.0 --> libzstd=1.5.7 (>=1.5.5 & <2)
+
+
+LOG:
+[alr test] Testing indexed_records=0.1.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get indexed_records=0.1.0
+Note: Deploying indexed_records=0.1.0...
+
+indexed_records=0.1.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b libzstd 1.5.7 (new,system package)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building indexed_records=0.1.0/indexed_records.gpr (1/2)...
+Setup
+   [mkdir]        object directory for project Indexed_Records
+   [mkdir]        library directory for project Indexed_Records
+Compile
+   [Ada]          indexed_records.adb
+   [Ada]          zstd_codec.adb
+Build Libraries
+   [gprlib]       indexed_records.lexch
+   [bind SAL]     indexed_records
+   [Ada]          b__indexed_records.adb
+   [objcopy]      p__indexed_records_0.o
+   [archive]      libindexed_records.a
+   [index]        libindexed_records.a
+Note: Building indexed_records=0.1.0/records_cli.gpr (2/2)...
+Setup
+   [mkdir]        object directory for project Records_CLI
+   [mkdir]        exec directory for project Records_CLI
+Compile
+   [Ada]          records_cli.adb
+Bind
+   [gprbind]      records_cli.bexch
+   [Ada]          records_cli.ali
+Link
+   [link]         records_cli.adb
+Success: Build finished successfully in 2.65 seconds.
+Found declared GPR file: indexed_records.gpr
+Found declared GPR file: records_cli.gpr
+[alr test] Test completed SUCCESSFULLY
