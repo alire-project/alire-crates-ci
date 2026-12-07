@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
     steps:
 
       - uses: actions/checkout@master
@@ -17,11 +20,11 @@ jobs:
 
       - run: bash -v prepare-site.sh
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAGES_UPDATE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Request Github Pages build job
         run: >-
-          curl -L -X POST
+          curl --fail -L -X POST
           -H "Content-Type: application/json"
-          -H "Authorization: token ${{ secrets.GH_PAGES_UPDATE }}"
+          -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}"
           "https://api.github.com/repos/${{ github.repository }}/pages/builds"
