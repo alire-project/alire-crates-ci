@@ -1,0 +1,648 @@
+Test ran at 2026-12-22 00:53:55.569256+00:00
+
+SOLUTION:
+embedded_nrf54l_app=16.1.0: embedded runtime for the nRF54L series
+Origin: source archive embedded-nrf54l_app-16.1.0.tar.gz at https://github.com/damaki/community-bb-runtimes/releases/download/v16.1.0/embedded-nrf54l_app-16.1.0.tar.gz with hashes sha256:d36bfc6ac66068df33a3168ed4d1c24a24ed4f6d6493cf7b654f3efba29fea1f, sha512:4b60fc63fc611467788cbc94e48376940a05743144cf369b62264959ada3b64057e6df0415c3968d252e23c8e357f8d7b371ce158b61ae3d58be9dd822fe9bbf
+Properties:
+   Author: AdaCore
+   Author: Daniel King
+   Config type: Device : Enum (nRF54L05, nRF54L10, nRF54L15, nRF54LS05A, nRF54LS05B, nRF54LV10A, nRF54LM20A, nRF54LM20B) default: 'nRF54L15'
+   Config type: Enable_Glitch_Detector : Boolean default: 'true'
+   Config type: Enable_SWO : Boolean default: 'true'
+   Config type: Enable_Trace : Boolean default: 'false'
+   Config type: Interrupt_Stack_Size : Integer range 1 .. 9223372036854775807 default: '1024'
+   Config type: LFCLK_Src : Enum (LFXO, LFRC, LFSYNT) default: 'LFXO'
+   Config type: MCU_Domain_Speed : Enum (CK64M, CK128M) default: 'CK64M'
+   Config type: Security_Level : Enum (Secure, Non_Secure) default: 'Secure'
+   Config type: Text_IO : Enum (None, Semihosting, Segger_RTT) default: 'Semihosting'
+   Config type: Text_IO_RTT_In_Buffer_Length : Integer range 2 .. 9223372036854775807 default: '32'
+   Config type: Text_IO_RTT_Mode : Enum (No_Block_Trim, Block_When_Full) default: 'No_Block_Trim'
+   Config type: Text_IO_RTT_Out_Buffer_Length : Integer range 2 .. 9223372036854775807 default: '1024'
+   Config type: Time_Base_GRTC_CCn : Integer range 0 .. 11 default: '11'
+   Config type: Time_Base_GRTC_IRQ : Integer range 0 .. 3 default: '3'
+   Configuration: no modifiers
+   Description: embedded runtime for the nRF54L series
+   License: GPL-3.0-or-later WITH GCC-exception-3.1
+   Long_Description: ## Usage
+
+First edit your `alire.toml` file and add the following elements:
+ - Add `embedded_nrf54l_app` in the dependency list:
+   ```toml
+   [[depends-on]]
+   embedded_nrf54l_app = "*"
+   ```
+
+Then edit your project file to add the following elements:
+ - "with" the run-time project files:
+   ```ada
+   with "runtime_build.gpr";
+   with "ravenscar_build.gpr";
+   ```
+ - Specify the `Target` and `Runtime` attributes:
+   ```ada
+      for Target use Runtime_Build'Target;
+      for Runtime ("Ada") use Runtime_Build'Runtime ("Ada");
+   ```
+ - specify the `Linker` switches:
+   ```ada
+   package Linker is
+     for Switches ("Ada") use Runtime_Build.Linker_Switches & ("-Wl,--gc-sections");
+   end Linker;
+   ```
+
+Note that the linker switch `-Wl,--gc-sections` is optional, but its use is
+recommended since it reduces the final size of the executable by removing
+unused code.
+
+   Maintainer: Daniel King <damaki.gh@gmail.com>
+   Maintainers_Logins: damaki
+   Name: embedded_nrf54l_app
+   Project_File: runtime_build.gpr
+   Project_File: ravenscar_build.gpr
+   Tag: embedded
+   Tag: runtime
+   Version: 16.1.0
+   Website: https://github.com/damaki/community-bb-runtimes
+Dependencies (direct):
+   gnat_arm_elf^16
+Dependencies (solution):
+   gnat_arm_elf=16.1.0
+Dependencies (graph):
+   embedded_nrf54l_app=16.1.0 --> gnat_arm_elf=16.1.0 (^16)
+
+
+LOG:
+[alr test] Testing embedded_nrf54l_app=16.1.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get embedded_nrf54l_app=16.1.0
+Note: Deploying embedded_nrf54l_app=16.1.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+                                                                           0.5%
+######################################################################## 100.0%
+
+embedded_nrf54l_app=16.1.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat_arm_elf 16.1.0 (new,binary)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building embedded_nrf54l_app=16.1.0/runtime_build.gpr (1/2)...
+Setup
+   [mkdir]        object directory for project Runtime_Build
+   [mkdir]        library directory for project Runtime_Build
+Compile
+   [C]            adaint-xi.c
+   [C]            raise-gcc.c
+   [C]            newlib-bb.c
+   [Asm_Cpp]      start-rom.S
+   [Asm_Cpp]      breakpoint_handler-cortexm.S
+   [Ada]          a-nucoar.ads
+   [Ada]          s-fatllf.ads
+   [Ada]          s-pack13.adb
+   [Ada]          s-imgflt.ads
+   [Ada]          a-stzmap.adb
+   [Ada]          s-libm.adb
+   [Ada]          a-cwila9.ads
+   [Ada]          s-imen32.ads
+   [Ada]          s-pack12.adb
+   [Ada]          s-exnint.ads
+   [Ada]          s-pack49.adb
+   [Ada]          s-pack38.adb
+   [Ada]          s-powflt.ads
+   [Ada]          s-pack34.adb
+   [Ada]          s-valued.adb
+   [Ada]          a-sfhcin.ads
+   [Ada]          a-calcon.adb
+   [Ada]          s-finpri.adb
+   [Ada]          s-valuei.adb
+   [Ada]          a-cohase.adb
+   [Ada]          s-valuen.adb
+   [Ada]          gnat.ads
+   [Ada]          s-pack23.adb
+   [Ada]          s-bb.ads
+   [Ada]          g-hesorg.adb
+   [Ada]          s-vector.ads
+   [Ada]          a-chahan.adb
+   [Ada]          a-coboho.adb
+   [Ada]          s-tasloc.adb
+   [Ada]          s-pack30.adb
+   [Ada]          s-exctab.adb
+   [Ada]          s-stopoo.adb
+   [Ada]          g-sha256.ads
+   [Ada]          a-exctra.adb
+   [Ada]          a-rbtgbk.adb
+   [Ada]          a-cogeso.adb
+   [Ada]          s-putima.adb
+   [Ada]          s-pack20.adb
+   [Ada]          s-textio.adb
+   [Ada]          a-stwibo.adb
+   [Ada]          s-pack11.adb
+   [Ada]          s-stoele.adb
+   [Ada]          s-arit64.adb
+   [Ada]          s-imgboo.adb
+   [Ada]          s-imgllw.ads
+   [Ada]          s-caun16.adb
+   [Ada]          a-finali.adb
+   [Ada]          s-flocon.adb
+   [Ada]          s-casi16.adb
+   [Ada]          s-pack26.adb
+   [Ada]          s-pack05.adb
+   [Ada]          g-bytswa.adb
+   [Ada]          a-nlelfu.ads
+   [Ada]          a-crbltr.ads
+   [Ada]          ioexcept.ads
+   [Ada]          g-moreex.adb
+   [Ada]          g-sehamd.adb
+   [Ada]          s-carun8.adb
+   [Ada]          a-stwima.adb
+   [Ada]          a-crdlli.adb
+   [Ada]          a-nlcoty.ads
+   [Ada]          a-coorse.adb
+   [Ada]          s-forrea.adb
+   [Ada]          s-valint.ads
+   [Ada]          g-heasor.adb
+   [Ada]          s-pack28.adb
+   [Ada]          a-nscefu.ads
+   [Ada]          s-fatgen.adb
+   [Ada]          a-strbou.adb
+   [Ada]          s-fode32.ads
+   [Ada]          s-imguti.adb
+   [Ada]          s-memory.adb
+   [Ada]          g-sehash.adb
+   [Ada]          s-soflin.adb
+   [Ada]          a-cobove.adb
+   [Ada]          a-nlrear.ads
+   [Ada]          s-semiho.adb
+   [Ada]          a-cohata.ads
+   [Ada]          g-string.ads
+   [Ada]          s-vade32.ads
+   [Ada]          s-widboo.adb
+   [Ada]          s-widint.ads
+   [Ada]          a-nuflra.adb
+   [Ada]          g-arrspl.adb
+   [Ada]          s-statxd.adb
+   [Ada]          s-pack47.adb
+   [Ada]          s-htable.adb
+   [Ada]          a-numeri.ads
+   [Ada]          s-pack55.adb
+   [Ada]          s-explli.ads
+   [Ada]          s-pack18.adb
+   [Ada]          g-md5.adb
+   [Ada]          a-stunau.adb
+   [Ada]          s-valflt.ads
+   [Ada]          a-nbnbin.adb
+   [Ada]          s-valcha.adb
+   [Ada]          s-valuef.adb
+   [Ada]          unchdeal.ads
+   [Ada]          s-imglli.ads
+   [Ada]          a-stzsup.adb
+   [Ada]          s-wchwts.adb
+   [Ada]          a-nllcty.ads
+   [Ada]          a-cgaaso.adb
+   [Ada]          g-sechas.adb
+   [Ada]          s-pack14.adb
+   [Ada]          a-btgbso.adb
+   [Ada]          a-stzhas.adb
+   [Ada]          s-veboop.adb
+   [Ada]          a-sbecin.adb
+   [Ada]          a-wichha.adb
+   [Ada]          s-bytswa.ads
+   [Ada]          g-except.ads
+   [Ada]          s-macres.adb
+   [Ada]          a-coinve.adb
+   [Ada]          a-contai.ads
+   [Ada]          a-coorma.adb
+   [Ada]          s-vaen16.ads
+   [Ada]          s-imguns.ads
+   [Ada]          s-expllu.ads
+   [Ada]          s-pack58.adb
+   [Ada]          s-atacco.adb
+   [Ada]          s-except.adb
+   [Ada]          s-pack21.adb
+   [Ada]          a-cwila1.ads
+   [Ada]          s-stposu.adb
+   [Ada]          a-coinho.adb
+   [Ada]          a-nuelfu.ads
+   [Ada]          s-imfi64.ads
+   [Ada]          s-fofi32.ads
+   [Ada]          s-regexp.adb
+   [Ada]          a-cgarso.adb
+   [Ada]          s-widllu.ads
+   [Ada]          s-oslock.ads
+   [Ada]          g-busora.adb
+   [Ada]          a-slcain.adb
+   [Ada]          a-strsup.adb
+   [Ada]          s-pack44.adb
+   [Ada]          s-scaval.adb
+   [Ada]          a-stzbou.adb
+   [Ada]          s-imagei.adb
+   [Ada]          g-sha384.ads
+   [Ada]          a-storio.adb
+   [Ada]          s-fatlfl.ads
+   [Ada]          system.ads
+   [Ada]          g-crc32.adb
+   [Ada]          a-szunau.adb
+   [Ada]          g-debuti.adb
+   [Ada]          s-pack39.adb
+   [Ada]          s-unstyp.ads
+   [Ada]          a-ciorma.adb
+   [Ada]          s-pack07.adb
+   [Ada]          a-cgcaso.adb
+   [Ada]          g-shshco.adb
+   [Ada]          s-powlfl.ads
+   [Ada]          a-stuten.adb
+   [Ada]          a-stzsea.adb
+   [Ada]          a-cidlli.adb
+   [Ada]          a-szuzha.adb
+   [Ada]          a-swuwha.adb
+   [Ada]          a-zchuni.adb
+   [Ada]          s-pack29.adb
+   [Ada]          s-mastop.adb
+   [Ada]          s-widuns.ads
+   [Ada]          a-chzla9.ads
+   [Ada]          s-widwch.adb
+   [Ada]          s-pack35.adb
+   [Ada]          s-lisisq.adb
+   [Ada]          a-sulcin.adb
+   [Ada]          s-imen16.ads
+   [Ada]          a-strmap.adb
+   [Ada]          a-szfzha.ads
+   [Ada]          s-imgwch.adb
+   [Ada]          s-imagef.adb
+   [Ada]          a-nllrar.ads
+   [Ada]          s-exponr.adb
+   [Ada]          g-busorg.adb
+   [Ada]          a-chzla1.ads
+   [Ada]          s-wchcon.adb
+   [Ada]          s-stache.adb
+   [Ada]          s-pack37.adb
+   [Ada]          g-shsh32.adb
+   [Ada]          s-wchjis.adb
+   [Ada]          i-pacdec.adb
+   [Ada]          a-nbnbre.adb
+   [Ada]          g-strspl.ads
+   [Ada]          a-stfiha.ads
+   [Ada]          s-atocou.adb
+   [Ada]          s-pack43.adb
+   [Ada]          s-pack36.adb
+   [Ada]          a-ciorse.adb
+   [Ada]          s-crc32.adb
+   [Ada]          a-zchara.ads
+   [Ada]          s-pack51.adb
+   [Ada]          s-valllf.ads
+   [Ada]          g-hesora.adb
+   [Ada]          a-suewst.adb
+   [Ada]          s-maccod.ads
+   [Ada]          a-convec.adb
+   [Ada]          a-ngcefu.adb
+   [Ada]          s-expmod.adb
+   [Ada]          s-trasym.adb
+   [Ada]          interfac.ads
+   [Ada]          g-regexp.ads
+   [Ada]          s-pooloc.adb
+   [Ada]          a-szbzha.adb
+   [Ada]          s-vallfl.ads
+   [Ada]          s-powllf.ads
+   [Ada]          a-ncelfu.ads
+   [Ada]          s-pack46.adb
+   [Ada]          s-lidosq.adb
+   [Ada]          a-sfecin.ads
+   [Ada]          s-restri.adb
+   [Ada]          a-stwisu.adb
+   [Ada]          s-pack31.adb
+   [Ada]          s-fatflt.ads
+   [Ada]          unchconv.ads
+   [Ada]          s-imad32.ads
+   [Ada]          s-sertio.adb
+   [Ada]          s-valllu.ads
+   [Ada]          s-string.adb
+   [Ada]          g-sha224.ads
+   [Ada]          a-chlat9.ads
+   [Ada]          s-strhas.adb
+   [Ada]          a-undesu.adb
+   [Ada]          i-cexten.ads
+   [Ada]          s-traent.adb
+   [Ada]          a-swmwco.ads
+   [Ada]          s-valueu.adb
+   [Ada]          s-io.adb
+   [Ada]          a-coprnu.adb
+   [Ada]          s-wchstw.adb
+   [Ada]          a-ioexce.ads
+   [Ada]          s-widthi.adb
+   [Ada]          s-libsin.adb
+   [Ada]          s-shabig.ads
+   [Ada]          a-strunb.adb
+   [Ada]          a-cborse.adb
+   [Ada]          i-c.adb
+   [Ada]          s-finroo.adb
+   [Ada]          s-valuti.adb
+   [Ada]          a-sflcin.ads
+   [Ada]          a-rbtgbo.adb
+   [Ada]          a-suezst.adb
+   [Ada]          a-costso.adb
+   [Ada]          a-cborma.adb
+   [Ada]          s-exponn.adb
+   [Ada]          s-imgllf.ads
+   [Ada]          s-imde64.ads
+   [Ada]          s-wwdwch.adb
+   [Ada]          a-swfwha.ads
+   [Ada]          s-libdou.adb
+   [Ada]          g-table.adb
+   [Ada]          a-widcha.ads
+   [Ada]          s-fofi64.ads
+   [Ada]          a-numaux.ads
+   [Ada]          a-stwise.adb
+   [Ada]          s-pack52.adb
+   [Ada]          a-nlcoar.ads
+   [Ada]          s-casuti.adb
+   [Ada]          a-conhel.adb
+   [Ada]          a-cbhama.adb
+   [Ada]          a-csquin.ads
+   [Ada]          s-mantis.adb
+   [Ada]          s-pack59.adb
+   [Ada]          a-crbtgo.adb
+   [Ada]          a-except.adb
+   [Ada]          a-zchhan.adb
+   [Ada]          g-cppstd.adb
+   [Ada]          s-expuns.ads
+   [Ada]          s-imgcha.adb
+   [Ada]          s-valrea.adb
+   [Ada]          s-pack25.adb
+   [Ada]          g-sha1.adb
+   [Ada]          s-pack15.adb
+   [Ada]          s-vaen32.ads
+   [Ada]          a-strhas.adb
+   [Ada]          a-chtgop.adb
+   [Ada]          s-valwch.adb
+   [Ada]          g-shsh64.adb
+   [Ada]          s-pooglo.adb
+   [Ada]          s-wwdcha.adb
+   [Ada]          s-addima.adb
+   [Ada]          s-pack45.adb
+   [Ada]          s-pack03.adb
+   [Ada]          a-nllefu.ads
+   [Ada]          a-uncdea.ads
+   [Ada]          s-pack33.adb
+   [Ada]          s-atopri.adb
+   [Ada]          a-cohama.adb
+   [Ada]          s-pack22.adb
+   [Ada]          i-fortra.adb
+   [Ada]          a-stbuun.adb
+   [Ada]          a-swunau.adb
+   [Ada]          s-boarop.ads
+   [Ada]          s-carsi8.adb
+   [Ada]          s-caun32.adb
+   [Ada]          a-chtgke.adb
+   [Ada]          s-imgint.ads
+   [Ada]          s-stalib.adb
+   [Ada]          s-pack06.adb
+   [Ada]          s-init.adb
+   [Ada]          machcode.ads
+   [Ada]          s-excmac.adb
+   [Ada]          g-tasloc.ads
+   [Ada]          s-pack57.adb
+   [Ada]          a-iteint.ads
+   [Ada]          s-widlli.ads
+   [Ada]          s-imaged.adb
+   [Ada]          i-cpoint.adb
+   [Ada]          s-gcmain.adb
+   [Ada]          s-rident.ads
+   [Ada]          s-pack53.adb
+   [Ada]          s-ransee.adb
+   [Ada]          a-nlcefu.ads
+   [Ada]          g-io.adb
+   [Ada]          s-casi32.adb
+   [Ada]          s-imager.adb
+   [Ada]          s-secsta.adb
+   [Ada]          a-stboha.adb
+   [Ada]          s-bbbopa.ads
+   [Ada]          a-ngrear.adb
+   [Ada]          s-imgllu.ads
+   [Ada]          a-nurear.ads
+   [Ada]          s-pack60.adb
+   [Ada]          s-wwdenu.adb
+   [Ada]          a-sbhcin.adb
+   [Ada]          a-stwiha.adb
+   [Ada]          a-stbubo.adb
+   [Ada]          s-fode64.ads
+   [Ada]          s-geveop.adb
+   [Ada]          s-imenu8.ads
+   [Ada]          a-chtgbk.adb
+   [Ada]          a-sblcin.adb
+   [Ada]          a-charac.ads
+   [Ada]          a-comutr.adb
+   [Ada]          a-ciormu.adb
+   [Ada]          s-utf_32.adb
+   [Ada]          a-elchha.adb
+   [Ada]          a-stzfix.adb
+   [Ada]          a-textio.adb
+   [Ada]          s-traceb.adb
+   [Ada]          g-sha512.ads
+   [Ada]          s-rannum.adb
+   [Ada]          s-spsufi.adb
+   [Ada]          a-cihase.adb
+   [Ada]          a-suenst.adb
+   [Ada]          a-cbmutr.adb
+   [Ada]          g-sestin.ads
+   [Ada]          g-cpp.ads
+   [Ada]          a-secain.adb
+   [Ada]          s-valuns.ads
+   [Ada]          g-htable.adb
+   [Ada]          a-stream.adb
+   [Ada]          s-cautns.adb
+   [Ada]          a-rbtgso.adb
+   [Ada]          s-widenu.adb
+   [Ada]          a-nllcar.ads
+   [Ada]          s-pack19.adb
+   [Ada]          g-cstyin.adb
+   [Ada]          s-gearop.adb
+   [Ada]          s-pack10.adb
+   [Ada]          a-nucoty.ads
+   [Ada]          s-exnlfl.ads
+   [Ada]          a-cdlili.adb
+   [Ada]          s-pack61.adb
+   [Ada]          a-stwifi.adb
+   [Ada]          s-pack63.adb
+   [Ada]          s-imagew.adb
+   [Ada]          a-stwiun.adb
+   [Ada]          s-aridou.adb
+   [Ada]          a-suenco.adb
+   [Ada]          a-nllcef.ads
+   [Ada]          s-arit32.adb
+   [Ada]          a-crbtgk.adb
+   [Ada]          s-valuer.adb
+   [Ada]          s-vercon.adb
+   [Ada]          s-fore_f.adb
+   [Ada]          a-einuoc.adb
+   [Ada]          g-dyntab.adb
+   [Ada]          a-cihama.adb
+   [Ada]          s-vafi64.ads
+   [Ada]          a-ngcoar.adb
+   [Ada]          s-addope.adb
+   [Ada]          g-souinf.ads
+   [Ada]          s-pack62.adb
+   [Ada]          s-pack42.adb
+   [Ada]          s-bitops.adb
+   [Ada]          s-retsta.ads
+   [Ada]          s-imageu.adb
+   [Ada]          g-comver.adb
+   [Ada]          a-shcain.adb
+   [Ada]          a-calend.adb
+   [Ada]          a-nselfu.ads
+   [Ada]          a-nudira.adb
+   [Ada]          s-exnflt.ads
+   [Ada]          i-cstrin.adb
+   [Ada]          s-widcha.adb
+   [Ada]          g-wistsp.ads
+   [Ada]          s-poosiz.adb
+   [Ada]          a-szmzco.ads
+   [Ada]          g-cppexc.adb
+   [Ada]          s-pack09.adb
+   [Ada]          s-imglfl.ads
+   [Ada]          s-libpre.ads
+   [Ada]          a-cbhase.adb
+   [Ada]          s-stratt.adb
+   [Ada]          setup_board.adb
+   [Ada]          a-suhcin.adb
+   [Ada]          g-casuti.adb
+   [Ada]          s-pack27.adb
+   [Ada]          s-excdeb.adb
+   [Ada]          a-tags.adb
+   [Ada]          s-exponu.adb
+   [Ada]          s-imagea.adb
+   [Ada]          a-stbuut.adb
+   [Ada]          s-casi64.adb
+   [Ada]          a-chlat1.ads
+   [Ada]          s-imagen.adb
+   [Ada]          s-valboo.adb
+   [Ada]          a-string.ads
+   [Ada]          s-pack41.adb
+   [Ada]          a-nubinu.ads
+   [Ada]          a-cbdlli.adb
+   [Ada]          s-exnllf.ads
+   [Ada]          a-stunha.adb
+   [Ada]          a-chacon.adb
+   [Ada]          s-imde32.ads
+   [Ada]          s-bbarat.adb
+   [Ada]          a-coormu.adb
+   [Ada]          s-vade64.ads
+   [Ada]          a-strsea.adb
+   [Ada]          a-stmaco.ads
+   [Ada]          a-swbwha.adb
+   [Ada]          s-widthu.adb
+   [Ada]          s-caun64.adb
+   [Ada]          s-vallli.ads
+   [Ada]          a-chtgbo.adb
+   [Ada]          a-nscoty.ads
+   [Ada]          s-expont.adb
+   [Ada]          s-genbig.adb
+   [Ada]          a-unccon.ads
+   [Ada]          a-stzunb.adb
+   [Ada]          s-imgwiu.ads
+   [Ada]          ada.ads
+   [Ada]          s-imfi32.ads
+   [Ada]          s-pack17.adb
+   [Ada]          s-vafi32.ads
+   [Ada]          a-suecin.adb
+   [Ada]          s-bbmcpa.ads
+   [Ada]          s-exnlli.ads
+   [Ada]          s-wchcnv.adb
+   [Ada]          a-sttebu.adb
+   [Ada]          s-chepoo.ads
+   [Ada]          s-expint.ads
+   [Ada]          s-assert.adb
+   [Ada]          a-decima.adb
+   [Ada]          s-pack50.adb
+   [Ada]          s-parame.adb
+   [Ada]          s-pack54.adb
+   [Ada]          s-vaenu8.ads
+   [Ada]          g-bubsor.adb
+   [Ada]          text_io.ads
+   [Ada]          a-ngelfu.adb
+   [Ada]          s-dourea.adb
+   [Ada]          s-fore_d.adb
+   [Ada]          a-assert.adb
+   [Ada]          i-cobol.adb
+   [Ada]          s-imad64.ads
+   [Ada]          a-strfix.adb
+   [Ada]          a-wichun.adb
+   [Ada]          a-cimutr.adb
+   [Ada]          a-ngcoty.adb
+   [Ada]          nrf54_app_runtime_config.ads
+   [Ada]          embedded_nrf54l_app_config.ads
+   [Ada]          i-nrf54.ads
+   [Ada]          i-nrf54-cache.ads
+   [Ada]          i-nrf54-clock.ads
+   [Ada]          i-nrf54-ficr.ads
+   [Ada]          i-nrf54-glitchdet.ads
+   [Ada]          i-nrf54-gpio.ads
+   [Ada]          i-nrf54-gpiohspadctrl.ads
+   [Ada]          i-nrf54-grtc.ads
+   [Ada]          i-nrf54-kmu.ads
+   [Ada]          i-nrf54-oscillators.ads
+   [Ada]          i-nrf54-spu.ads
+   [Ada]          i-nrf54-tad.ads
+Build Libraries
+   [gprlib]       gnat.lexch
+   [archive]      libgnat.a
+   [index]        libgnat.a
+Note: Building embedded_nrf54l_app=16.1.0/ravenscar_build.gpr (2/2)...
+Compile
+   [Asm_Cpp]      handler.S
+   [Ada]          a-intnam.ads
+   [Ada]          s-bbthqu.adb
+   [Ada]          s-taskin.adb
+   [Ada]          s-mufalo.adb
+   [Ada]          s-bbexti.adb
+   [Ada]          s-tpobop.adb
+   [Ada]          s-bbprot.adb
+   [Ada]          s-bbthre.adb
+   [Ada]          g-boumai.ads
+   [Ada]          a-taster.adb
+   [Ada]          a-sytaco.adb
+   [Ada]          a-synbar.adb
+   [Ada]          g-semaph.adb
+   [Ada]          s-tpobmu.adb
+   [Ada]          s-tposen.adb
+   [Ada]          s-btstch.adb
+   [Ada]          s-trahoo.adb
+   [Ada]          s-taprob.adb
+   [Ada]          a-extiin.adb
+   [Ada]          s-bbinte.adb
+   [Ada]          s-putaim.adb
+   [Ada]          s-tasres.ads
+   [Ada]          s-taprop.adb
+   [Ada]          a-interr.adb
+   [Ada]          s-bbbosu.adb
+   [Ada]          s-bbtiev.adb
+   [Ada]          s-tarest.adb
+   [Ada]          s-bbcpsp.ads
+   [Ada]          s-taspri.ads
+   [Ada]          s-bbpara.ads
+   [Ada]          s-tasque.adb
+   [Ada]          a-rttiev.adb
+   [Ada]          s-bcpcst.adb
+   [Ada]          g-boubuf.adb
+   [Ada]          s-tasdeb.adb
+   [Ada]          s-tpoben.adb
+   [Ada]          a-taside.adb
+   [Ada]          a-exetim.adb
+   [Ada]          s-bbcppr.adb
+   [Ada]          s-bcprmu.adb
+   [Ada]          s-tasinf.adb
+   [Ada]          s-interr.adb
+   [Ada]          a-reatim.adb
+   [Ada]          s-multip.adb
+   [Ada]          s-reldel.adb
+   [Ada]          a-retide.adb
+   [Ada]          s-bbtime.adb
+   [Ada]          s-osinte.ads
+   [Ada]          s-musplo.adb
+Build Libraries
+   [gprlib]       gnarl.lexch
+   [archive]      libgnarl.a
+   [index]        libgnarl.a
+Success: Build finished successfully in 16.63 seconds.
+Found declared GPR file: runtime_build.gpr
+Found declared GPR file: ravenscar_build.gpr
+[alr test] Test completed SUCCESSFULLY

@@ -1,0 +1,122 @@
+Test ran at 2026-12-25 12:43:52.689145+00:00
+
+SOLUTION:
+schild_genet_core=1.0.0: Proved SPARK network parsers/builders (IPv4, ARP, UDP, DHCP, DNS, TCP)
+Origin: commit 661e3590f0e7d3ecf4499138527da0f0f78b1272 from https://github.com/Nik0laic4/schild-genet-core
+Properties:
+   Author: Aleksandr Irganov
+   Description: Proved SPARK network parsers/builders (IPv4, ARP, UDP, DHCP, DNS, TCP)
+   License: GPL-2.0-only
+   Long_Description: Proved SPARK 2022 network frame parsers and builders for Ethernet, ARP,
+IPv4, UDP, DHCP, DNS and TCP, with known-answer tests.
+
+The library provides byte-exact parsers (Parse_Ipv4, Parse_Arp, Parse_Udp,
+Parse_Dhcp_Offer, Parse_Dns_Header, Parse_Tcp, Extract_Dns_A) and their
+builders (Build_Arp, Build_Ipv4, Build_Udp, Build_Dhcp_Discover, Build_Dns_Query,
+Build_Tcp_Frame), plus RFC 1071 checksums and frame classification
+(Is_Broadcast, Is_Multicast, Ether_Type). Every Post is byte-exact and
+checked by gnatprove at SPARK Level 4; round-trip lemmas (Build then Parse)
+are proved for the mirrored protocols.
+
+Proved at SPARK Level 4 with 382 checks, 0 unproved, on gnatprove 16.2.0.
+Two units are SPARK_Mode => Off (Schild_Net_Core_C, Schild_Net_Build_C) and
+are trusted assumptions, not proved; their contracts are consumed by the
+proved core. This is not a TCP/IP stack: no socket API, no retransmission,
+no connection management.
+
+   Maintainer: Aleksandr Irganov <nik0laich292@gmail.com>
+   Maintainers_Logins: Nik0laic4
+   Name: schild_genet_core
+   Project_File: schild_genet_core.gpr
+   Tag: spark
+   Tag: networking
+   Tag: parsers
+   Tag: verification
+   Tag: embedded
+   Version: 1.0.0
+   Website: https://github.com/Nik0laic4/schild-genet-core
+
+
+LOG:
+[alr test] Testing schild_genet_core=1.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get schild_genet_core=1.0.0
+Note: Deploying schild_genet_core=1.0.0...
+
+schild_genet_core=1.0.0 successfully retrieved.
+There are no dependencies.
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building schild_genet_core=1.0.0/schild_genet_core.gpr...
+"obj" created
+"lib" created
+[Ada Compile]     schild_net_build.adb
+[Ada Compile]     schild_net_build_c.adb
+[Ada Compile]     schild_net_bytes.adb
+[Ada Compile]     schild_net_checksum.adb
+[Ada Compile]     schild_net_core.adb
+schild_net_checksum.ads:30:09: "Subprogram_Variant" is not a valid aspect identifier
+schild_net_checksum.ads:77:09: "Subprogram_Variant" is not a valid aspect identifier
+schild_genet_core.gpr: error: [Ada Compile] schild_net_build_c.adb (schild_genet_core.gpr) failed with status 1
+schild_net_checksum.ads:30:09: "Subprogram_Variant" is not a valid aspect identifier
+schild_net_checksum.ads:77:09: "Subprogram_Variant" is not a valid aspect identifier
+schild_genet_core.gpr: error: [Ada Compile] schild_net_checksum.adb (schild_genet_core.gpr) failed with status 1
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\2184bf38-9f56-46e3-ad15-825a38f8736e\schild_genet_core_1.0.0_661e3590\schild_genet_core.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\2184bf38-9f56-46e3-ad15-825a38f8736e\schild_genet_core_1.0.0_661e3590\schild_genet_core.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: ALIRE.CHECKED_ERROR
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\2184bf38-9f56-46e3-ad15-825a38f8736e\schild_genet_core_1.0.0_661e3590\schild_genet_core.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+0x7ff7874ada2a Semantic_Versioning.Basic.Restrictions.First_Index at alire.adb:284
+0x7ff7870a595b Semantic_Versioning.Basic.Restrictions.First_Index at alire-os_lib-subprocess.adb:111
+0x7ff78735cba1 Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:22
+0x7ff78735dd5d Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:68
+0x7ff787282d64 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:189
+0x7ff7872811da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+0x7ff7872a912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+0x7ff7873182f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+0x7ff787317424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+0x7ff7872a922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+0x7ff7872a92fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+0x7ff7872817a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+0x7ff787281912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+0x7ff7869f3baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+0x7ff7869f341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+0x7ff7869f35ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+0x7ff786aa5dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+0x7ff786ab2b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+0x7ff7869816a0 Alr.Main at alr-main.adb:13
+0x7ff786985270 Main at b__alr-main.adb:2454
+0x7ff78698133e __tmainCRTStartup at ???
+0x7ff786981144 mainCRTStartup at ???
+[C:\Windows\System32\KERNEL32.DLL]
+0x7ffa529fdd35
+[C:\Windows\SYSTEM32\ntdll.dll]
+0x7ffa53dff2da
+
+stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+stderr: alire-roots.adb:202
+stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+0x7ff78728313c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:202
+0x7ff7872811da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+0x7ff7872a912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+0x7ff7873182f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+0x7ff787317424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+0x7ff7872a922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+0x7ff7872a92fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+0x7ff7872817a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+0x7ff787281912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+0x7ff7869f3baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+0x7ff7869f341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+0x7ff7869f35ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+0x7ff786aa5dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+0x7ff786ab2b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+0x7ff7869816a0 Alr.Main at alr-main.adb:13
+0x7ff786985270 Main at b__alr-main.adb:2454
+0x7ff78698133e __tmainCRTStartup at ???
+0x7ff786981144 mainCRTStartup at ???
+[C:\Windows\System32\KERNEL32.DLL]
+0x7ffa529fdd35
+[C:\Windows\SYSTEM32\ntdll.dll]
+0x7ffa53dff2da
+
+ERROR: Compilation failed.

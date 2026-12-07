@@ -1,0 +1,94 @@
+Test ran at 2026-12-25 01:13:10.140339+00:00
+
+SOLUTION:
+automate=3.0.1: Ada finite-state machine generator
+Origin: commit 488471bc9eb24c0f93484a686314d477d5680049 from https://github.com/Blady-Com/Automate.git
+Properties:
+   Author: Pascal Pignard
+   Description: Ada finite-state machine generator
+   Executable: genauto
+   License: CECILL-2.1
+   Maintainer: Pascal Pignard <blady.net@orange.fr>
+   Maintainers_Logins: Blady-Com
+   Name: automate
+   Tag: automaton
+   Tag: generator
+   Version: 3.0.1
+   Website: https://github.com/Blady-Com/Automate
+Dependencies (direct):
+   uxstrings>=0.9.4
+Dependencies (solution):
+   gnat=16.1.0 (gnat_native)
+   libgnutls=3.8.12
+   simple_components=4.81.1
+   unixodbc=2.3.14
+   uxstrings=0.9.4+alpha-20260718
+Dependencies (graph):
+   automate=3.0.1                 --> uxstrings=0.9.4+alpha-20260718 (>=0.9.4)
+   simple_components=4.81.1       --> libgnutls=3.8.12 (^3.7)
+   simple_components=4.81.1       --> unixodbc=2.3.14 (^2.3)
+   uxstrings=0.9.4+alpha-20260718 --> gnat=16.1.0 (gnat_native) (>=13)
+   uxstrings=0.9.4+alpha-20260718 --> simple_components=4.81.1 (^4.62)
+
+
+LOG:
+[alr test] Testing automate=3.0.1
+[alr test] Spawning retrieval for remote crate: alr -d -n get automate=3.0.1
+Note: Deploying automate=3.0.1...
+
+automate=3.0.1 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat              16.1.0               (new,gnat_native,indirect,binary)
+   +b libgnutls         3.8.12               (new,indirect,system package)
+   +  simple_components 4.81.1               (new,indirect)
+   +b unixodbc          2.3.14               (new,indirect,system package)
+   +  uxstrings         0.9.4+alpha-20260718 (new)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building automate=3.0.1/automate.gpr...
+Setup
+   [mkdir]        object directory for project Automate
+   [mkdir]        exec directory for project Automate
+Compile
+   [Ada]          genauto.adb
+   [Ada]          robot.adb
+robot.adb:24:15: warning: "Ok" modified by call, but value might not be referenced [-gnatw.o]
+   [Ada]          robseq.adb
+robseq.adb:184:30: warning: "Event" modified by call, but value might not be referenced [-gnatw.o]
+robseq.adb:184:37: warning: "EventDes" modified by call, but value might not be referenced [-gnatw.o]
+robseq.adb:184:37: warning: "EventDes" may be referenced before it has a value [enabled by default]
+   [Ada]          eventmgr.adb
+eventmgr.adb:11:07: warning: literal "F5" is not referenced [-gnatwu]
+eventmgr.adb:12:07: warning: literal "F6" is not referenced [-gnatwu]
+eventmgr.adb:13:07: warning: literal "F7" is not referenced [-gnatwu]
+eventmgr.adb:14:07: warning: literal "F8" is not referenced [-gnatwu]
+eventmgr.adb:15:07: warning: literal "F9" is not referenced [-gnatwu]
+eventmgr.adb:16:07: warning: literal "F10" is not referenced [-gnatwu]
+eventmgr.adb:17:07: warning: literal "F11" is not referenced [-gnatwu]
+eventmgr.adb:18:07: warning: literal "F12" is not referenced [-gnatwu]
+eventmgr.adb:19:07: warning: literal "Ins" is not referenced [-gnatwu]
+eventmgr.adb:20:07: warning: literal "Del" is not referenced [-gnatwu]
+eventmgr.adb:21:07: warning: literal "Home" is not referenced [-gnatwu]
+eventmgr.adb:22:07: warning: literal "EndKey" is not referenced [-gnatwu]
+eventmgr.adb:23:07: warning: literal "PgDown" is not referenced [-gnatwu]
+eventmgr.adb:24:07: warning: literal "PgUp" is not referenced [-gnatwu]
+   [Ada]          basicdef.adb
+   [Ada]          insrc.adb
+   [Ada]          outsrc.adb
+   [Ada]          srcseq.adb
+insrc.adb:40:04: warning: constant "Asciinak" is not referenced [-gnatwu]
+insrc.adb:50:04: warning: constant "Chiffrecharset" is not referenced [-gnatwu]
+insrc.adb:51:04: warning: constant "Hexacharset" is not referenced [-gnatwu]
+srcseq.adb:1212:17: warning: "Event" modified by call, but value might not be referenced [-gnatw.o]
+srcseq.adb:1212:24: warning: "Token" modified by call, but value might not be referenced [-gnatw.o]
+Bind
+   [gprbind]      genauto.bexch
+   [gprbind]      robot.bexch
+   [Ada]          genauto.ali
+   [Ada]          robot.ali
+Link
+   [link]         genauto.adb
+   [link]         robot.adb
+Success: Build finished successfully in 1.90 seconds.
+Found declared GPR file: automate.gpr
+[alr test] Test completed SUCCESSFULLY

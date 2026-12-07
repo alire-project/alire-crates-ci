@@ -1,0 +1,77 @@
+Test ran at 2026-12-26 12:47:49.922157+00:00
+
+SOLUTION:
+gnatcoll_gmp=27.0.0: GNAT Components Collection - GNU Multiple Precision Arithmetic binding
+Origin: source archive 27.0.tar.gz at https://github.com/AdaCore/gnatcoll-bindings/archive/refs/heads/release/27.0.tar.gz with hash sha512:052c85a34f18b0a19bbc55cc009559c3f7bf8710a816e8ebc56838aff7f1d27c6aeb9633bb471ed382c07a8a5008eab8cadd6ae655d7b0a89cf65208e36029e7
+Properties:
+   Author: AdaCore
+   Configuration: no modifiers
+   Description: GNAT Components Collection - GNU Multiple Precision Arithmetic binding
+   License: GPL-3.0-or-later WITH GCC-exception-3.1
+   Maintainer: chouteau@adacore.com
+   Maintainer: sagaert@adacore.com
+   Maintainers_Logins: Fabien-Chouteau
+   Maintainers_Logins: AldanTanneo
+   Name: gnatcoll_gmp
+   Project_File: gmp/gnatcoll_gmp.gpr
+   Tag: gnatcoll
+   Tag: bindings
+   Tag: gmp
+   Tag: arbitrary
+   Tag: precision
+   Tag: arithmetic
+   Version: 27.0.0
+   Website: https://github.com/adacore/gnatcoll-bindings
+Dependencies (direct):
+   gnatcoll_minimal~27.0.0
+   libgmp*
+Dependencies (solution):
+   gnat=16.1.0 (gnat_native)
+   gnatcoll_minimal=27.0.0
+   libgmp=6.3.0
+Dependencies (graph):
+   gnatcoll_gmp=27.0.0     --> gnatcoll_minimal=27.0.0 (~27.0.0)
+   gnatcoll_gmp=27.0.0     --> libgmp=6.3.0 (*)
+   gnatcoll_minimal=27.0.0 --> gnat=16.1.0 (gnat_native) (>=14)
+
+
+LOG:
+[alr test] Testing gnatcoll_gmp=27.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get gnatcoll_gmp=27.0.0
+Note: Deploying gnatcoll_gmp=27.0.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+
+gnatcoll_gmp=27.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat             16.1.0 (new,gnat_native,indirect,binary)
+   +  gnatcoll_minimal 27.0.0 (new)
+   +b libgmp           6.3.0  (new,system package)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building gnatcoll_gmp=27.0.0/gmp/gnatcoll_gmp.gpr...
+"obj\static" created
+"lib\static" created
+gnatcoll-refcount.ads:90:04: warning: in instantiation at gnatcoll-storage_pools-headers.adb:57 [enabled by default]
+gnatcoll-refcount.ads:90:04: warning: possible aliasing problem for type "Header_Access" [enabled by default]
+gnatcoll-refcount.ads:90:04: warning: use -fno-strict-aliasing switch for references [enabled by default]
+gnatcoll-refcount.ads:90:04: warning: or use "pragma No_Strict_Aliasing (Header_Access);" [enabled by default]
+[Ada Compile]     gnatcoll-gmp-integers-io.adb
+[Ada Compile]     gnatcoll-gmp-integers-misc.adb
+[Ada Compile]     gnatcoll-gmp-integers-number_theoretic.adb
+[Ada Compile]     gnatcoll-gmp-integers-random.adb
+[Ada Compile]     gnatcoll-gmp-integers-root_extraction.adb
+[Ada Compile]     gnatcoll-gmp-integers.adb
+[Ada Compile]     gnatcoll-gmp-lib.ads
+[Ada Compile]     gnatcoll-gmp-random_state.adb
+[Ada Compile]     gnatcoll-gmp-rational_numbers.adb
+[Ada Compile]     gnatcoll-gmp.ads
+[C Compile]       gmp_support.c
+[C Compile]       gnatcoll-gmp-mpz_even_p.c
+[C Compile]       gnatcoll-gmp-mpz_odd_p.c
+[C Compile]       gnatcoll-gmp-mpz_sign.c
+[Archive]         libgnatcoll_gmp.a
+Success: Build finished successfully in 1.84 seconds.
+Found declared GPR file: gmp/gnatcoll_gmp.gpr
+[alr test] Test completed SUCCESSFULLY

@@ -1,0 +1,166 @@
+Test ran at 2026-12-26 12:48:55.342011+00:00
+
+SOLUTION:
+vss_extra=27.0.0: Extra features for VSS
+Origin: source archive 27.0.tar.gz at https://github.com/AdaCore/vss-extra/archive/refs/heads/release/27.0.tar.gz with hash sha512:ae869f09a9f1d74d67ab28ddd9b6dfc2007036f25802a0a19d2fd59accbd699f86a9e566b221534b9d128c3942fe65955a1dfbc075b6b55379f4fcb3e5bb7ace
+Properties:
+   Author: AdaCore
+   Build Switches: 
+   Configuration: no modifiers
+   Description: Extra features for VSS
+   License: Apache-2.0
+   Long_Description: ## Warning - Work in Progress
+
+This crate is based on [`VSS`](https://github.com/AdaCore/VSS) (Virtual
+String System). VSS has been split into two crates:
+
+* [`vss_text`](https://alire.ada.dev/crates/vss_text): a library for Unicode text
+  processing.
+* [`vss_extra`](https://alire.ada.dev/crates/vss_extra) (this crate): libraries
+  for handling JSON, Regexp, XML and other features based on `vss_text`.
+
+Significant API changes are planned in `vss_text` which will likely have an
+impact on this crate.
+
+Moreover, `vss_extra` is planned to be further split into more focused
+projects (e.g. JSON, Regexp, XML, etc.) and might ultimately disappear once all
+features find a new home.
+
+   Maintainer: Vadim Godunko <vgodunko@gmail.com>
+   Maintainer: Maxim Reznik <reznikmm@gmail.com>
+   Maintainer: sagaert@adacore.com
+   Maintainer: chouteau@adacore.com
+   Maintainers_Logins: godunko
+   Maintainers_Logins: reznikmm
+   Maintainers_Logins: AldanTanneo
+   Maintainers_Logins: Fabien-Chouteau
+   Name: vss_extra
+   Project_File: gnat/vss_os.gpr
+   Project_File: gnat/vss_json.gpr
+   Project_File: gnat/vss_regexp.gpr
+   Project_File: gnat/vss_xml.gpr
+   Project_File: gnat/vss_xml_templates.gpr
+   Tag: unicode
+   Tag: vss
+   Tag: os
+   Tag: json
+   Tag: xml
+   Version: 27.0.0
+   Website: https://github.com/AdaCore/vss-extra
+Dependencies (direct):
+   vss_text^27
+Dependencies (solution):
+   gnat=16.1.0 (gnat_native)
+   vss_text=27.0.0
+Dependencies (graph):
+   vss_extra=27.0.0 --> vss_text=27.0.0 (^27)
+   vss_text=27.0.0  --> gnat=16.1.0 (gnat_native) (>=16)
+
+
+LOG:
+[alr test] Testing vss_extra=27.0.0
+[alr test] Spawning retrieval for remote crate: alr -d -n get vss_extra=27.0.0
+Note: Deploying vss_extra=27.0.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+
+vss_extra=27.0.0 successfully retrieved.
+Dependencies were solved as follows:
+
+   +b gnat     16.1.0 (new,gnat_native,indirect,binary)
+   +  vss_text 27.0.0 (new)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building vss_extra=27.0.0/gnat/vss_os.gpr (1/5)...
+"..\.objs\release\static" created
+"..\.libs\release\static" created
+[Ada Compile]     vss-application.adb
+[Ada Compile]     vss-command_line-parsers.adb
+[Ada Compile]     vss-command_line.adb
+[Ada Compile]     vss-environments.adb
+[Ada Compile]     vss-implementation-environment_utilities__windows.adb
+[Ada Compile]     vss-implementation-windows-advapi32.ads
+[Ada Compile]     vss-implementation-windows-kernel32.ads
+[Ada Compile]     vss-implementation-windows-shell32.ads
+[Ada Compile]     vss-implementation-windows-string_utilities.adb
+[Ada Compile]     vss-implementation-windows-user32.ads
+[Ada Compile]     vss-implementation-windows-userenv.ads
+[Ada Compile]     vss-implementation-windows.ads
+[Ada Compile]     vss-standard_paths__windows.adb
+[Ada Compile]     vss-text_streams-file_input.adb
+[Ada Compile]     vss-text_streams-file_output.adb
+[Ada Compile]     vss-text_streams-standards.adb
+[Archive]         libvss-os.a
+Note: Building vss_extra=27.0.0/gnat/vss_json.gpr (2/5)...
+[Ada Compile]     vss-json-content_handlers.adb
+[Ada Compile]     vss-json-implementation-parsers-json.adb
+[Ada Compile]     vss-json-implementation-parsers-json5.adb
+[Ada Compile]     vss-json-implementation-parsers.adb
+[Ada Compile]     vss-json-implementation.ads
+[Ada Compile]     vss-json-pull_readers-buffered.adb
+[Ada Compile]     vss-json-pull_readers-json5.adb
+[Ada Compile]     vss-json-pull_readers-simple.adb
+[Ada Compile]     vss-json-pull_readers.adb
+[Ada Compile]     vss-json-push_readers-simple.adb
+[Ada Compile]     vss-json-push_readers.ads
+[Ada Compile]     vss-json-push_writers.adb
+[Ada Compile]     vss-json-streams-cursors.adb
+[Ada Compile]     vss-json-streams.ads
+[Ada Compile]     vss-json.adb
+[Archive]         libvss-json.a
+Note: Building vss_extra=27.0.0/gnat/vss_regexp.gpr (3/5)...
+[Ada Compile]     vss-regular_expressions-category_maps.adb
+[Ada Compile]     vss-regular_expressions-ecma_parser.adb
+[Ada Compile]     vss-regular_expressions-engines.adb
+[Ada Compile]     vss-regular_expressions-matches.adb
+[Ada Compile]     vss-regular_expressions-name_sets.adb
+[Ada Compile]     vss-regular_expressions-pike_engines.adb
+[Ada Compile]     vss-regular_expressions-utilities.adb
+[Ada Compile]     vss-regular_expressions.adb
+[Archive]         libvss-regexp.a
+Note: Building vss_extra=27.0.0/gnat/vss_xml.gpr (4/5)...
+[Ada Compile]     vss-html-writers.adb
+[Ada Compile]     vss-html.ads
+[Ada Compile]     vss-iris-hash.adb
+[Ada Compile]     vss-iris.adb
+[Ada Compile]     vss-xml-attributes-containers.adb
+[Ada Compile]     vss-xml-attributes.ads
+[Ada Compile]     vss-xml-content_handlers.ads
+[Ada Compile]     vss-xml-error_handlers.ads
+[Ada Compile]     vss-xml-event_vectors.ads
+[Ada Compile]     vss-xml-events.ads
+[Ada Compile]     vss-xml-implementation-error_handlers.adb
+[Ada Compile]     vss-xml-implementation-html_writer_data.adb
+[Ada Compile]     vss-xml-implementation-parse_errors.adb
+[Ada Compile]     vss-xml-implementation.ads
+[Ada Compile]     vss-xml-lexical_handlers.ads
+[Ada Compile]     vss-xml-locators.ads
+[Ada Compile]     vss-xml-namespace_maps.adb
+[Ada Compile]     vss-xml-namespaces.ads
+[Ada Compile]     vss-xml-parse_errors.ads
+[Ada Compile]     vss-xml-readers.ads
+[Ada Compile]     vss-xml-writers-pretty.adb
+[Ada Compile]     vss-xml-writers-simple.adb
+[Ada Compile]     vss-xml-writers.ads
+[Ada Compile]     vss-xml.ads
+[Archive]         libvss-xml.a
+Note: Building vss_extra=27.0.0/gnat/vss_xml_templates.gpr (5/5)...
+[Ada Compile]     vss-xml-implementation-template_evaluators.adb
+[Ada Compile]     vss-xml-implementation-template_namespaces.adb
+[Ada Compile]     vss-xml-implementation-template_parsers.adb
+[Ada Compile]     vss-xml-implementation-template_programs-debug.adb
+[Ada Compile]     vss-xml-implementation-template_programs.ads
+[Ada Compile]     vss-xml-templates-processors.adb
+[Ada Compile]     vss-xml-templates-proxies-booleans.adb
+[Ada Compile]     vss-xml-templates-proxies-strings.adb
+[Ada Compile]     vss-xml-templates-proxies.ads
+[Ada Compile]     vss-xml-templates-values.ads
+[Ada Compile]     vss-xml-templates.ads
+[Archive]         libvss-xml-templates.a
+Success: Build finished successfully in 33.61 seconds.
+Found declared GPR file: gnat/vss_os.gpr
+Found declared GPR file: gnat/vss_json.gpr
+Found declared GPR file: gnat/vss_regexp.gpr
+Found declared GPR file: gnat/vss_xml.gpr
+Found declared GPR file: gnat/vss_xml_templates.gpr
+[alr test] Test completed SUCCESSFULLY
