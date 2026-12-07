@@ -4,10 +4,25 @@ on:
     - cron:  '55 * * * *'
   push:
     branches: [ "master", "website" ]
+  pull_request: # Full dry run: everything but the actual publishing
   workflow_dispatch: # Allow manual triggering
+
+# Real publications are serialized and never cancelled midway; PR runs are
+# grouped per PR, and a newer push cancels an older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/master') && 'publish' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    env:
+      # The single switch for publishing: only non-PR runs on master publish.
+      # Everything else is a dry run (see prepare-site.sh, which re-checks).
+      PUBLISH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
     steps:
 
       - uses: actions/checkout@master
@@ -17,11 +32,32 @@ jobs:
 
       - run: bash -v prepare-site.sh
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAGES_UPDATE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+
+      # In dry runs, build the exact tree that would have been pushed to
+      # gh-pages, with the same `github-pages` gem used by GitHub Pages.
+
+      - name: Set up Ruby for Jekyll (dry run)
+        if: env.PUBLISH != 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3' # Jekyll 3.x lacks gems removed from 3.4 stdlib
+          bundler-cache: true
+
+      - name: Build site with Jekyll (dry run)
+        if: env.PUBLISH != 'true'
+        run: bundle exec jekyll build --source "$HOME/000" --destination "$RUNNER_TEMP/_site"
+        env:
+          JEKYLL_ENV: production
+          LC_ALL: C.UTF-8 # Sass fails on non-ASCII theme files otherwise
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Request Github Pages build job
+        if: env.PUBLISH == 'true'
         run: >-
-          curl -L -X POST
+          curl --fail -L -X POST
           -H "Content-Type: application/json"
-          -H "Authorization: token ${{ secrets.GH_PAGES_UPDATE }}"
+          -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}"
           "https://api.github.com/repos/${{ github.repository }}/pages/builds"
