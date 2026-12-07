@@ -67,7 +67,7 @@ def gnat_version(cached : bool=True, crate : str=None):
     if crate:  # Try to ascertain an overriding compiler in the solution
         try:
             gnat_override = re.search(
-                "Dependencies \(solution\):.*?gnat(?:=|_[^=]*?=)(.+?)(\s|$).*?Dependencies \(graph\):",
+                r"Dependencies \(solution\):.*?gnat(?:=|_[^=]*?=)(.+?)(\s|$).*?Dependencies \(graph\):",
                 check_output(["alr", "-n", "--no-tty", "show", crate, "--solve"]).decode(),
                 flags=re.MULTILINE+re.DOTALL
             ).group(1)
@@ -83,9 +83,9 @@ def gnat_version(cached : bool=True, crate : str=None):
 
     # E.g. gnat_native 11.2.1 Default
     if "GNAT_EXTERNAL" in os.environ.keys():
-        pattern = "gnat_external\s+(\S+)\s+Available"
+        pattern = r"gnat_external\s+(\S+)\s+Available"
     else:
-        pattern = "gnat_\S+\s+(\S+)\s+Default"
+        pattern = r"gnat_\S+\s+(\S+)\s+Default"
 
     gnat_version_cached = re.search(pattern, check_output(["alr","toolchain"]).decode()).group(1)
     return gnat_version_cached
