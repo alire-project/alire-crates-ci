@@ -1,0 +1,1336 @@
+Test ran at 2026-12-15 01:33:24.495909+00:00
+
+SOLUTION:
+aicwl=3.24.1: Ada Industrial Control Widgets Library
+Origin: commit 73939c9ed0be13a994728d1c362b945e5d131f19 from https://github.com/HeisenbugLtd/aicwl.git
+Properties:
+   Author: Dmitry A. Kazakov <mailbox@dmitry-kazakov.de>
+   Description: Ada Industrial Control Widgets Library
+   GPR Scenario: Development := Debug | Release | Profile
+   GPR Scenario: Legacy := Ada95 | Ada2005 | Ada2012
+   License: GPL-2.0-or-later WITH GCC-exception-2.0
+   Long_Description: This crate provides a library for designing high-quality industrial control
+widgets for Ada applications. The software is based on
+[GtkAda](https://docs.adacore.com/live/wave/gtkada/html/gtkada_rm/index.html),
+Ada bindings to [Gtk+](https://www.gtk.org/), and
+[cairo](https://www.cairographics.org/manual/index.html).
+
+The key features of the library are:
+
+* Widgets composed of transparent layers drawn by cairo
+* Fully scalable graphics
+* Support of time controlled refresh policy for real-time and heavy-duty applications
+* Caching graphical operations
+* Stream I/O support for serialization and deserialization
+* Ready-to-use gauge, meter, oscilloscope widgets
+* Editor widget for WYSIWYG design of complex dashboards
+
+For further information, visit the
+[AICWL website](http://www.dmitry-kazakov.de/ada/aicwl.htm).
+
+Maintainer's note:
+
+This Alire crate is packaged in a rather minimalistic way to keep dependencies
+on external libraries at a minimum. The crate's definition covers the core
+functionality of AICWL, though, so it should be sufficient for most needs.
+
+For example, the original distribution has references to
+[Simple Components](http://www.dmitry-kazakov.de/ada/components.htm) which are
+not strictly necessary for the core functionality of the library.
+
+   Maintainer: Vinzent "Jellix" Saranen <vinzent@heisenbug.eu>
+   Maintainers_Logins: Jellix
+   Name: aicwl
+   Project_File: sources/aicwl.gpr
+   Project_File: sources/aicwl-editor.gpr
+   Tag: widgets
+   Tag: gauge
+   Tag: graphics
+   Tag: ui
+   Tag: gtk
+   Version: 3.24.1
+   Website: http://www.dmitry-kazakov.de/ada/aicwl.htm
+Dependencies (direct):
+   gtkada>=17
+Dependencies (solution):
+   gtkada=26.0.0
+   libgtk3=3.24.52
+   make=4.4.1
+   pkg_config=2.1.0
+Dependencies (graph):
+   aicwl=3.24.1  --> gtkada=26.0.0 (>=17)
+   gtkada=26.0.0 --> libgtk3=3.24.52 (>=3.24.24)
+   gtkada=26.0.0 --> make=4.4.1 (*)
+   gtkada=26.0.0 --> pkg_config=2.1.0 (*)
+
+
+LOG:
+[alr test] Testing aicwl=3.24.1
+[alr test] Spawning retrieval for remote crate: alr -d -n get aicwl=3.24.1
+Note: Deploying aicwl=3.24.1...
+Note: Migrating lockfile from /home/runner/work/alire-crates-ci/alire-crates-ci/test/e9bc9447-53a1-4f37-9764-689c7b8a8f39/aicwl_3.24.1_73939c9e/alire.lock to /home/runner/work/alire-crates-ci/alire-crates-ci/test/e9bc9447-53a1-4f37-9764-689c7b8a8f39/aicwl_3.24.1_73939c9e/alire/alire.lock
+Note: Deploying libgtk3=3.24.52...
+The system package 'gtk3-devel' is about to be installed.
+This action might require admin privileges and impact your system installation.
+Do you want Alire to install this system package?
+Using default: Yes
+Last metadata expiration check: 0:33:02 ago on Tue Dec 15 00:59:53 2026.
+Dependencies resolved.
+================================================================================
+ Package                                Arch   Version          Repo       Size
+================================================================================
+Installing:
+ gtk3-devel                             x86_64 3.24.52-1.el10   appstream 4.4 M
+Installing dependencies:
+ ModemManager-glib                      x86_64 1.22.0-7.el10    baseos    325 k
+ adwaita-cursor-theme                   noarch 46.0-3.el10      appstream 524 k
+ adwaita-icon-theme                     noarch 46.0-3.el10      appstream 457 k
+ alsa-lib                               x86_64 1.2.16.1-1.el10  appstream 547 k
+ at-spi2-atk                            x86_64 2.56.1-1.el10    appstream  88 k
+ at-spi2-atk-devel                      x86_64 2.56.1-1.el10    appstream  11 k
+ at-spi2-core                           x86_64 2.56.1-1.el10    appstream 389 k
+ at-spi2-core-devel                     x86_64 2.56.1-1.el10    appstream 367 k
+ atk                                    x86_64 2.56.1-1.el10    appstream  81 k
+ atk-devel                              x86_64 2.56.1-1.el10    appstream 480 k
+ avahi-glib                             x86_64 0.9~rc2-7.el10   appstream  14 k
+ avahi-libs                             x86_64 0.9~rc2-7.el10   baseos     67 k
+ bluez-libs                             x86_64 5.88-1.el10      baseos     81 k
+ brotli                                 x86_64 1.1.0-7.el10     appstream  19 k
+ brotli-devel                           x86_64 1.1.0-7.el10     appstream  34 k
+ bzip2-devel                            x86_64 1.0.8-25.el10    appstream 215 k
+ cairo                                  x86_64 1.18.2-3.el10    appstream 715 k
+ cairo-devel                            x86_64 1.18.2-3.el10    appstream 194 k
+ cairo-gobject                          x86_64 1.18.2-3.el10    appstream  16 k
+ cairo-gobject-devel                    x86_64 1.18.2-3.el10    appstream  10 k
+ cmake-filesystem                       x86_64 3.31.8-1.el10    appstream  21 k
+ colord-libs                            x86_64 1.4.7-6.el10     appstream 233 k
+ cups-filesystem                        noarch 1:2.4.10-19.el10 baseos    9.8 k
+ cups-libs                              x86_64 1:2.4.10-19.el10 baseos    259 k
+ dbus-devel                             x86_64 1:1.14.10-5.el10 appstream  38 k
+ duktape                                x86_64 2.7.0-10.el10    baseos    170 k
+ exempi                                 x86_64 2.6.4-7.el10     appstream 590 k
+ exiv2-libs                             x86_64 0.28.9-1.el10    appstream 907 k
+ fdk-aac-free                           x86_64 2.0.0-15.el10    appstream 339 k
+ fftw-libs-single                       x86_64 3.3.11-1.el10    appstream 1.1 M
+ flac-libs                              x86_64 1.4.3-6.el10     appstream 265 k
+ fontconfig-devel                       x86_64 2.15.0-7.el10    appstream 175 k
+ freetype-devel                         x86_64 2.13.2-8.el10    appstream 966 k
+ fribidi                                x86_64 1.0.14-4.el10    appstream  93 k
+ fribidi-devel                          x86_64 1.0.14-4.el10    appstream  28 k
+ fuse-common                            x86_64 3.16.2-5.el10    baseos    9.7 k
+ fuse3                                  x86_64 3.16.2-5.el10    baseos     59 k
+ fuse3-libs                             x86_64 3.16.2-5.el10    baseos     95 k
+ gdk-pixbuf2                            x86_64 2.42.12-5.el10   appstream 497 k
+ gdk-pixbuf2-devel                      x86_64 2.42.12-5.el10   appstream 380 k
+ gdk-pixbuf2-modules                    x86_64 2.42.12-5.el10   appstream  27 k
+ geoclue2                               x86_64 2.7.2-1.el10     appstream 148 k
+ gettext                                x86_64 0.22.5-6.el10    baseos    1.1 M
+ gettext-envsubst                       x86_64 0.22.5-6.el10    baseos     38 k
+ gettext-libs                           x86_64 0.22.5-6.el10    baseos    669 k
+ gettext-runtime                        x86_64 0.22.5-6.el10    baseos    122 k
+ giflib                                 x86_64 5.2.1-25.el10    appstream  52 k
+ glib2-devel                            x86_64 2.80.4-13.el10   appstream 1.5 M
+ gnupg2                                 x86_64 2.4.5-5.el10     baseos    2.7 M
+ gobject-introspection                  x86_64 1.79.1-7.el10    baseos    107 k
+ gpgme                                  x86_64 1.23.2-6.el10    baseos    219 k
+ gpgmepp                                x86_64 1.23.2-6.el10    appstream 141 k
+ graphene                               x86_64 1.10.6-10.el10   appstream  62 k
+ graphite2-devel                        x86_64 1.3.14-17.el10   appstream  22 k
+ gsettings-desktop-schemas              x86_64 47.1-4.el10      baseos    784 k
+ gsm                                    x86_64 1.0.22-8.el10    appstream  37 k
+ gstreamer1                             x86_64 1.28.8-1.el10    appstream 1.7 M
+ gstreamer1-plugins-base                x86_64 1.28.8-1.el10    appstream 2.3 M
+ gtk-update-icon-cache                  x86_64 3.24.52-1.el10   appstream  33 k
+ gtk3                                   x86_64 3.24.52-1.el10   appstream 6.0 M
+ harfbuzz-cairo                         x86_64 8.4.0-6.el10     appstream  28 k
+ harfbuzz-devel                         x86_64 8.4.0-6.el10     appstream 453 k
+ harfbuzz-icu                           x86_64 8.4.0-6.el10     appstream  15 k
+ hicolor-icon-theme                     noarch 0.17-20.el10     appstream 219 k
+ hwdata                                 noarch 0.379-10.10.el10 baseos    1.7 M
+ inih                                   x86_64 58-3.el10        baseos     19 k
+ inih-cpp                               x86_64 58-3.el10        appstream  20 k
+ iso-codes                              noarch 4.16.0-6.el10    appstream 3.7 M
+ jbigkit-libs                           x86_64 2.1-31.el10      appstream  54 k
+ json-glib                              x86_64 1.8.0-5.el10     baseos    168 k
+ lame-libs                              x86_64 3.100-19.el10    appstream 339 k
+ lcms2                                  x86_64 2.16-6.el10      appstream 182 k
+ libX11-devel                           x86_64 1.8.13-1.el10    appstream 1.1 M
+ libXau-devel                           x86_64 1.0.11-8.el10    appstream  15 k
+ libXcomposite                          x86_64 0.4.6-5.el10     appstream  25 k
+ libXcomposite-devel                    x86_64 0.4.6-5.el10     appstream  17 k
+ libXcursor                             x86_64 1.2.1-9.el10     appstream  31 k
+ libXcursor-devel                       x86_64 1.2.1-9.el10     appstream  40 k
+ libXdamage                             x86_64 1.1.6-5.el10     appstream  24 k
+ libXdamage-devel                       x86_64 1.1.6-5.el10     appstream  11 k
+ libXext                                x86_64 1.3.6-3.el10     appstream  40 k
+ libXext-devel                          x86_64 1.3.6-3.el10     appstream  87 k
+ libXfixes                              x86_64 6.0.1-5.el10     appstream  20 k
+ libXfixes-devel                        x86_64 6.0.1-5.el10     appstream  14 k
+ libXft                                 x86_64 2.3.8-8.el10     appstream  73 k
+ libXft-devel                           x86_64 2.3.8-8.el10     appstream  52 k
+ libXi                                  x86_64 1.8.1-10.el10    appstream  40 k
+ libXi-devel                            x86_64 1.8.1-10.el10    appstream 116 k
+ libXinerama                            x86_64 1.1.5-8.el10     appstream  15 k
+ libXinerama-devel                      x86_64 1.1.5-8.el10     appstream  14 k
+ libXrandr                              x86_64 1.5.4-5.el10     appstream  29 k
+ libXrandr-devel                        x86_64 1.5.4-5.el10     appstream  20 k
+ libXrender                             x86_64 0.9.11-10.el10   appstream  27 k
+ libXrender-devel                       x86_64 0.9.11-10.el10   appstream  18 k
+ libXtst                                x86_64 1.2.4-9.el10     appstream  20 k
+ libXtst-devel                          x86_64 1.2.4-9.el10     appstream  15 k
+ libXv                                  x86_64 1.0.12-5.el10    appstream  20 k
+ libXxf86vm                             x86_64 1.1.5-8.el10     appstream  19 k
+ libassuan                              x86_64 2.5.6-6.el10     baseos     69 k
+ libasyncns                             x86_64 0.8-30.el10      appstream  31 k
+ libatomic                              x86_64 14.4.1-5.el10    baseos     40 k
+ libblkid-devel                         x86_64 2.40.2-20.el10   appstream  25 k
+ libcamera                              x86_64 0.6.0-1.el10     appstream 662 k
+ libcanberra                            x86_64 0.30-37.el10     appstream  91 k
+ libdatrie                              x86_64 0.2.13-11.el10   appstream  33 k
+ libdatrie-devel                        x86_64 0.2.13-11.el10   appstream 159 k
+ libdex                                 x86_64 0.8.1-1.el10     appstream  85 k
+ libdrm                                 x86_64 2.4.134-1.el10   baseos    164 k
+ libepoxy                               x86_64 1.5.10-10.el10   appstream 227 k
+ libepoxy-devel                         x86_64 1.5.10-10.el10   appstream 133 k
+ libexif                                x86_64 0.6.24-10.el10   appstream 452 k
+ libffi-devel                           x86_64 3.4.4-10.el10    appstream  29 k
+ libgcrypt                              x86_64 1.11.0-7.el10    baseos    586 k
+ libgexiv2                              x86_64 0.14.3-3.el10    appstream 106 k
+ libglvnd                               x86_64 1:1.7.0-7.el10   appstream 116 k
+ libglvnd-core-devel                    x86_64 1:1.7.0-7.el10   appstream  18 k
+ libglvnd-devel                         x86_64 1:1.7.0-7.el10   appstream 163 k
+ libglvnd-egl                           x86_64 1:1.7.0-7.el10   appstream  37 k
+ libglvnd-gles                          x86_64 1:1.7.0-7.el10   appstream  31 k
+ libglvnd-glx                           x86_64 1:1.7.0-7.el10   appstream 132 k
+ libglvnd-opengl                        x86_64 1:1.7.0-7.el10   appstream  39 k
+ libgpg-error                           x86_64 1.50-2.el10      baseos    236 k
+ libgsf                                 x86_64 1.14.53-3.el10   appstream 262 k
+ libgudev                               x86_64 238-7.el10       baseos     36 k
+ libgusb                                x86_64 0.4.9-4.el10     baseos     67 k
+ libgxps                                x86_64 0.3.2-11.el10    appstream  77 k
+ libicu                                 x86_64 74.2-5.el10      baseos     10 M
+ libicu-devel                           x86_64 74.2-5.el10      appstream 966 k
+ libiptcdata                            x86_64 1.0.5-20.el10    appstream  62 k
+ libjpeg-turbo                          x86_64 3.0.2-4.el10     appstream 252 k
+ libjpeg-turbo-devel                    x86_64 3.0.2-4.el10     appstream  98 k
+ libksba                                x86_64 1.6.7-2.el10     baseos    159 k
+ liblc3                                 x86_64 1.1.3-1.el10     appstream 104 k
+ libldac                                x86_64 2.0.2.3-17.el10  appstream  42 k
+ liblerc                                x86_64 4.0.0-8.el10     appstream 219 k
+ libmount-devel                         x86_64 2.40.2-20.el10   appstream  26 k
+ libnotify                              x86_64 0.8.6-1.el10     appstream  53 k
+ libogg                                 x86_64 2:1.3.5-10.el10  appstream  34 k
+ libosinfo                              x86_64 1.11.0-8.el10    appstream 317 k
+ libpciaccess                           x86_64 0.16-16.el10     baseos     28 k
+ libpng-devel                           x86_64 2:1.6.40-12.el10 appstream 293 k
+ libportal                              x86_64 0.9.0-5.el10     appstream  83 k
+ libproxy                               x86_64 0.5.5-4.el10     baseos     49 k
+ librsvg2                               x86_64 2.57.1-9.el10    appstream 1.5 M
+ libsbc                                 x86_64 2.0-7.el10       appstream  46 k
+ libsndfile                             x86_64 1.2.2-7.el10     appstream 214 k
+ libsoup3                               x86_64 3.8.1-1.el10     appstream 416 k
+ libtdb                                 x86_64 1.4.15-100.el10  baseos     54 k
+ libthai                                x86_64 0.1.29-10.el10   appstream 215 k
+ libthai-devel                          x86_64 0.1.29-10.el10   appstream 151 k
+ libtheora                              x86_64 1:1.1.1-39.el10  appstream 170 k
+ libtiff                                x86_64 4.6.0-11.el10    appstream 213 k
+ libtiff-devel                          x86_64 4.6.0-11.el10    appstream 260 k
+ libtool-ltdl                           x86_64 2.4.7-14.el10    appstream  35 k
+ libtracker-sparql                      x86_64 3.7.3-4.el10     appstream 376 k
+ liburing                               x86_64 2.12-1.el10      baseos     43 k
+ libusb1                                x86_64 1.0.30-1.el10    baseos     77 k
+ libvorbis                              x86_64 1:1.3.7-12.el10  appstream 189 k
+ libwayland-client                      x86_64 1.25.0-1.el10    appstream  35 k
+ libwayland-cursor                      x86_64 1.25.0-1.el10    appstream  19 k
+ libwayland-egl                         x86_64 1.25.0-1.el10    appstream  12 k
+ libwayland-server                      x86_64 1.25.0-1.el10    appstream  41 k
+ libwebp                                x86_64 1.3.2-10.el10    appstream 290 k
+ libwebp-devel                          x86_64 1.3.2-10.el10    appstream  40 k
+ libxcb-devel                           x86_64 1.17.0-3.el10    appstream 1.6 M
+ libxkbcommon                           x86_64 1.7.0-4.el10     appstream 145 k
+ libxkbcommon-devel                     x86_64 1.7.0-4.el10     appstream  68 k
+ libxml2-devel                          x86_64 2.12.5-11.el10   appstream 533 k
+ libxshmfence                           x86_64 1.3.2-5.el10     appstream  13 k
+ libxslt                                x86_64 1.1.39-10.el10   appstream 190 k
+ libzstd-devel                          x86_64 1.5.5-9.el10     appstream  52 k
+ linux-firmware-whence                  noarch 20260812-27.el10 baseos    134 k
+ llvm-filesystem                        x86_64 23.1.3-1.el10    appstream  13 k
+ llvm-libs                              x86_64 23.1.3-1.el10    appstream  59 M
+ mesa-dri-drivers                       x86_64 26.3.1-1.el10    appstream  12 M
+ mesa-filesystem                        x86_64 26.3.1-1.el10    appstream  10 k
+ mesa-libEGL                            x86_64 26.3.1-1.el10    appstream 138 k
+ mesa-libGL                             x86_64 26.3.1-1.el10    appstream 141 k
+ mesa-libgbm                            x86_64 26.3.1-1.el10    appstream  16 k
+ mpg123-libs                            x86_64 1.32.9-1.el10    appstream 353 k
+ npth                                   x86_64 1.6-21.el10      baseos     26 k
+ nspr                                   x86_64 4.39.0-7.el10    appstream 134 k
+ nss                                    x86_64 3.124.0-7.el10   appstream 743 k
+ nss-softokn                            x86_64 3.124.0-7.el10   appstream 417 k
+ nss-softokn-freebl                     x86_64 3.124.0-7.el10   appstream 394 k
+ nss-sysinit                            x86_64 3.124.0-7.el10   appstream  18 k
+ nss-util                               x86_64 3.124.0-7.el10   appstream  85 k
+ openjpeg2                              x86_64 2.5.2-5.el10     appstream 188 k
+ opus                                   x86_64 1.4-6.el10       appstream 211 k
+ orc                                    x86_64 0.4.39-2.el10    appstream 229 k
+ osinfo-db                              noarch 20260812-1.el10  appstream 588 k
+ osinfo-db-tools                        x86_64 1.11.0-8.el10    appstream  74 k
+ pango                                  x86_64 1.54.0-4.el10    appstream 356 k
+ pango-devel                            x86_64 1.54.0-4.el10    appstream 159 k
+ pipewire-jack-audio-connection-kit-libs
+                                        x86_64 1.6.9-1.el10     appstream 146 k
+ pipewire-libs                          x86_64 1.6.9-1.el10     appstream 2.7 M
+ pixman                                 x86_64 0.43.4-2.el10    appstream 286 k
+ pixman-devel                           x86_64 0.43.4-2.el10    appstream  18 k
+ polkit                                 x86_64 125-7.el10       baseos    162 k
+ polkit-libs                            x86_64 125-7.el10       baseos     67 k
+ poppler                                x86_64 24.02.0-10.el10  appstream 1.2 M
+ poppler-data                           noarch 0.4.11-9.el10    appstream 2.0 M
+ poppler-glib                           x86_64 24.02.0-10.el10  appstream 190 k
+ pulseaudio-libs                        x86_64 17.0-6.el10      appstream 706 k
+ python3-packaging                      noarch 24.2-2.el10      baseos    153 k
+ redhat-display-fonts                   noarch 4.1.0-1.el10     appstream 557 k
+ redhat-text-fonts                      noarch 4.1.0-1.el10     appstream 485 k
+ rtkit                                  x86_64 0.11-68.el10     appstream  57 k
+ shared-mime-info                       x86_64 2.3-8.el10       baseos    592 k
+ sound-theme-freedesktop                noarch 0.8-23.el10      appstream 383 k
+ spirv-tools-libs                       x86_64 2026.1-1.el10    appstream 1.7 M
+ sysprof-capture-devel                  x86_64 47.2-1.el10      appstream  56 k
+ tracker                                x86_64 3.7.3-4.el10     appstream 644 k
+ upower-libs                            x86_64 1.90.10-2.el10   appstream  60 k
+ wayland-devel                          x86_64 1.25.0-1.el10    appstream 156 k
+ webrtc-audio-processing                x86_64 1.3-5.el10       appstream 527 k
+ wireplumber                            x86_64 0.5.18-2.el10    appstream 145 k
+ wireplumber-libs                       x86_64 0.5.18-2.el10    appstream 479 k
+ xdg-desktop-portal                     x86_64 1.20.0-3.el10    appstream 532 k
+ xkeyboard-config                       noarch 2.41-3.el10      appstream 1.0 M
+ xorg-x11-proto-devel                   noarch 2024.1-3.el10    appstream 311 k
+ xprop                                  x86_64 1.2.7-3.el10     appstream  36 k
+ xz-devel                               x86_64 1:5.6.2-4.el10   appstream  64 k
+ zlib-ng-compat-devel                   x86_64 2.2.3-3.el10     appstream  36 k
+Installing weak dependencies:
+ dconf                                  x86_64 0.40.0-17.el10   appstream 114 k
+ exiv2                                  x86_64 0.28.9-1.el10    appstream 2.0 M
+ gi-docgen-fonts                        noarch 2025.5-1.el10_2  epel      8.1 k
+ glib-networking                        x86_64 2.80.0-4.el10    baseos    201 k
+ intel-vsc-firmware                     noarch 20260812-27.el10 baseos    7.8 M
+ libcamera-ipa                          x86_64 0.6.0-1.el10     appstream 167 k
+ libcanberra-gtk3                       x86_64 0.30-37.el10     appstream  33 k
+ low-memory-monitor                     x86_64 2.1-12.el10      appstream  35 k
+ pipewire                               x86_64 1.6.9-1.el10     appstream 138 k
+ pipewire-alsa                          x86_64 1.6.9-1.el10     appstream  60 k
+ pipewire-jack-audio-connection-kit     x86_64 1.6.9-1.el10     appstream 8.3 k
+ pipewire-plugin-libcamera              x86_64 1.6.9-1.el10     appstream  71 k
+ pipewire-pulseaudio                    x86_64 1.6.9-1.el10     appstream 216 k
+ polkit-pkla-compat                     x86_64 0.1-30.el10      baseos     48 k
+ rsvg-pixbuf-loader                     x86_64 2.57.1-9.el10    appstream  16 k
+ tracker-miners                         x86_64 3.7.4-1.el10     appstream 982 k
+ xdg-desktop-portal-gtk                 x86_64 1.15.3-1.el10    appstream 145 k
+
+Transaction Summary
+================================================================================
+Install  242 Packages
+
+Total download size: 168 M
+Installed size: 689 M
+Downloading Packages:
+(1/242): bluez-libs-5.88-1.el10.x86_64.rpm      412 kB/s |  81 kB     00:00    
+(2/242): avahi-libs-0.9~rc2-7.el10.x86_64.rpm   325 kB/s |  67 kB     00:00    
+(3/242): cups-filesystem-2.4.10-19.el10.noarch. 140 kB/s | 9.8 kB     00:00    
+(4/242): ModemManager-glib-1.22.0-7.el10.x86_64 937 kB/s | 325 kB     00:00    
+(5/242): cups-libs-2.4.10-19.el10.x86_64.rpm    1.7 MB/s | 259 kB     00:00    
+(6/242): duktape-2.7.0-10.el10.x86_64.rpm       1.6 MB/s | 170 kB     00:00    
+(7/242): fuse-common-3.16.2-5.el10.x86_64.rpm   183 kB/s | 9.7 kB     00:00    
+(8/242): fuse3-3.16.2-5.el10.x86_64.rpm         1.2 MB/s |  59 kB     00:00    
+(9/242): fuse3-libs-3.16.2-5.el10.x86_64.rpm    1.8 MB/s |  95 kB     00:00    
+(10/242): gettext-envsubst-0.22.5-6.el10.x86_64 774 kB/s |  38 kB     00:00    
+(11/242): gettext-runtime-0.22.5-6.el10.x86_64. 2.4 MB/s | 122 kB     00:00    
+(12/242): gettext-libs-0.22.5-6.el10.x86_64.rpm 6.3 MB/s | 669 kB     00:00    
+(13/242): gettext-0.22.5-6.el10.x86_64.rpm      7.3 MB/s | 1.1 MB     00:00    
+(14/242): gobject-introspection-1.79.1-7.el10.x 2.1 MB/s | 107 kB     00:00    
+(15/242): glib-networking-2.80.0-4.el10.x86_64. 1.9 MB/s | 201 kB     00:00    
+(16/242): gpgme-1.23.2-6.el10.x86_64.rpm        4.2 MB/s | 219 kB     00:00    
+(17/242): gnupg2-2.4.5-5.el10.x86_64.rpm         17 MB/s | 2.7 MB     00:00    
+(18/242): hwdata-0.379-10.10.el10.noarch.rpm     29 MB/s | 1.7 MB     00:00    
+(19/242): gsettings-desktop-schemas-47.1-4.el10 5.9 MB/s | 784 kB     00:00    
+(20/242): inih-58-3.el10.x86_64.rpm             372 kB/s |  19 kB     00:00    
+(21/242): json-glib-1.8.0-5.el10.x86_64.rpm     3.2 MB/s | 168 kB     00:00    
+(22/242): libassuan-2.5.6-6.el10.x86_64.rpm     1.3 MB/s |  69 kB     00:00    
+(23/242): libatomic-14.4.1-5.el10.x86_64.rpm    803 kB/s |  40 kB     00:00    
+(24/242): libdrm-2.4.134-1.el10.x86_64.rpm      3.0 MB/s | 164 kB     00:00    
+(25/242): intel-vsc-firmware-20260812-27.el10.n  47 MB/s | 7.8 MB     00:00    
+(26/242): libgcrypt-1.11.0-7.el10.x86_64.rpm     11 MB/s | 586 kB     00:00    
+(27/242): libgpg-error-1.50-2.el10.x86_64.rpm   4.5 MB/s | 236 kB     00:00    
+(28/242): libgudev-238-7.el10.x86_64.rpm        719 kB/s |  36 kB     00:00    
+(29/242): libgusb-0.4.9-4.el10.x86_64.rpm       1.3 MB/s |  67 kB     00:00    
+(30/242): libksba-1.6.7-2.el10.x86_64.rpm       3.1 MB/s | 159 kB     00:00    
+(31/242): libpciaccess-0.16-16.el10.x86_64.rpm  557 kB/s |  28 kB     00:00    
+(32/242): libicu-74.2-5.el10.x86_64.rpm          81 MB/s |  10 MB     00:00    
+(33/242): libproxy-0.5.5-4.el10.x86_64.rpm      993 kB/s |  49 kB     00:00    
+(34/242): libtdb-1.4.15-100.el10.x86_64.rpm     1.0 MB/s |  54 kB     00:00    
+(35/242): liburing-2.12-1.el10.x86_64.rpm       840 kB/s |  43 kB     00:00    
+(36/242): libusb1-1.0.30-1.el10.x86_64.rpm      928 kB/s |  77 kB     00:00    
+(37/242): npth-1.6-21.el10.x86_64.rpm           500 kB/s |  26 kB     00:00    
+(38/242): polkit-125-7.el10.x86_64.rpm          3.1 MB/s | 162 kB     00:00    
+(39/242): polkit-libs-125-7.el10.x86_64.rpm     1.2 MB/s |  67 kB     00:00    
+(40/242): polkit-pkla-compat-0.1-30.el10.x86_64 931 kB/s |  48 kB     00:00    
+(41/242): python3-packaging-24.2-2.el10.noarch. 3.0 MB/s | 153 kB     00:00    
+(42/242): linux-firmware-whence-20260812-27.el1 683 kB/s | 134 kB     00:00    
+(43/242): shared-mime-info-2.3-8.el10.x86_64.rp  11 MB/s | 592 kB     00:00    
+(44/242): adwaita-icon-theme-46.0-3.el10.noarch 1.6 MB/s | 457 kB     00:00    
+(45/242): adwaita-cursor-theme-46.0-3.el10.noar 1.5 MB/s | 524 kB     00:00    
+(46/242): at-spi2-atk-2.56.1-1.el10.x86_64.rpm  1.0 MB/s |  88 kB     00:00    
+(47/242): at-spi2-atk-devel-2.56.1-1.el10.x86_6 218 kB/s |  11 kB     00:00    
+(48/242): alsa-lib-1.2.16.1-1.el10.x86_64.rpm   1.5 MB/s | 547 kB     00:00    
+(49/242): atk-2.56.1-1.el10.x86_64.rpm          1.5 MB/s |  81 kB     00:00    
+(50/242): atk-devel-2.56.1-1.el10.x86_64.rpm    4.6 MB/s | 480 kB     00:00    
+(51/242): at-spi2-core-devel-2.56.1-1.el10.x86_ 2.1 MB/s | 367 kB     00:00    
+(52/242): avahi-glib-0.9~rc2-7.el10.x86_64.rpm  285 kB/s |  14 kB     00:00    
+(53/242): at-spi2-core-2.56.1-1.el10.x86_64.rpm 1.6 MB/s | 389 kB     00:00    
+(54/242): brotli-1.1.0-7.el10.x86_64.rpm        300 kB/s |  19 kB     00:00    
+(55/242): brotli-devel-1.1.0-7.el10.x86_64.rpm  355 kB/s |  34 kB     00:00    
+(56/242): bzip2-devel-1.0.8-25.el10.x86_64.rpm  2.2 MB/s | 215 kB     00:00    
+(57/242): cairo-1.18.2-3.el10.x86_64.rpm        6.2 MB/s | 715 kB     00:00    
+(58/242): cairo-gobject-1.18.2-3.el10.x86_64.rp 182 kB/s |  16 kB     00:00    
+(59/242): cairo-gobject-devel-1.18.2-3.el10.x86 165 kB/s |  10 kB     00:00    
+(60/242): colord-libs-1.4.7-6.el10.x86_64.rpm   1.8 MB/s | 233 kB     00:00    
+(61/242): cairo-devel-1.18.2-3.el10.x86_64.rpm  651 kB/s | 194 kB     00:00    
+(62/242): dbus-devel-1.14.10-5.el10.x86_64.rpm  414 kB/s |  38 kB     00:00    
+(63/242): dconf-0.40.0-17.el10.x86_64.rpm       2.4 MB/s | 114 kB     00:00    
+(64/242): cmake-filesystem-3.31.8-1.el10.x86_64  69 kB/s |  21 kB     00:00    
+(65/242): exempi-2.6.4-7.el10.x86_64.rpm        3.6 MB/s | 590 kB     00:00    
+(66/242): exiv2-libs-0.28.9-1.el10.x86_64.rpm   7.0 MB/s | 907 kB     00:00    
+(67/242): exiv2-0.28.9-1.el10.x86_64.rpm        9.7 MB/s | 2.0 MB     00:00    
+(68/242): fdk-aac-free-2.0.0-15.el10.x86_64.rpm 2.8 MB/s | 339 kB     00:00    
+(69/242): flac-libs-1.4.3-6.el10.x86_64.rpm     4.4 MB/s | 265 kB     00:00    
+(70/242): fftw-libs-single-3.3.11-1.el10.x86_64 7.3 MB/s | 1.1 MB     00:00    
+(71/242): fontconfig-devel-2.15.0-7.el10.x86_64 2.4 MB/s | 175 kB     00:00    
+(72/242): freetype-devel-2.13.2-8.el10.x86_64.r  17 MB/s | 966 kB     00:00    
+(73/242): fribidi-1.0.14-4.el10.x86_64.rpm      1.8 MB/s |  93 kB     00:00    
+(74/242): gdk-pixbuf2-2.42.12-5.el10.x86_64.rpm 8.3 MB/s | 497 kB     00:00    
+(75/242): fribidi-devel-1.0.14-4.el10.x86_64.rp 441 kB/s |  28 kB     00:00    
+(76/242): gdk-pixbuf2-devel-2.42.12-5.el10.x86_ 9.6 MB/s | 380 kB     00:00    
+(77/242): gdk-pixbuf2-modules-2.42.12-5.el10.x8 421 kB/s |  27 kB     00:00    
+(78/242): giflib-5.2.1-25.el10.x86_64.rpm       1.2 MB/s |  52 kB     00:00    
+(79/242): geoclue2-2.7.2-1.el10.x86_64.rpm      1.4 MB/s | 148 kB     00:00    
+(80/242): gpgmepp-1.23.2-6.el10.x86_64.rpm      3.0 MB/s | 141 kB     00:00    
+(81/242): glib2-devel-2.80.4-13.el10.x86_64.rpm  17 MB/s | 1.5 MB     00:00    
+(82/242): graphite2-devel-1.3.14-17.el10.x86_64 377 kB/s |  22 kB     00:00    
+(83/242): graphene-1.10.6-10.el10.x86_64.rpm    753 kB/s |  62 kB     00:00    
+(84/242): gsm-1.0.22-8.el10.x86_64.rpm          673 kB/s |  37 kB     00:00    
+(85/242): gstreamer1-1.28.8-1.el10.x86_64.rpm    15 MB/s | 1.7 MB     00:00    
+(86/242): gstreamer1-plugins-base-1.28.8-1.el10  18 MB/s | 2.3 MB     00:00    
+(87/242): gtk-update-icon-cache-3.24.52-1.el10. 159 kB/s |  33 kB     00:00    
+(88/242): harfbuzz-cairo-8.4.0-6.el10.x86_64.rp 570 kB/s |  28 kB     00:00    
+(89/242): gtk3-3.24.52-1.el10.x86_64.rpm         27 MB/s | 6.0 MB     00:00    
+(90/242): harfbuzz-devel-8.4.0-6.el10.x86_64.rp 7.6 MB/s | 453 kB     00:00    
+(91/242): harfbuzz-icu-8.4.0-6.el10.x86_64.rpm  323 kB/s |  15 kB     00:00    
+(92/242): hicolor-icon-theme-0.17-20.el10.noarc 4.1 MB/s | 219 kB     00:00    
+(93/242): inih-cpp-58-3.el10.x86_64.rpm         319 kB/s |  20 kB     00:00    
+(94/242): jbigkit-libs-2.1-31.el10.x86_64.rpm   660 kB/s |  54 kB     00:00    
+(95/242): iso-codes-4.16.0-6.el10.noarch.rpm     26 MB/s | 3.7 MB     00:00    
+(96/242): gtk3-devel-3.24.52-1.el10.x86_64.rpm   10 MB/s | 4.4 MB     00:00    
+(97/242): lcms2-2.16-6.el10.x86_64.rpm          3.0 MB/s | 182 kB     00:00    
+(98/242): libX11-devel-1.8.13-1.el10.x86_64.rpm  15 MB/s | 1.1 MB     00:00    
+(99/242): libXau-devel-1.0.11-8.el10.x86_64.rpm 257 kB/s |  15 kB     00:00    
+(100/242): libXcomposite-devel-0.4.6-5.el10.x86 448 kB/s |  17 kB     00:00    
+(101/242): libXcomposite-0.4.6-5.el10.x86_64.rp 366 kB/s |  25 kB     00:00    
+(102/242): libXcursor-1.2.1-9.el10.x86_64.rpm   554 kB/s |  31 kB     00:00    
+(103/242): libXcursor-devel-1.2.1-9.el10.x86_64 489 kB/s |  40 kB     00:00    
+(104/242): libXdamage-1.1.6-5.el10.x86_64.rpm   453 kB/s |  24 kB     00:00    
+(105/242): lame-libs-3.100-19.el10.x86_64.rpm   1.1 MB/s | 339 kB     00:00    
+(106/242): libXdamage-devel-1.1.6-5.el10.x86_64 159 kB/s |  11 kB     00:00    
+(107/242): libXext-1.3.6-3.el10.x86_64.rpm      821 kB/s |  40 kB     00:00    
+(108/242): libXext-devel-1.3.6-3.el10.x86_64.rp 1.5 MB/s |  87 kB     00:00    
+(109/242): libXfixes-6.0.1-5.el10.x86_64.rpm    454 kB/s |  20 kB     00:00    
+(110/242): libXfixes-devel-6.0.1-5.el10.x86_64. 287 kB/s |  14 kB     00:00    
+(111/242): libXft-2.3.8-8.el10.x86_64.rpm       1.0 MB/s |  73 kB     00:00    
+(112/242): libXi-1.8.1-10.el10.x86_64.rpm       733 kB/s |  40 kB     00:00    
+(113/242): libXinerama-1.1.5-8.el10.x86_64.rpm  275 kB/s |  15 kB     00:00    
+(114/242): libXi-devel-1.8.1-10.el10.x86_64.rpm 1.2 MB/s | 116 kB     00:00    
+(115/242): libXft-devel-2.3.8-8.el10.x86_64.rpm 345 kB/s |  52 kB     00:00    
+(116/242): libXinerama-devel-1.1.5-8.el10.x86_6 408 kB/s |  14 kB     00:00    
+(117/242): libXrandr-devel-1.5.4-5.el10.x86_64. 612 kB/s |  20 kB     00:00    
+(118/242): libXrandr-1.5.4-5.el10.x86_64.rpm    558 kB/s |  29 kB     00:00    
+(119/242): libXrender-0.9.11-10.el10.x86_64.rpm 541 kB/s |  27 kB     00:00    
+(120/242): libXrender-devel-0.9.11-10.el10.x86_ 414 kB/s |  18 kB     00:00    
+(121/242): libXtst-1.2.4-9.el10.x86_64.rpm      391 kB/s |  20 kB     00:00    
+(122/242): libXtst-devel-1.2.4-9.el10.x86_64.rp 287 kB/s |  15 kB     00:00    
+(123/242): libXv-1.0.12-5.el10.x86_64.rpm       444 kB/s |  20 kB     00:00    
+(124/242): libXxf86vm-1.1.5-8.el10.x86_64.rpm   569 kB/s |  19 kB     00:00    
+(125/242): libasyncns-0.8-30.el10.x86_64.rpm    522 kB/s |  31 kB     00:00    
+(126/242): libblkid-devel-2.40.2-20.el10.x86_64 432 kB/s |  25 kB     00:00    
+(127/242): libcanberra-0.30-37.el10.x86_64.rpm  1.5 MB/s |  91 kB     00:00    
+(128/242): libcanberra-gtk3-0.30-37.el10.x86_64 631 kB/s |  33 kB     00:00    
+(129/242): libdatrie-0.2.13-11.el10.x86_64.rpm  674 kB/s |  33 kB     00:00    
+(130/242): libcamera-ipa-0.6.0-1.el10.x86_64.rp 844 kB/s | 167 kB     00:00    
+(131/242): libdatrie-devel-0.2.13-11.el10.x86_6 3.1 MB/s | 159 kB     00:00    
+(132/242): libdex-0.8.1-1.el10.x86_64.rpm       1.2 MB/s |  85 kB     00:00    
+(133/242): libepoxy-1.5.10-10.el10.x86_64.rpm   2.5 MB/s | 227 kB     00:00    
+(134/242): libepoxy-devel-1.5.10-10.el10.x86_64 2.2 MB/s | 133 kB     00:00    
+(135/242): libexif-0.6.24-10.el10.x86_64.rpm    9.0 MB/s | 452 kB     00:00    
+(136/242): libffi-devel-3.4.4-10.el10.x86_64.rp 675 kB/s |  29 kB     00:00    
+(137/242): libgexiv2-0.14.3-3.el10.x86_64.rpm   1.8 MB/s | 106 kB     00:00    
+(138/242): libglvnd-1.7.0-7.el10.x86_64.rpm     1.1 MB/s | 116 kB     00:00    
+(139/242): libglvnd-core-devel-1.7.0-7.el10.x86 281 kB/s |  18 kB     00:00    
+(140/242): libglvnd-devel-1.7.0-7.el10.x86_64.r 2.9 MB/s | 163 kB     00:00    
+(141/242): libglvnd-egl-1.7.0-7.el10.x86_64.rpm 704 kB/s |  37 kB     00:00    
+(142/242): libglvnd-glx-1.7.0-7.el10.x86_64.rpm 2.2 MB/s | 132 kB     00:00    
+(143/242): libglvnd-opengl-1.7.0-7.el10.x86_64. 1.1 MB/s |  39 kB     00:00    
+(144/242): libglvnd-gles-1.7.0-7.el10.x86_64.rp 257 kB/s |  31 kB     00:00    
+(145/242): libcamera-0.6.0-1.el10.x86_64.rpm    948 kB/s | 662 kB     00:00    
+(146/242): libgxps-0.3.2-11.el10.x86_64.rpm     1.5 MB/s |  77 kB     00:00    
+(147/242): libgsf-1.14.53-3.el10.x86_64.rpm     3.4 MB/s | 262 kB     00:00    
+(148/242): libiptcdata-1.0.5-20.el10.x86_64.rpm 1.2 MB/s |  62 kB     00:00    
+(149/242): libjpeg-turbo-3.0.2-4.el10.x86_64.rp 5.0 MB/s | 252 kB     00:00    
+(150/242): libjpeg-turbo-devel-3.0.2-4.el10.x86 1.2 MB/s |  98 kB     00:00    
+(151/242): libicu-devel-74.2-5.el10.x86_64.rpm  5.6 MB/s | 966 kB     00:00    
+(152/242): liblc3-1.1.3-1.el10.x86_64.rpm       1.5 MB/s | 104 kB     00:00    
+(153/242): libmount-devel-2.40.2-20.el10.x86_64 555 kB/s |  26 kB     00:00    
+(154/242): liblerc-4.0.0-8.el10.x86_64.rpm      3.4 MB/s | 219 kB     00:00    
+(155/242): libnotify-0.8.6-1.el10.x86_64.rpm    1.0 MB/s |  53 kB     00:00    
+(156/242): libogg-1.3.5-10.el10.x86_64.rpm      701 kB/s |  34 kB     00:00    
+(157/242): libldac-2.0.2.3-17.el10.x86_64.rpm   323 kB/s |  42 kB     00:00    
+(158/242): libosinfo-1.11.0-8.el10.x86_64.rpm   4.9 MB/s | 317 kB     00:00    
+(159/242): libportal-0.9.0-5.el10.x86_64.rpm    1.4 MB/s |  83 kB     00:00    
+(160/242): libpng-devel-1.6.40-12.el10.x86_64.r 2.3 MB/s | 293 kB     00:00    
+(161/242): librsvg2-2.57.1-9.el10.x86_64.rpm     17 MB/s | 1.5 MB     00:00    
+(162/242): libsbc-2.0-7.el10.x86_64.rpm         667 kB/s |  46 kB     00:00    
+(163/242): libsndfile-1.2.2-7.el10.x86_64.rpm   4.3 MB/s | 214 kB     00:00    
+(164/242): libthai-0.1.29-10.el10.x86_64.rpm    4.2 MB/s | 215 kB     00:00    
+(165/242): libthai-devel-0.1.29-10.el10.x86_64. 3.2 MB/s | 151 kB     00:00    
+(166/242): libsoup3-3.8.1-1.el10.x86_64.rpm     2.8 MB/s | 416 kB     00:00    
+(167/242): libtheora-1.1.1-39.el10.x86_64.rpm   955 kB/s | 170 kB     00:00    
+(168/242): libtiff-4.6.0-11.el10.x86_64.rpm     1.3 MB/s | 213 kB     00:00    
+(169/242): libtiff-devel-4.6.0-11.el10.x86_64.r 2.0 MB/s | 260 kB     00:00    
+(170/242): libtool-ltdl-2.4.7-14.el10.x86_64.rp 454 kB/s |  35 kB     00:00    
+(171/242): libvorbis-1.3.7-12.el10.x86_64.rpm   4.4 MB/s | 189 kB     00:00    
+(172/242): libtracker-sparql-3.7.3-4.el10.x86_6 3.5 MB/s | 376 kB     00:00    
+(173/242): libwayland-client-1.25.0-1.el10.x86_ 634 kB/s |  35 kB     00:00    
+(174/242): libwayland-cursor-1.25.0-1.el10.x86_ 389 kB/s |  19 kB     00:00    
+(175/242): libwayland-egl-1.25.0-1.el10.x86_64. 305 kB/s |  12 kB     00:00    
+(176/242): libwayland-server-1.25.0-1.el10.x86_ 874 kB/s |  41 kB     00:00    
+(177/242): libwebp-1.3.2-10.el10.x86_64.rpm     4.0 MB/s | 290 kB     00:00    
+(178/242): libwebp-devel-1.3.2-10.el10.x86_64.r 686 kB/s |  40 kB     00:00    
+(179/242): libxkbcommon-1.7.0-4.el10.x86_64.rpm 2.8 MB/s | 145 kB     00:00    
+(180/242): libxkbcommon-devel-1.7.0-4.el10.x86_ 743 kB/s |  68 kB     00:00    
+(181/242): libxshmfence-1.3.2-5.el10.x86_64.rpm 274 kB/s |  13 kB     00:00    
+(182/242): libxml2-devel-2.12.5-11.el10.x86_64. 5.6 MB/s | 533 kB     00:00    
+(183/242): libzstd-devel-1.5.5-9.el10.x86_64.rp 1.0 MB/s |  52 kB     00:00    
+(184/242): llvm-filesystem-23.1.3-1.el10.x86_64 298 kB/s |  13 kB     00:00    
+(185/242): libxslt-1.1.39-10.el10.x86_64.rpm    1.6 MB/s | 190 kB     00:00    
+(186/242): low-memory-monitor-2.1-12.el10.x86_6 476 kB/s |  35 kB     00:00    
+(187/242): libxcb-devel-1.17.0-3.el10.x86_64.rp 1.3 MB/s | 1.6 MB     00:01    
+(188/242): mesa-filesystem-26.3.1-1.el10.x86_64 233 kB/s |  10 kB     00:00    
+(189/242): mesa-libEGL-26.3.1-1.el10.x86_64.rpm 1.3 MB/s | 138 kB     00:00    
+(190/242): mesa-libGL-26.3.1-1.el10.x86_64.rpm  955 kB/s | 141 kB     00:00    
+(191/242): mesa-libgbm-26.3.1-1.el10.x86_64.rpm 335 kB/s |  16 kB     00:00    
+(192/242): mpg123-libs-1.32.9-1.el10.x86_64.rpm 5.8 MB/s | 353 kB     00:00    
+(193/242): nspr-4.39.0-7.el10.x86_64.rpm        2.2 MB/s | 134 kB     00:00    
+(194/242): nss-3.124.0-7.el10.x86_64.rpm        7.6 MB/s | 743 kB     00:00    
+(195/242): mesa-dri-drivers-26.3.1-1.el10.x86_6 8.4 MB/s |  12 MB     00:01    
+(196/242): nss-softokn-3.124.0-7.el10.x86_64.rp 4.9 MB/s | 417 kB     00:00    
+(197/242): nss-softokn-freebl-3.124.0-7.el10.x8 3.3 MB/s | 394 kB     00:00    
+(198/242): llvm-libs-23.1.3-1.el10.x86_64.rpm    35 MB/s |  59 MB     00:01    
+(199/242): nss-util-3.124.0-7.el10.x86_64.rpm   858 kB/s |  85 kB     00:00    
+(200/242): nss-sysinit-3.124.0-7.el10.x86_64.rp 109 kB/s |  18 kB     00:00    
+(201/242): opus-1.4-6.el10.x86_64.rpm           4.3 MB/s | 211 kB     00:00    
+(202/242): orc-0.4.39-2.el10.x86_64.rpm         4.8 MB/s | 229 kB     00:00    
+(203/242): openjpeg2-2.5.2-5.el10.x86_64.rpm    2.4 MB/s | 188 kB     00:00    
+(204/242): osinfo-db-tools-1.11.0-8.el10.x86_64 1.7 MB/s |  74 kB     00:00    
+(205/242): osinfo-db-20260812-1.el10.noarch.rpm 7.8 MB/s | 588 kB     00:00    
+(206/242): pango-1.54.0-4.el10.x86_64.rpm       6.7 MB/s | 356 kB     00:00    
+(207/242): pango-devel-1.54.0-4.el10.x86_64.rpm 2.8 MB/s | 159 kB     00:00    
+(208/242): pipewire-alsa-1.6.9-1.el10.x86_64.rp 1.1 MB/s |  60 kB     00:00    
+(209/242): pipewire-1.6.9-1.el10.x86_64.rpm     2.0 MB/s | 138 kB     00:00    
+(210/242): pipewire-jack-audio-connection-kit-1 151 kB/s | 8.3 kB     00:00    
+(211/242): pipewire-plugin-libcamera-1.6.9-1.el 1.1 MB/s |  71 kB     00:00    
+(212/242): pipewire-jack-audio-connection-kit-l 1.3 MB/s | 146 kB     00:00    
+(213/242): pipewire-libs-1.6.9-1.el10.x86_64.rp  20 MB/s | 2.7 MB     00:00    
+(214/242): pixman-0.43.4-2.el10.x86_64.rpm      5.6 MB/s | 286 kB     00:00    
+(215/242): pipewire-pulseaudio-1.6.9-1.el10.x86 3.3 MB/s | 216 kB     00:00    
+(216/242): poppler-data-0.4.11-9.el10.noarch.rp  30 MB/s | 2.0 MB     00:00    
+(217/242): pixman-devel-0.43.4-2.el10.x86_64.rp 161 kB/s |  18 kB     00:00    
+(218/242): pulseaudio-libs-17.0-6.el10.x86_64.r  11 MB/s | 706 kB     00:00    
+(219/242): poppler-glib-24.02.0-10.el10.x86_64. 1.8 MB/s | 190 kB     00:00    
+(220/242): poppler-24.02.0-10.el10.x86_64.rpm   5.9 MB/s | 1.2 MB     00:00    
+(221/242): redhat-display-fonts-4.1.0-1.el10.no  12 MB/s | 557 kB     00:00    
+(222/242): rsvg-pixbuf-loader-2.57.1-9.el10.x86 508 kB/s |  16 kB     00:00    
+(223/242): rtkit-0.11-68.el10.x86_64.rpm        1.4 MB/s |  57 kB     00:00    
+(224/242): redhat-text-fonts-4.1.0-1.el10.noarc 3.5 MB/s | 485 kB     00:00    
+(225/242): sysprof-capture-devel-47.2-1.el10.x8 1.3 MB/s |  56 kB     00:00    
+(226/242): sound-theme-freedesktop-0.8-23.el10. 3.0 MB/s | 383 kB     00:00    
+(227/242): spirv-tools-libs-2026.1-1.el10.x86_6 9.8 MB/s | 1.7 MB     00:00    
+(228/242): tracker-miners-3.7.4-1.el10.x86_64.r  16 MB/s | 982 kB     00:00    
+(229/242): wayland-devel-1.25.0-1.el10.x86_64.r 3.4 MB/s | 156 kB     00:00    
+(230/242): upower-libs-1.90.10-2.el10.x86_64.rp 1.2 MB/s |  60 kB     00:00    
+(231/242): wireplumber-0.5.18-2.el10.x86_64.rpm 3.4 MB/s | 145 kB     00:00    
+(232/242): wireplumber-libs-0.5.18-2.el10.x86_6  12 MB/s | 479 kB     00:00    
+(233/242): webrtc-audio-processing-1.3-5.el10.x 4.6 MB/s | 527 kB     00:00    
+(234/242): tracker-3.7.3-4.el10.x86_64.rpm      2.8 MB/s | 644 kB     00:00    
+(235/242): xdg-desktop-portal-1.20.0-3.el10.x86  15 MB/s | 532 kB     00:00    
+(236/242): xdg-desktop-portal-gtk-1.15.3-1.el10 2.6 MB/s | 145 kB     00:00    
+(237/242): xorg-x11-proto-devel-2024.1-3.el10.n 6.0 MB/s | 311 kB     00:00    
+(238/242): xkeyboard-config-2.41-3.el10.noarch.  16 MB/s | 1.0 MB     00:00    
+(239/242): zlib-ng-compat-devel-2.2.3-3.el10.x8 1.1 MB/s |  36 kB     00:00    
+(240/242): xprop-1.2.7-3.el10.x86_64.rpm        707 kB/s |  36 kB     00:00    
+(241/242): xz-devel-5.6.2-4.el10.x86_64.rpm     1.3 MB/s |  64 kB     00:00    
+(242/242): gi-docgen-fonts-2025.5-1.el10_2.noar  25 kB/s | 8.1 kB     00:00    
+--------------------------------------------------------------------------------
+Total                                            17 MB/s | 168 MB     00:09     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : xorg-x11-proto-devel-2024.1-3.el10.noarch            1/242 
+  Installing       : libXext-1.3.6-3.el10.x86_64                          2/242 
+  Installing       : libjpeg-turbo-3.0.2-4.el10.x86_64                    3/242 
+  Installing       : avahi-libs-0.9~rc2-7.el10.x86_64                     4/242 
+  Installing       : nspr-4.39.0-7.el10.x86_64                            5/242 
+  Installing       : libXrender-0.9.11-10.el10.x86_64                     6/242 
+  Installing       : json-glib-1.8.0-5.el10.x86_64                        7/242 
+  Installing       : libXi-1.8.1-10.el10.x86_64                           8/242 
+  Installing       : libwayland-client-1.25.0-1.el10.x86_64               9/242 
+  Installing       : libogg-2:1.3.5-10.el10.x86_64                       10/242 
+  Installing       : libglvnd-1:1.7.0-7.el10.x86_64                      11/242 
+  Installing       : cmake-filesystem-3.31.8-1.el10.x86_64               12/242 
+  Installing       : zlib-ng-compat-devel-2.2.3-3.el10.x86_64            13/242 
+  Installing       : libgpg-error-1.50-2.el10.x86_64                     14/242 
+  Installing       : libpng-devel-2:1.6.40-12.el10.x86_64                15/242 
+  Installing       : libvorbis-1:1.3.7-12.el10.x86_64                    16/242 
+  Installing       : nss-util-3.124.0-7.el10.x86_64                      17/242 
+  Installing       : libXfixes-6.0.1-5.el10.x86_64                       18/242 
+  Installing       : gstreamer1-1.28.8-1.el10.x86_64                     19/242 
+  Installing       : alsa-lib-1.2.16.1-1.el10.x86_64                     20/242 
+  Installing       : libicu-74.2-5.el10.x86_64                           21/242 
+  Installing       : libassuan-2.5.6-6.el10.x86_64                       22/242 
+  Installing       : libwayland-cursor-1.25.0-1.el10.x86_64              23/242 
+  Installing       : avahi-glib-0.9~rc2-7.el10.x86_64                    24/242 
+  Installing       : opus-1.4-6.el10.x86_64                              25/242 
+  Installing       : libwayland-egl-1.25.0-1.el10.x86_64                 26/242 
+  Installing       : libepoxy-1.5.10-10.el10.x86_64                      27/242 
+  Installing       : lcms2-2.16-6.el10.x86_64                            28/242 
+  Installing       : fribidi-1.0.14-4.el10.x86_64                        29/242 
+  Installing       : hwdata-0.379-10.10.el10.noarch                      30/242 
+  Installing       : fribidi-devel-1.0.14-4.el10.x86_64                  31/242 
+  Installing       : libXcursor-1.2.1-9.el10.x86_64                      32/242 
+  Installing       : libXdamage-1.1.6-5.el10.x86_64                      33/242 
+  Installing       : dbus-devel-1:1.14.10-5.el10.x86_64                  34/242 
+  Installing       : libjpeg-turbo-devel-3.0.2-4.el10.x86_64             35/242 
+  Installing       : libXtst-1.2.4-9.el10.x86_64                         36/242 
+  Installing       : libXft-2.3.8-8.el10.x86_64                          37/242 
+  Installing       : libXrandr-1.5.4-5.el10.x86_64                       38/242 
+  Installing       : libXinerama-1.1.5-8.el10.x86_64                     39/242 
+  Installing       : pixman-0.43.4-2.el10.x86_64                         40/242 
+  Installing       : cairo-1.18.2-3.el10.x86_64                          41/242 
+  Installing       : cairo-gobject-1.18.2-3.el10.x86_64                  42/242 
+  Installing       : pixman-devel-0.43.4-2.el10.x86_64                   43/242 
+  Installing       : libwebp-1.3.2-10.el10.x86_64                        44/242 
+  Installing       : libtool-ltdl-2.4.7-14.el10.x86_64                   45/242 
+  Installing       : libffi-devel-3.4.4-10.el10.x86_64                   46/242 
+  Installing       : libdatrie-0.2.13-11.el10.x86_64                     47/242 
+  Installing       : libthai-0.1.29-10.el10.x86_64                       48/242 
+  Installing       : pango-1.54.0-4.el10.x86_64                          49/242 
+  Installing       : libXcomposite-0.4.6-5.el10.x86_64                   50/242 
+  Installing       : shared-mime-info-2.3-8.el10.x86_64                  51/242 
+  Running scriptlet: shared-mime-info-2.3-8.el10.x86_64                  51/242 
+  Installing       : gdk-pixbuf2-2.42.12-5.el10.x86_64                   52/242 
+  Installing       : polkit-libs-125-7.el10.x86_64                       53/242 
+  Installing       : libusb1-1.0.30-1.el10.x86_64                        54/242 
+  Installing       : libtdb-1.4.15-100.el10.x86_64                       55/242 
+  Installing       : libgudev-238-7.el10.x86_64                          56/242 
+  Installing       : gsettings-desktop-schemas-47.1-4.el10.x86_64        57/242 
+  Installing       : gettext-libs-0.22.5-6.el10.x86_64                   58/242 
+  Installing       : fuse3-libs-3.16.2-5.el10.x86_64                     59/242 
+  Installing       : duktape-2.7.0-10.el10.x86_64                        60/242 
+  Running scriptlet: polkit-125-7.el10.x86_64                            61/242 
+  Installing       : polkit-125-7.el10.x86_64                            61/242 
+  Running scriptlet: polkit-125-7.el10.x86_64                            61/242 
+  Installing       : polkit-pkla-compat-0.1-30.el10.x86_64               62/242 
+  Running scriptlet: rtkit-0.11-68.el10.x86_64                           63/242 
+  Installing       : rtkit-0.11-68.el10.x86_64                           63/242 
+  Running scriptlet: rtkit-0.11-68.el10.x86_64                           63/242 
+Created symlink '/etc/systemd/system/graphical.target.wants/rtkit-daemon.service' → '/usr/lib/systemd/system/rtkit-daemon.service'.
+
+  Installing       : libproxy-0.5.5-4.el10.x86_64                        64/242 
+  Installing       : glib-networking-2.80.0-4.el10.x86_64                65/242 
+  Installing       : libsoup3-3.8.1-1.el10.x86_64                        66/242 
+  Installing       : osinfo-db-tools-1.11.0-8.el10.x86_64                67/242 
+  Installing       : libgusb-0.4.9-4.el10.x86_64                         68/242 
+  Installing       : colord-libs-1.4.7-6.el10.x86_64                     69/242 
+  Installing       : gtk-update-icon-cache-3.24.52-1.el10.x86_64         70/242 
+  Installing       : libgsf-1.14.53-3.el10.x86_64                        71/242 
+  Installing       : libnotify-0.8.6-1.el10.x86_64                       72/242 
+  Installing       : librsvg2-2.57.1-9.el10.x86_64                       73/242 
+  Installing       : rsvg-pixbuf-loader-2.57.1-9.el10.x86_64             74/242 
+  Installing       : libdatrie-devel-0.2.13-11.el10.x86_64               75/242 
+  Installing       : libthai-devel-0.1.29-10.el10.x86_64                 76/242 
+  Installing       : libwebp-devel-1.3.2-10.el10.x86_64                  77/242 
+  Installing       : harfbuzz-cairo-8.4.0-6.el10.x86_64                  78/242 
+  Installing       : libpciaccess-0.16-16.el10.x86_64                    79/242 
+  Installing       : libdrm-2.4.134-1.el10.x86_64                        80/242 
+  Installing       : osinfo-db-20260812-1.el10.noarch                    81/242 
+  Installing       : harfbuzz-icu-8.4.0-6.el10.x86_64                    82/242 
+  Installing       : libicu-devel-74.2-5.el10.x86_64                     83/242 
+  Installing       : nss-softokn-freebl-3.124.0-7.el10.x86_64            84/242 
+  Installing       : nss-softokn-3.124.0-7.el10.x86_64                   85/242 
+  Installing       : nss-3.124.0-7.el10.x86_64                           86/242 
+  Running scriptlet: nss-3.124.0-7.el10.x86_64                           86/242 
+  Installing       : nss-sysinit-3.124.0-7.el10.x86_64                   87/242 
+  Installing       : libgcrypt-1.11.0-7.el10.x86_64                      88/242 
+  Installing       : libksba-1.6.7-2.el10.x86_64                         89/242 
+  Installing       : libglvnd-opengl-1:1.7.0-7.el10.x86_64               90/242 
+  Installing       : flac-libs-1.4.3-6.el10.x86_64                       91/242 
+  Installing       : libtheora-1:1.1.1-39.el10.x86_64                    92/242 
+  Installing       : libXv-1.0.12-5.el10.x86_64                          93/242 
+  Installing       : libXxf86vm-1.1.5-8.el10.x86_64                      94/242 
+  Installing       : libXau-devel-1.0.11-8.el10.x86_64                   95/242 
+  Installing       : libxcb-devel-1.17.0-3.el10.x86_64                   96/242 
+  Installing       : libX11-devel-1.8.13-1.el10.x86_64                   97/242 
+  Installing       : libXext-devel-1.3.6-3.el10.x86_64                   98/242 
+  Installing       : libXrender-devel-0.9.11-10.el10.x86_64              99/242 
+  Installing       : libXfixes-devel-6.0.1-5.el10.x86_64                100/242 
+  Installing       : libXi-devel-1.8.1-10.el10.x86_64                   101/242 
+  Installing       : libXtst-devel-1.2.4-9.el10.x86_64                  102/242 
+  Installing       : libXcomposite-devel-0.4.6-5.el10.x86_64            103/242 
+  Installing       : libXcursor-devel-1.2.1-9.el10.x86_64               104/242 
+  Installing       : libXdamage-devel-1.1.6-5.el10.x86_64               105/242 
+  Installing       : libXrandr-devel-1.5.4-5.el10.x86_64                106/242 
+  Installing       : libXinerama-devel-1.1.5-8.el10.x86_64              107/242 
+  Installing       : xz-devel-1:5.6.2-4.el10.x86_64                     108/242 
+  Installing       : libxml2-devel-2.12.5-11.el10.x86_64                109/242 
+  Installing       : xprop-1.2.7-3.el10.x86_64                          110/242 
+  Installing       : at-spi2-core-2.56.1-1.el10.x86_64                  111/242 
+  Installing       : atk-2.56.1-1.el10.x86_64                           112/242 
+  Installing       : at-spi2-atk-2.56.1-1.el10.x86_64                   113/242 
+  Installing       : xkeyboard-config-2.41-3.el10.noarch                114/242 
+  Installing       : libxkbcommon-1.7.0-4.el10.x86_64                   115/242 
+  Installing       : libxkbcommon-devel-1.7.0-4.el10.x86_64             116/242 
+  Installing       : webrtc-audio-processing-1.3-5.el10.x86_64          117/242 
+  Installing       : sysprof-capture-devel-47.2-1.el10.x86_64           118/242 
+  Installing       : spirv-tools-libs-2026.1-1.el10.x86_64              119/242 
+  Installing       : sound-theme-freedesktop-0.8-23.el10.noarch         120/242 
+  Running scriptlet: sound-theme-freedesktop-0.8-23.el10.noarch         120/242 
+  Installing       : redhat-text-fonts-4.1.0-1.el10.noarch              121/242 
+  Installing       : redhat-display-fonts-4.1.0-1.el10.noarch           122/242 
+  Installing       : gi-docgen-fonts-2025.5-1.el10_2.noarch             123/242 
+  Installing       : poppler-data-0.4.11-9.el10.noarch                  124/242 
+  Installing       : orc-0.4.39-2.el10.x86_64                           125/242 
+  Installing       : openjpeg2-2.5.2-5.el10.x86_64                      126/242 
+  Installing       : mpg123-libs-1.32.9-1.el10.x86_64                   127/242 
+  Installing       : mesa-filesystem-26.3.1-1.el10.x86_64               128/242 
+  Installing       : low-memory-monitor-2.1-12.el10.x86_64              129/242 
+  Running scriptlet: low-memory-monitor-2.1-12.el10.x86_64              129/242 
+  Installing       : llvm-filesystem-23.1.3-1.el10.x86_64               130/242 
+  Installing       : llvm-libs-23.1.3-1.el10.x86_64                     131/242 
+  Installing       : libzstd-devel-1.5.5-9.el10.x86_64                  132/242 
+  Installing       : libxslt-1.1.39-10.el10.x86_64                      133/242 
+  Installing       : libosinfo-1.11.0-8.el10.x86_64                     134/242 
+  Installing       : libxshmfence-1.3.2-5.el10.x86_64                   135/242 
+  Installing       : mesa-dri-drivers-26.3.1-1.el10.x86_64              136/242 
+  Installing       : mesa-libgbm-26.3.1-1.el10.x86_64                   137/242 
+  Installing       : libglvnd-egl-1:1.7.0-7.el10.x86_64                 138/242 
+  Installing       : mesa-libEGL-26.3.1-1.el10.x86_64                   139/242 
+  Installing       : libglvnd-gles-1:1.7.0-7.el10.x86_64                140/242 
+  Installing       : libglvnd-glx-1:1.7.0-7.el10.x86_64                 141/242 
+  Installing       : mesa-libGL-26.3.1-1.el10.x86_64                    142/242 
+  Installing       : libwayland-server-1.25.0-1.el10.x86_64             143/242 
+  Installing       : wayland-devel-1.25.0-1.el10.x86_64                 144/242 
+  Installing       : libsbc-2.0-7.el10.x86_64                           145/242 
+  Installing       : libportal-0.9.0-5.el10.x86_64                      146/242 
+  Installing       : liblerc-4.0.0-8.el10.x86_64                        147/242 
+  Installing       : libldac-2.0.2.3-17.el10.x86_64                     148/242 
+  Installing       : liblc3-1.1.3-1.el10.x86_64                         149/242 
+  Installing       : libiptcdata-1.0.5-20.el10.x86_64                   150/242 
+  Installing       : libglvnd-core-devel-1:1.7.0-7.el10.x86_64          151/242 
+  Installing       : libglvnd-devel-1:1.7.0-7.el10.x86_64               152/242 
+  Installing       : libepoxy-devel-1.5.10-10.el10.x86_64               153/242 
+  Installing       : libexif-0.6.24-10.el10.x86_64                      154/242 
+  Installing       : libblkid-devel-2.40.2-20.el10.x86_64               155/242 
+  Installing       : libmount-devel-2.40.2-20.el10.x86_64               156/242 
+  Installing       : libasyncns-0.8-30.el10.x86_64                      157/242 
+  Installing       : lame-libs-3.100-19.el10.x86_64                     158/242 
+  Installing       : jbigkit-libs-2.1-31.el10.x86_64                    159/242 
+  Installing       : libtiff-4.6.0-11.el10.x86_64                       160/242 
+  Installing       : gdk-pixbuf2-modules-2.42.12-5.el10.x86_64          161/242 
+  Installing       : libgxps-0.3.2-11.el10.x86_64                       162/242 
+  Installing       : libtiff-devel-4.6.0-11.el10.x86_64                 163/242 
+  Installing       : iso-codes-4.16.0-6.el10.noarch                     164/242 
+  Installing       : hicolor-icon-theme-0.17-20.el10.noarch             165/242 
+  Installing       : gsm-1.0.22-8.el10.x86_64                           166/242 
+  Installing       : libsndfile-1.2.2-7.el10.x86_64                     167/242 
+  Installing       : pulseaudio-libs-17.0-6.el10.x86_64                 168/242 
+  Installing       : libcanberra-0.30-37.el10.x86_64                    169/242 
+  Running scriptlet: libcanberra-0.30-37.el10.x86_64                    169/242 
+  Installing       : graphite2-devel-1.3.14-17.el10.x86_64              170/242 
+  Installing       : graphene-1.10.6-10.el10.x86_64                     171/242 
+  Installing       : gstreamer1-plugins-base-1.28.8-1.el10.x86_64       172/242 
+  Installing       : giflib-5.2.1-25.el10.x86_64                        173/242 
+  Installing       : fftw-libs-single-3.3.11-1.el10.x86_64              174/242 
+  Installing       : fdk-aac-free-2.0.0-15.el10.x86_64                  175/242 
+  Installing       : exempi-2.6.4-7.el10.x86_64                         176/242 
+  Installing       : dconf-0.40.0-17.el10.x86_64                        177/242 
+  Running scriptlet: dconf-0.40.0-17.el10.x86_64                        177/242 
+  Installing       : bzip2-devel-1.0.8-25.el10.x86_64                   178/242 
+  Installing       : brotli-1.1.0-7.el10.x86_64                         179/242 
+  Installing       : brotli-devel-1.1.0-7.el10.x86_64                   180/242 
+  Installing       : adwaita-cursor-theme-46.0-3.el10.noarch            181/242 
+  Installing       : adwaita-icon-theme-46.0-3.el10.noarch              182/242 
+  Installing       : python3-packaging-24.2-2.el10.noarch               183/242 
+  Installing       : glib2-devel-2.80.4-13.el10.x86_64                  184/242 
+  Installing       : atk-devel-2.56.1-1.el10.x86_64                     185/242 
+  Installing       : at-spi2-core-devel-2.56.1-1.el10.x86_64            186/242 
+  Installing       : at-spi2-atk-devel-2.56.1-1.el10.x86_64             187/242 
+  Installing       : gdk-pixbuf2-devel-2.42.12-5.el10.x86_64            188/242 
+  Installing       : npth-1.6-21.el10.x86_64                            189/242 
+  Installing       : gnupg2-2.4.5-5.el10.x86_64                         190/242 
+  Installing       : gpgme-1.23.2-6.el10.x86_64                         191/242 
+  Installing       : gpgmepp-1.23.2-6.el10.x86_64                       192/242 
+  Installing       : poppler-24.02.0-10.el10.x86_64                     193/242 
+  Installing       : poppler-glib-24.02.0-10.el10.x86_64                194/242 
+  Installing       : linux-firmware-whence-20260812-27.el10.noarch      195/242 
+  Installing       : intel-vsc-firmware-20260812-27.el10.noarch         196/242 
+  Installing       : libcamera-ipa-0.6.0-1.el10.x86_64                  197/242 
+  Installing       : libcamera-0.6.0-1.el10.x86_64                      198/242 
+  Installing       : liburing-2.12-1.el10.x86_64                        199/242 
+  Installing       : libatomic-14.4.1-5.el10.x86_64                     200/242 
+  Installing       : libdex-0.8.1-1.el10.x86_64                         201/242 
+  Installing       : inih-58-3.el10.x86_64                              202/242 
+  Installing       : inih-cpp-58-3.el10.x86_64                          203/242 
+  Installing       : exiv2-0.28.9-1.el10.x86_64                         204/242 
+  Installing       : exiv2-libs-0.28.9-1.el10.x86_64                    205/242 
+  Installing       : libgexiv2-0.14.3-3.el10.x86_64                     206/242 
+  Installing       : gobject-introspection-1.79.1-7.el10.x86_64         207/242 
+  Installing       : upower-libs-1.90.10-2.el10.x86_64                  208/242 
+  Installing       : libtracker-sparql-3.7.3-4.el10.x86_64              209/242 
+  Installing       : tracker-miners-3.7.4-1.el10.x86_64                 210/242 
+  Running scriptlet: tracker-miners-3.7.4-1.el10.x86_64                 210/242 
+  Installing       : tracker-3.7.3-4.el10.x86_64                        211/242 
+  Running scriptlet: tracker-3.7.3-4.el10.x86_64                        211/242 
+  Installing       : gettext-envsubst-0.22.5-6.el10.x86_64              212/242 
+  Installing       : gettext-runtime-0.22.5-6.el10.x86_64               213/242 
+  Installing       : gettext-0.22.5-6.el10.x86_64                       214/242 
+  Installing       : freetype-devel-2.13.2-8.el10.x86_64                215/242 
+  Installing       : fontconfig-devel-2.15.0-7.el10.x86_64              216/242 
+  Installing       : cairo-devel-1.18.2-3.el10.x86_64                   217/242 
+  Installing       : harfbuzz-devel-8.4.0-6.el10.x86_64                 218/242 
+  Installing       : cairo-gobject-devel-1.18.2-3.el10.x86_64           219/242 
+  Installing       : libXft-devel-2.3.8-8.el10.x86_64                   220/242 
+  Installing       : pango-devel-1.54.0-4.el10.x86_64                   221/242 
+  Installing       : fuse-common-3.16.2-5.el10.x86_64                   222/242 
+  Installing       : fuse3-3.16.2-5.el10.x86_64                         223/242 
+  Installing       : cups-filesystem-1:2.4.10-19.el10.noarch            224/242 
+  Installing       : cups-libs-1:2.4.10-19.el10.x86_64                  225/242 
+  Installing       : bluez-libs-5.88-1.el10.x86_64                      226/242 
+  Installing       : pipewire-plugin-libcamera-1.6.9-1.el10.x86_64      227/242 
+  Installing       : pipewire-1.6.9-1.el10.x86_64                       228/242 
+  Running scriptlet: pipewire-1.6.9-1.el10.x86_64                       228/242 
+Created symlink '/etc/systemd/user/sockets.target.wants/pipewire.socket' → '/usr/lib/systemd/user/pipewire.socket'.
+
+  Installing       : pipewire-libs-1.6.9-1.el10.x86_64                  229/242 
+  Installing       : wireplumber-0.5.18-2.el10.x86_64                   230/242 
+  Installing       : wireplumber-libs-0.5.18-2.el10.x86_64              231/242 
+  Installing       : pipewire-jack-audio-connection-kit-1.6.9-1.el10.   232/242 
+  Installing       : pipewire-jack-audio-connection-kit-libs-1.6.9-1.   233/242 
+  Installing       : ModemManager-glib-1.22.0-7.el10.x86_64             234/242 
+  Running scriptlet: geoclue2-2.7.2-1.el10.x86_64                       235/242 
+  Installing       : geoclue2-2.7.2-1.el10.x86_64                       235/242 
+  Running scriptlet: geoclue2-2.7.2-1.el10.x86_64                       235/242 
+  Installing       : xdg-desktop-portal-1.20.0-3.el10.x86_64            236/242 
+  Running scriptlet: xdg-desktop-portal-1.20.0-3.el10.x86_64            236/242 
+  Installing       : libcanberra-gtk3-0.30-37.el10.x86_64               237/242 
+  Installing       : gtk3-3.24.52-1.el10.x86_64                         238/242 
+  Installing       : xdg-desktop-portal-gtk-1.15.3-1.el10.x86_64        239/242 
+  Running scriptlet: xdg-desktop-portal-gtk-1.15.3-1.el10.x86_64        239/242 
+  Installing       : gtk3-devel-3.24.52-1.el10.x86_64                   240/242 
+  Installing       : pipewire-alsa-1.6.9-1.el10.x86_64                  241/242 
+  Installing       : pipewire-pulseaudio-1.6.9-1.el10.x86_64            242/242 
+  Running scriptlet: pipewire-pulseaudio-1.6.9-1.el10.x86_64            242/242 
+Created symlink '/etc/systemd/user/sockets.target.wants/pipewire-pulse.socket' → '/usr/lib/systemd/user/pipewire-pulse.socket'.
+
+  Running scriptlet: dconf-0.40.0-17.el10.x86_64                        242/242 
+  Running scriptlet: wireplumber-0.5.18-2.el10.x86_64                   242/242 
+Created symlink '/etc/systemd/user/pipewire-session-manager.service' → '/usr/lib/systemd/user/wireplumber.service'.
+Created symlink '/etc/systemd/user/pipewire.service.wants/wireplumber.service' → '/usr/lib/systemd/user/wireplumber.service'.
+
+  Running scriptlet: pipewire-pulseaudio-1.6.9-1.el10.x86_64            242/242 
+Creating group 'pipewire' with GID 996.
+Creating user 'pipewire' (PipeWire System Daemon) with UID 996 and GID 996.
+
+
+Installed:
+  ModemManager-glib-1.22.0-7.el10.x86_64                                        
+  adwaita-cursor-theme-46.0-3.el10.noarch                                       
+  adwaita-icon-theme-46.0-3.el10.noarch                                         
+  alsa-lib-1.2.16.1-1.el10.x86_64                                               
+  at-spi2-atk-2.56.1-1.el10.x86_64                                              
+  at-spi2-atk-devel-2.56.1-1.el10.x86_64                                        
+  at-spi2-core-2.56.1-1.el10.x86_64                                             
+  at-spi2-core-devel-2.56.1-1.el10.x86_64                                       
+  atk-2.56.1-1.el10.x86_64                                                      
+  atk-devel-2.56.1-1.el10.x86_64                                                
+  avahi-glib-0.9~rc2-7.el10.x86_64                                              
+  avahi-libs-0.9~rc2-7.el10.x86_64                                              
+  bluez-libs-5.88-1.el10.x86_64                                                 
+  brotli-1.1.0-7.el10.x86_64                                                    
+  brotli-devel-1.1.0-7.el10.x86_64                                              
+  bzip2-devel-1.0.8-25.el10.x86_64                                              
+  cairo-1.18.2-3.el10.x86_64                                                    
+  cairo-devel-1.18.2-3.el10.x86_64                                              
+  cairo-gobject-1.18.2-3.el10.x86_64                                            
+  cairo-gobject-devel-1.18.2-3.el10.x86_64                                      
+  cmake-filesystem-3.31.8-1.el10.x86_64                                         
+  colord-libs-1.4.7-6.el10.x86_64                                               
+  cups-filesystem-1:2.4.10-19.el10.noarch                                       
+  cups-libs-1:2.4.10-19.el10.x86_64                                             
+  dbus-devel-1:1.14.10-5.el10.x86_64                                            
+  dconf-0.40.0-17.el10.x86_64                                                   
+  duktape-2.7.0-10.el10.x86_64                                                  
+  exempi-2.6.4-7.el10.x86_64                                                    
+  exiv2-0.28.9-1.el10.x86_64                                                    
+  exiv2-libs-0.28.9-1.el10.x86_64                                               
+  fdk-aac-free-2.0.0-15.el10.x86_64                                             
+  fftw-libs-single-3.3.11-1.el10.x86_64                                         
+  flac-libs-1.4.3-6.el10.x86_64                                                 
+  fontconfig-devel-2.15.0-7.el10.x86_64                                         
+  freetype-devel-2.13.2-8.el10.x86_64                                           
+  fribidi-1.0.14-4.el10.x86_64                                                  
+  fribidi-devel-1.0.14-4.el10.x86_64                                            
+  fuse-common-3.16.2-5.el10.x86_64                                              
+  fuse3-3.16.2-5.el10.x86_64                                                    
+  fuse3-libs-3.16.2-5.el10.x86_64                                               
+  gdk-pixbuf2-2.42.12-5.el10.x86_64                                             
+  gdk-pixbuf2-devel-2.42.12-5.el10.x86_64                                       
+  gdk-pixbuf2-modules-2.42.12-5.el10.x86_64                                     
+  geoclue2-2.7.2-1.el10.x86_64                                                  
+  gettext-0.22.5-6.el10.x86_64                                                  
+  gettext-envsubst-0.22.5-6.el10.x86_64                                         
+  gettext-libs-0.22.5-6.el10.x86_64                                             
+  gettext-runtime-0.22.5-6.el10.x86_64                                          
+  gi-docgen-fonts-2025.5-1.el10_2.noarch                                        
+  giflib-5.2.1-25.el10.x86_64                                                   
+  glib-networking-2.80.0-4.el10.x86_64                                          
+  glib2-devel-2.80.4-13.el10.x86_64                                             
+  gnupg2-2.4.5-5.el10.x86_64                                                    
+  gobject-introspection-1.79.1-7.el10.x86_64                                    
+  gpgme-1.23.2-6.el10.x86_64                                                    
+  gpgmepp-1.23.2-6.el10.x86_64                                                  
+  graphene-1.10.6-10.el10.x86_64                                                
+  graphite2-devel-1.3.14-17.el10.x86_64                                         
+  gsettings-desktop-schemas-47.1-4.el10.x86_64                                  
+  gsm-1.0.22-8.el10.x86_64                                                      
+  gstreamer1-1.28.8-1.el10.x86_64                                               
+  gstreamer1-plugins-base-1.28.8-1.el10.x86_64                                  
+  gtk-update-icon-cache-3.24.52-1.el10.x86_64                                   
+  gtk3-3.24.52-1.el10.x86_64                                                    
+  gtk3-devel-3.24.52-1.el10.x86_64                                              
+  harfbuzz-cairo-8.4.0-6.el10.x86_64                                            
+  harfbuzz-devel-8.4.0-6.el10.x86_64                                            
+  harfbuzz-icu-8.4.0-6.el10.x86_64                                              
+  hicolor-icon-theme-0.17-20.el10.noarch                                        
+  hwdata-0.379-10.10.el10.noarch                                                
+  inih-58-3.el10.x86_64                                                         
+  inih-cpp-58-3.el10.x86_64                                                     
+  intel-vsc-firmware-20260812-27.el10.noarch                                    
+  iso-codes-4.16.0-6.el10.noarch                                                
+  jbigkit-libs-2.1-31.el10.x86_64                                               
+  json-glib-1.8.0-5.el10.x86_64                                                 
+  lame-libs-3.100-19.el10.x86_64                                                
+  lcms2-2.16-6.el10.x86_64                                                      
+  libX11-devel-1.8.13-1.el10.x86_64                                             
+  libXau-devel-1.0.11-8.el10.x86_64                                             
+  libXcomposite-0.4.6-5.el10.x86_64                                             
+  libXcomposite-devel-0.4.6-5.el10.x86_64                                       
+  libXcursor-1.2.1-9.el10.x86_64                                                
+  libXcursor-devel-1.2.1-9.el10.x86_64                                          
+  libXdamage-1.1.6-5.el10.x86_64                                                
+  libXdamage-devel-1.1.6-5.el10.x86_64                                          
+  libXext-1.3.6-3.el10.x86_64                                                   
+  libXext-devel-1.3.6-3.el10.x86_64                                             
+  libXfixes-6.0.1-5.el10.x86_64                                                 
+  libXfixes-devel-6.0.1-5.el10.x86_64                                           
+  libXft-2.3.8-8.el10.x86_64                                                    
+  libXft-devel-2.3.8-8.el10.x86_64                                              
+  libXi-1.8.1-10.el10.x86_64                                                    
+  libXi-devel-1.8.1-10.el10.x86_64                                              
+  libXinerama-1.1.5-8.el10.x86_64                                               
+  libXinerama-devel-1.1.5-8.el10.x86_64                                         
+  libXrandr-1.5.4-5.el10.x86_64                                                 
+  libXrandr-devel-1.5.4-5.el10.x86_64                                           
+  libXrender-0.9.11-10.el10.x86_64                                              
+  libXrender-devel-0.9.11-10.el10.x86_64                                        
+  libXtst-1.2.4-9.el10.x86_64                                                   
+  libXtst-devel-1.2.4-9.el10.x86_64                                             
+  libXv-1.0.12-5.el10.x86_64                                                    
+  libXxf86vm-1.1.5-8.el10.x86_64                                                
+  libassuan-2.5.6-6.el10.x86_64                                                 
+  libasyncns-0.8-30.el10.x86_64                                                 
+  libatomic-14.4.1-5.el10.x86_64                                                
+  libblkid-devel-2.40.2-20.el10.x86_64                                          
+  libcamera-0.6.0-1.el10.x86_64                                                 
+  libcamera-ipa-0.6.0-1.el10.x86_64                                             
+  libcanberra-0.30-37.el10.x86_64                                               
+  libcanberra-gtk3-0.30-37.el10.x86_64                                          
+  libdatrie-0.2.13-11.el10.x86_64                                               
+  libdatrie-devel-0.2.13-11.el10.x86_64                                         
+  libdex-0.8.1-1.el10.x86_64                                                    
+  libdrm-2.4.134-1.el10.x86_64                                                  
+  libepoxy-1.5.10-10.el10.x86_64                                                
+  libepoxy-devel-1.5.10-10.el10.x86_64                                          
+  libexif-0.6.24-10.el10.x86_64                                                 
+  libffi-devel-3.4.4-10.el10.x86_64                                             
+  libgcrypt-1.11.0-7.el10.x86_64                                                
+  libgexiv2-0.14.3-3.el10.x86_64                                                
+  libglvnd-1:1.7.0-7.el10.x86_64                                                
+  libglvnd-core-devel-1:1.7.0-7.el10.x86_64                                     
+  libglvnd-devel-1:1.7.0-7.el10.x86_64                                          
+  libglvnd-egl-1:1.7.0-7.el10.x86_64                                            
+  libglvnd-gles-1:1.7.0-7.el10.x86_64                                           
+  libglvnd-glx-1:1.7.0-7.el10.x86_64                                            
+  libglvnd-opengl-1:1.7.0-7.el10.x86_64                                         
+  libgpg-error-1.50-2.el10.x86_64                                               
+  libgsf-1.14.53-3.el10.x86_64                                                  
+  libgudev-238-7.el10.x86_64                                                    
+  libgusb-0.4.9-4.el10.x86_64                                                   
+  libgxps-0.3.2-11.el10.x86_64                                                  
+  libicu-74.2-5.el10.x86_64                                                     
+  libicu-devel-74.2-5.el10.x86_64                                               
+  libiptcdata-1.0.5-20.el10.x86_64                                              
+  libjpeg-turbo-3.0.2-4.el10.x86_64                                             
+  libjpeg-turbo-devel-3.0.2-4.el10.x86_64                                       
+  libksba-1.6.7-2.el10.x86_64                                                   
+  liblc3-1.1.3-1.el10.x86_64                                                    
+  libldac-2.0.2.3-17.el10.x86_64                                                
+  liblerc-4.0.0-8.el10.x86_64                                                   
+  libmount-devel-2.40.2-20.el10.x86_64                                          
+  libnotify-0.8.6-1.el10.x86_64                                                 
+  libogg-2:1.3.5-10.el10.x86_64                                                 
+  libosinfo-1.11.0-8.el10.x86_64                                                
+  libpciaccess-0.16-16.el10.x86_64                                              
+  libpng-devel-2:1.6.40-12.el10.x86_64                                          
+  libportal-0.9.0-5.el10.x86_64                                                 
+  libproxy-0.5.5-4.el10.x86_64                                                  
+  librsvg2-2.57.1-9.el10.x86_64                                                 
+  libsbc-2.0-7.el10.x86_64                                                      
+  libsndfile-1.2.2-7.el10.x86_64                                                
+  libsoup3-3.8.1-1.el10.x86_64                                                  
+  libtdb-1.4.15-100.el10.x86_64                                                 
+  libthai-0.1.29-10.el10.x86_64                                                 
+  libthai-devel-0.1.29-10.el10.x86_64                                           
+  libtheora-1:1.1.1-39.el10.x86_64                                              
+  libtiff-4.6.0-11.el10.x86_64                                                  
+  libtiff-devel-4.6.0-11.el10.x86_64                                            
+  libtool-ltdl-2.4.7-14.el10.x86_64                                             
+  libtracker-sparql-3.7.3-4.el10.x86_64                                         
+  liburing-2.12-1.el10.x86_64                                                   
+  libusb1-1.0.30-1.el10.x86_64                                                  
+  libvorbis-1:1.3.7-12.el10.x86_64                                              
+  libwayland-client-1.25.0-1.el10.x86_64                                        
+  libwayland-cursor-1.25.0-1.el10.x86_64                                        
+  libwayland-egl-1.25.0-1.el10.x86_64                                           
+  libwayland-server-1.25.0-1.el10.x86_64                                        
+  libwebp-1.3.2-10.el10.x86_64                                                  
+  libwebp-devel-1.3.2-10.el10.x86_64                                            
+  libxcb-devel-1.17.0-3.el10.x86_64                                             
+  libxkbcommon-1.7.0-4.el10.x86_64                                              
+  libxkbcommon-devel-1.7.0-4.el10.x86_64                                        
+  libxml2-devel-2.12.5-11.el10.x86_64                                           
+  libxshmfence-1.3.2-5.el10.x86_64                                              
+  libxslt-1.1.39-10.el10.x86_64                                                 
+  libzstd-devel-1.5.5-9.el10.x86_64                                             
+  linux-firmware-whence-20260812-27.el10.noarch                                 
+  llvm-filesystem-23.1.3-1.el10.x86_64                                          
+  llvm-libs-23.1.3-1.el10.x86_64                                                
+  low-memory-monitor-2.1-12.el10.x86_64                                         
+  mesa-dri-drivers-26.3.1-1.el10.x86_64                                         
+  mesa-filesystem-26.3.1-1.el10.x86_64                                          
+  mesa-libEGL-26.3.1-1.el10.x86_64                                              
+  mesa-libGL-26.3.1-1.el10.x86_64                                               
+  mesa-libgbm-26.3.1-1.el10.x86_64                                              
+  mpg123-libs-1.32.9-1.el10.x86_64                                              
+  npth-1.6-21.el10.x86_64                                                       
+  nspr-4.39.0-7.el10.x86_64                                                     
+  nss-3.124.0-7.el10.x86_64                                                     
+  nss-softokn-3.124.0-7.el10.x86_64                                             
+  nss-softokn-freebl-3.124.0-7.el10.x86_64                                      
+  nss-sysinit-3.124.0-7.el10.x86_64                                             
+  nss-util-3.124.0-7.el10.x86_64                                                
+  openjpeg2-2.5.2-5.el10.x86_64                                                 
+  opus-1.4-6.el10.x86_64                                                        
+  orc-0.4.39-2.el10.x86_64                                                      
+  osinfo-db-20260812-1.el10.noarch                                              
+  osinfo-db-tools-1.11.0-8.el10.x86_64                                          
+  pango-1.54.0-4.el10.x86_64                                                    
+  pango-devel-1.54.0-4.el10.x86_64                                              
+  pipewire-1.6.9-1.el10.x86_64                                                  
+  pipewire-alsa-1.6.9-1.el10.x86_64                                             
+  pipewire-jack-audio-connection-kit-1.6.9-1.el10.x86_64                        
+  pipewire-jack-audio-connection-kit-libs-1.6.9-1.el10.x86_64                   
+  pipewire-libs-1.6.9-1.el10.x86_64                                             
+  pipewire-plugin-libcamera-1.6.9-1.el10.x86_64                                 
+  pipewire-pulseaudio-1.6.9-1.el10.x86_64                                       
+  pixman-0.43.4-2.el10.x86_64                                                   
+  pixman-devel-0.43.4-2.el10.x86_64                                             
+  polkit-125-7.el10.x86_64                                                      
+  polkit-libs-125-7.el10.x86_64                                                 
+  polkit-pkla-compat-0.1-30.el10.x86_64                                         
+  poppler-24.02.0-10.el10.x86_64                                                
+  poppler-data-0.4.11-9.el10.noarch                                             
+  poppler-glib-24.02.0-10.el10.x86_64                                           
+  pulseaudio-libs-17.0-6.el10.x86_64                                            
+  python3-packaging-24.2-2.el10.noarch                                          
+  redhat-display-fonts-4.1.0-1.el10.noarch                                      
+  redhat-text-fonts-4.1.0-1.el10.noarch                                         
+  rsvg-pixbuf-loader-2.57.1-9.el10.x86_64                                       
+  rtkit-0.11-68.el10.x86_64                                                     
+  shared-mime-info-2.3-8.el10.x86_64                                            
+  sound-theme-freedesktop-0.8-23.el10.noarch                                    
+  spirv-tools-libs-2026.1-1.el10.x86_64                                         
+  sysprof-capture-devel-47.2-1.el10.x86_64                                      
+  tracker-3.7.3-4.el10.x86_64                                                   
+  tracker-miners-3.7.4-1.el10.x86_64                                            
+  upower-libs-1.90.10-2.el10.x86_64                                             
+  wayland-devel-1.25.0-1.el10.x86_64                                            
+  webrtc-audio-processing-1.3-5.el10.x86_64                                     
+  wireplumber-0.5.18-2.el10.x86_64                                              
+  wireplumber-libs-0.5.18-2.el10.x86_64                                         
+  xdg-desktop-portal-1.20.0-3.el10.x86_64                                       
+  xdg-desktop-portal-gtk-1.15.3-1.el10.x86_64                                   
+  xkeyboard-config-2.41-3.el10.noarch                                           
+  xorg-x11-proto-devel-2024.1-3.el10.noarch                                     
+  xprop-1.2.7-3.el10.x86_64                                                     
+  xz-devel-1:5.6.2-4.el10.x86_64                                                
+  zlib-ng-compat-devel-2.2.3-3.el10.x86_64                                      
+
+Complete!
+Note: Deploying gtkada=26.0.0...
+
+#=#=#                                                                          
+##O#-#                                                                         
+##O=#  #                                                                       
+#=#=-#  #                                                                      
+ #=#=-#   #                                                                    
+  #=#=- #   #                                                                  
+   #=#=- #   #                                                                 
+    #=O#-  #   #                                                               
+     #=O#-   #   #                                                             
+      #=O=#   #    #                                                           
+       -#O=-#   #     #                                                        
+
+aicwl=3.24.1 successfully retrieved.
+Dependencies were solved as follows:
+
+   +  gtkada     26.0.0  (new)
+   +b libgtk3    3.24.52 (new,indirect,system package)
+   +b make       4.4.1   (new,indirect,system package)
+   +b pkg_config 2.1.0   (new,indirect,executable in path)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Running post-fetch actions for gtkada=26.0.0...
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... x86_64-pc-linux-gnu
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking for gprbuild... /root/.local/share/alire/toolchains/gprbuild_26.0.1_e3f27f25/bin/gprbuild
+checking for gprinstall... /root/.local/share/alire/toolchains/gprbuild_26.0.1_e3f27f25/bin/gprinstall
+checking that your gnat compiler works with a simple example... yes
+checking whether NLS is requested... yes
+checking for gettext in libc... yes
+checking for GTK... yes
+checking for pkg-config... (cached) /usr/bin/pkg-config
+checking pkg-config is at least version 0.16... yes
+checking for GTK+ - version >= 3.24.24... yes (version 3.24.52)
+checking for GMODULE... yes
+checking for FONTCONFIG... yes
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating gtkada_shared.gpr
+config.status: creating po/Makefile
+config.status: creating docs/gtkada_rm/html/static/index.html
+configure: --------- Summary for Gtkada 18.0w -----------------
+configure:   Shared libraries:       yes (default: static)
+configure: --------------------------------------------
+gnatprep -DGETTEXT_INTL=False -DHAVE_GETTEXT=True src/gtkada-intl.gpb src/gtkada-intl.adb
+Note: Building aicwl=3.24.1/sources/aicwl.gpr (1/2)...
+Setup
+   [mkdir]        object directory for project GtkAda
+   [mkdir]        library directory for project GtkAda
+Compile
+   [Ada]          strings_edit-utf8-windows_1253.adb
+   [Ada]          strings_edit-lexicographical_order.adb
+   [Ada]          strings_edit-floats.ads
+   [Ada]          strings_edit-integer_edit.adb
+   [Ada]          strings_edit-streams-integers_32.ads
+   [Ada]          strings_edit-chacha20-aead.adb
+   [Ada]          strings_edit-utf8-macos_roman.adb
+   [Ada]          strings_edit-utf8-mapping.adb
+   [Ada]          strings_edit-streams-naturals.ads
+   [Ada]          strings_edit-generic_scale.adb
+   [Ada]          strings_edit-streams-generic_unsigned.adb
+   [Ada]          strings_edit-integers-superscript.ads
+   [Ada]          strings_edit-utf8-itu_t61.adb
+   [Ada]          strings_edit-base64.adb
+   [Ada]          strings_edit-utf8-iso_8859_8.adb
+   [Ada]          strings_edit-quoted.adb
+   [Ada]          strings_edit-utf8-iso_8859_5.adb
+   [Ada]          strings_edit-utf8-windows_1252.adb
+   [Ada]          strings_edit-long_floats.ads
+   [Ada]          strings_edit-chacha20-poly1305.adb
+   [Ada]          strings_edit-streams.adb
+   [Ada]          strings_edit-utf8-koi8.adb
+   [Ada]          strings_edit-utf8-iso_8859_9.adb
+   [Ada]          strings_edit-utf8-iso_8859_10.adb
+strings_edit-chacha20-poly1305.adb:278:07: warning: variable "Carry" is not referenced [-gnatwu]
+   [Ada]          strings_edit-utf8-integer_edit.adb
+   [Ada]          strings_edit-utf8-maps.adb
+   [Ada]          strings_edit-utf8-superscript.adb
+   [Ada]          strings_edit.adb
+   [Ada]          strings_edit-utf8-wildcards-case_insensitive.adb
+   [Ada]          strings_edit-utf8-windows_1258.adb
+   [Ada]          strings_edit-utf8-wildcards.adb
+   [Ada]          strings_edit-roman_edit.adb
+   [Ada]          strings_edit-utf8-blocks.ads
+   [Ada]          strings_edit-utf8-superscript-integer_edit.ads
+   [Ada]          strings_edit-streams-generic_integer.adb
+   [Ada]          strings_edit-float_edit.adb
+   [Ada]          strings_edit-iso_8601.adb
+strings_edit-float_edit.adb:264:18: warning: Numeric_Error is an obsolescent feature (RM J.6(1)) [-gnatwj]
+strings_edit-float_edit.adb:264:18: warning: use Constraint_Error instead [-gnatwj]
+   [Ada]          strings_edit-utf8-categorization.adb
+strings_edit-streams-generic_integer.adb:109:07: warning: variable "Old" is not referenced [-gnatwu]
+   [Ada]          strings_edit-utf8-subscript-integer_edit.ads
+   [Ada]          strings_edit-distinguished_names.adb
+   [Ada]          strings_edit-utf8-subscript.adb
+   [Ada]          strings_edit-utf8-windows_1256.adb
+   [Ada]          strings_edit-streams-unsigneds_64.ads
+   [Ada]          strings_edit-streams-generic_modular.adb
+   [Ada]          strings_edit-utf8.adb
+   [Ada]          strings_edit-fields.adb
+   [Ada]          strings_edit-object_identifiers.adb
+   [Ada]          strings_edit-utf8-windows_1254.adb
+strings_edit-object_identifiers.adb:29:06: warning: unnecessary with of ancestor [-gnatwr]
+   [Ada]          strings_edit-utf8-recoding_streams.adb
+   [Ada]          strings_edit-utf8-handling.adb
+   [Ada]          strings_edit-utf8-windows_1257.adb
+   [Ada]          strings_edit-utf8-windows_1255.adb
+   [Ada]          strings_edit-integers-subscript.ads
+   [Ada]          strings_edit-utf8-iso_8859_2.adb
+   [Ada]          strings_edit-streams-unsigneds_32.ads
+   [Ada]          strings_edit-utf8-windows_1251.adb
+strings_edit-distinguished_names.adb:31:06: warning: unnecessary with of ancestor [-gnatwr]
+   [Ada]          strings_edit-streams-integers.ads
+   [Ada]          strings_edit-utf8-maps-constants.ads
+   [Ada]          strings_edit-utf8-iso_8859_4.adb
+   [Ada]          strings_edit-integers.ads
+   [Ada]          strings_edit-chacha20.adb
+   [Ada]          strings_edit-utf8-windows_1250.adb
+   [Ada]          strings_edit-streams-integers_64.ads
+   [Ada]          strings_edit-utf8-iso_8859_7.adb
+   [Ada]          strings_edit-utf8-iso_8859_6.adb
+   [Ada]          strings_edit-utf8-radix50.adb
+   [Ada]          strings_edit-utf8-iso_8859_3.adb
+strings_edit-chacha20.adb:281:07: warning: renamed variable "Count" is not referenced [-gnatwu]
+strings_edit-chacha20.adb:305:07: warning: renamed variable "Count" is not referenced [-gnatwu]
+strings_edit-chacha20.adb:333:07: warning: renamed variable "Count" is not referenced [-gnatwu]
+strings_edit-chacha20.adb:361:07: warning: renamed variable "Count" is not referenced [-gnatwu]
+strings_edit-chacha20.adb:389:07: warning: renamed variable "Count" is not referenced [-gnatwu]
+strings_edit-chacha20.adb:405:07: warning: renamed variable "Count" is not referenced [-gnatwu]
+   [Ada]          rsvg.ads
+   [Ada]          rsvg-handle.adb
+   [Ada]          gtkada-types.adb
+   [Ada]          pango-cairo.adb
+   [Ada]          gtk.ads
+   [Ada]          gdk-property.adb
+   [Ada]          gdk-rectangle.adb
+   [Ada]          gtk-bindings.adb
+   [Ada]          gdk-keyval.adb
+   [Ada]          gtkada-style.adb
+   [Ada]          glib-module.adb
+   [Ada]          gtkada-canvas_view-views.adb
+   [Ada]          gdk-pixbuf.adb
+   [Ada]          gdk-window_attr.adb
+   [Ada]          gdk-color.adb
+   [Ada]          cairo-scaled_font.ads
+   [Ada]          glib-xml.adb
+   [Ada]          gtkada-canvas_view-links.adb
+   [Ada]          gdk-main.adb
+gtkada-canvas_view.ads:592:32: error: implicit conversion of anonymous access parameter not allowed
+gtkada-canvas_view.ads:2030:32: error: implicit conversion of anonymous access parameter not allowed
+gtkada-canvas_view.ads:592:32: error: implicit conversion of anonymous access parameter not allowed
+gtkada-canvas_view.ads:2030:32: error: implicit conversion of anonymous access parameter not allowed
+
+   compilation of gtkada-canvas_view-links.adb failed
+   compilation of gtkada-canvas_view-views.adb failed
+
+gprbuild: *** compilation phase failed
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/home/runner/work/alire-crates-ci/alire-crates-ci/test/e9bc9447-53a1-4f37-9764-689c7b8a8f39/aicwl_3.24.1_73939c9e/sources/aicwl.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/home/runner/work/alire-crates-ci/alire-crates-ci/test/e9bc9447-53a1-4f37-9764-689c7b8a8f39/aicwl_3.24.1_73939c9e/sources/aicwl.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: ALIRE.CHECKED_ERROR
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "/home/runner/work/alire-crates-ci/alire-crates-ci/test/e9bc9447-53a1-4f37-9764-689c7b8a8f39/aicwl_3.24.1_73939c9e/sources/aicwl.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+[/usr/bin/alr]
+0xe75bc6 Alire.Raise_Checked_Error at alire.adb:284
+0xac1a54 Alire.Os_Lib.Subprocess.Checked_Spawn at alire-os_lib-subprocess.adb:111
+0xd40276 Alire.Spawn.Command at alire-spawn.adb:22
+0xd412ee Alire.Spawn.Gprbuild at alire-spawn.adb:68
+0xc748cb Alire.Roots.Build at alire-roots.adb:189
+0xc7301a Alire.Roots.Build at alire-roots.adb:255
+0xc9832b Alire.Roots.Traverse at alire-roots.adb:2143
+0xcfee85 Alire.Solutions.Traverse.Visit at alire-solutions.adb:1472
+0xcfdfcc Alire.Solutions.Traverse at alire-solutions.adb:1555
+0xc9841e Alire.Roots.Traverse at alire-roots.adb:2147
+0xc984dd Alire.Roots.Traverse at alire-roots.adb:2127
+0xc7359b Alire.Roots.Build at alire-roots.adb:286
+0xc736d7 Alire.Roots.Build at alire-roots.adb:114
+0x49aa0d Alr.Commands.Build.Execute at alr-commands-build.adb:145
+0x49a36d Alr.Commands.Build.Execute at alr-commands-build.adb:113
+0x49a51f Alr.Commands.Build.Execute at alr-commands-build.adb:54
+0x53bbcc Alr.Commands.Sub_Cmd.Execute at clic-subcommand-instance.adb:749
+0x5472be Alr.Commands.Execute at alr-commands.adb:632
+0x43d48a Alr.Main at alr-main.adb:13
+0x4403a3 Main at b__alr-main.adb:2445
+[/lib64/libc.so.6]
+0x76b864b0958c
+0x76b864b09647
+[/usr/bin/alr]
+0x43d323 _start at ???
+0xfffffffffffffffe
+
+stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+stderr: alire-roots.adb:202
+stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+[/usr/bin/alr]
+0xc74cc7 Alire.Roots.Build at alire-roots.adb:202
+0xc7301a Alire.Roots.Build at alire-roots.adb:255
+0xc9832b Alire.Roots.Traverse at alire-roots.adb:2143
+0xcfee85 Alire.Solutions.Traverse.Visit at alire-solutions.adb:1472
+0xcfdfcc Alire.Solutions.Traverse at alire-solutions.adb:1555
+0xc9841e Alire.Roots.Traverse at alire-roots.adb:2147
+0xc984dd Alire.Roots.Traverse at alire-roots.adb:2127
+0xc7359b Alire.Roots.Build at alire-roots.adb:286
+0xc736d7 Alire.Roots.Build at alire-roots.adb:114
+0x49aa0d Alr.Commands.Build.Execute at alr-commands-build.adb:145
+0x49a36d Alr.Commands.Build.Execute at alr-commands-build.adb:113
+0x49a51f Alr.Commands.Build.Execute at alr-commands-build.adb:54
+0x53bbcc Alr.Commands.Sub_Cmd.Execute at clic-subcommand-instance.adb:749
+0x5472be Alr.Commands.Execute at alr-commands.adb:632
+0x43d48a Alr.Main at alr-main.adb:13
+0x4403a3 Main at b__alr-main.adb:2445
+[/lib64/libc.so.6]
+0x76b864b0958c
+0x76b864b09647
+[/usr/bin/alr]
+0x43d323 _start at ???
+0xfffffffffffffffe
+
+ERROR: Compilation failed.

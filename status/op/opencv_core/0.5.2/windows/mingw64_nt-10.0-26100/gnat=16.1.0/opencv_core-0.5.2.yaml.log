@@ -1,0 +1,41 @@
+Test ran at 2026-12-16 01:06:12.588774+00:00
+
+SOLUTION:
+opencv_core=0.5.2: Thick Ada binding to OpenCV Core Library
+Origin: commit aa8a378ab614e9a5fc4f43765cd3ff1bbcf6a44d from https://github.com/zackboll/opencv_core_ada.git
+Properties:
+   Pre_Build run: sh scripts/configure_opencv.sh (from ${CRATE_ROOT}/.)
+   Test run: alr -n build (from ${CRATE_ROOT}/.)
+   Test run: alr run (from ${CRATE_ROOT}/tests)
+   Author: Zack Boll
+   Description: Thick Ada binding to OpenCV Core Library
+   case Distribution is
+      when Msys2 => Environment: PATH=${CRATE_ROOT}/lib:${PATH}
+   License: Apache-2.0
+   Maintainer: Zack Boll <zackboll@gmail.com>
+   Maintainers_Logins: zackboll
+   Name: opencv_core
+   Tag: opencv
+   Tag: computer-vision
+   Tag: binding
+   Tag: ada
+   Version: 0.5.2
+   Website: https://github.com/zackboll/opencv_core_ada
+Dependencies (direct):
+   case OS is
+      when Windows => mingw_w64_gcc*
+   opencv*
+   pkg_config*
+Dependencies (solution):
+   mingw_w64_gcc=16.2.0
+   pkg_config=1.0.0
+Dependencies (missing):
+   opencv* (direct,hinted)
+Dependencies (graph):
+   opencv_core=0.5.2 --> mingw_w64_gcc=16.2.0 (*)
+   opencv_core=0.5.2 --> opencv*
+   opencv_core=0.5.2 --> pkg_config=1.0.0 (*)
+Dependencies cannot be met
+
+
+LOG:
