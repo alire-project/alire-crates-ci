@@ -1,0 +1,112 @@
+Test ran at 2026-12-09 01:02:28.662929+00:00
+
+SOLUTION:
+pico_ada_c09_ad_converter=1.9.2: Chapter 9: read the Pico ADC as counts, microvolts and fixed-point volts
+Origin: source archive pico_ada_c09_ad_converter-1.9.2.tgz at https://sourceforge.net/projects/pi-ada-tutorial/files/Alire/pico_ada_c09_ad_converter-1.9.2.tgz with hashes sha256:4146aeecde4abbc57d7624fc786f73f4f398c6d072a8435a5891339ace38fa62, sha512:e9ddfaccd91bc7b31b34c5a161ce99bb267a8766c9c659c2c637cb4506340ae35c379483a549ae513875bb4d34d1fa704b56ec2002b9ad8f0ae6a4ed67860783
+Available when: (case OS is Windows => False, others => True)
+Properties:
+   Author: Martin Krischik <krischik@users.sourceforge.net>
+   Build Switches: 
+   Config set: adacl_embedded {Event_Log_Buffer_Size := 0, Variant := no_tasking}
+   Config set: embedded_rp2040 {Board := rpi_pico, Max_CPUs := 2}
+   Config set: pico_xbsp {Event_Log_Output := none, Variant := tasking}
+   Config set: rp2040_hal {Interrupts := bb_runtimes, Use_Startup := false}
+   Configuration: no modifiers
+   Description: Chapter 9: read the Pico ADC as counts, microvolts and fixed-point volts
+   Executable: sketch_09_1_adc
+   License: GPL-3.0-or-later
+   Long_Description: Chapter 9 - AD Converter
+
+Ada rewrite of the Freenove "AD Converter" lesson for the Raspberry Pi Pico.
+
+The sketch on GP26 (ADC0) prints three representations of the same
+potentiometer on one UART line:
+
+* `RP.ADC.Analog_Value` - the 12-bit code (`0 .. 4095`)
+* `RP.ADC.Microvolts` - that code scaled by the HAL with a `Float`
+* `Pico.Analog.Input.Volts` - a 32-bit ordinary fixed-point subtype
+  (`delta 0.1 mV`, `'Small => 2**(-16)`), converted from the count
+  by multiply-first / divide-second
+
+The chapter is the notes I needed before that line made sense:
+
+* **AGND** and **ADC_VREF** are a filtered analogue pair, not a second
+  isolated supply. ADC3 (VSYS/3) and ADC4 (the on-chip temperature
+  sensor) are not available as general inputs.
+* The RP2040 ADC has dead zones at both rails. On my board the floor
+  sits around 19 counts (~15 mV) and the ceiling around 4081. Software
+  clamps those to `Volts'First` and `Volts'Last`.
+* `Free_Running` plus a 2 Hz `Put_Line` leaves stale samples in the
+  FIFO. The sketch uses `One_Shot`.
+* The three columns are three conversions, not three formats of one
+  sample. They may differ by a count or two.
+* `Sketch_09_1_ADC` is `No_Return` under the Jorvik profile. The
+  handler logs on `Ada.Text_IO` and re-raises; the embedded runtime
+  then halts. Fine for a sample you reset with BOOTSEL. SPARK would
+  want an outer loop instead.
+
+Built against `rp2040_hal` / the Pico BSP. Watch the UART with
+CoolTerm (or any 115200 8N1 terminal).
+
+Read the full tutorial at [Chapter 9 - AD Converter: three ways to read a
+voltage](https://pi-ada-tutorial.sourceforge.io/pico_ada_c09_ad_converter), [GNATdoc
+documentation](https://pi-ada-tutorial.sourceforge.io/gnatdoc/pico_doc/), [SourceForge
+repository](https://sourceforge.net/p/pi-ada-tutorial/code/ci/master/tree/pico_ada_c09_ad_converter/)
+
+   Maintainer: Martin Krischik <krischik@users.sourceforge.net>
+   Maintainers_Logins: krischik
+   Name: pico_ada_c09_ad_converter
+   Tag: raspberry
+   Tag: pi
+   Tag: pico
+   Tag: rp2040
+   Tag: tasking
+   Tag: light-tasking
+   Tag: ada2022
+   Tag: embedded
+   Version: 1.9.2
+   Website: https://pi-ada-tutorial.sourceforge.io/pico_ada_c09_ad_converter
+Dependencies (direct):
+   embedded_rp2040^15.4
+   pico_bsp^2.2
+   pico_xbsp^1.9
+   rp2040_hal^2.7.1
+Dependencies (solution):
+   adacl=8.2.2
+   adacl_embedded=8.2.2
+   atomic=1.1.0
+   bbqueue=1.0.0
+   cortex_m=1.1.0
+   embedded_rp2040=15.4.0
+   gnat=15.3.1 (gnat_arm_elf)
+   gnat_arm_elf=15.3.1
+   hal=1.0.0
+   pico_bsp=2.2.0
+   pico_xbsp=1.9.2
+   rp2040_hal=2.7.1
+   usb_embedded=1.0.1
+Dependencies (graph):
+   adacl_embedded=8.2.2            --> adacl=8.2.2 (^8.2)
+   bbqueue=1.0.0                   --> atomic=1.1.0 (^1.0.0)
+   bbqueue=1.0.0                   --> gnat=15.3.1 (gnat_arm_elf) (>=10)
+   cortex_m=1.1.0                  --> gnat_arm_elf=15.3.1 (>=12)
+   cortex_m=1.1.0                  --> hal=1.0.0 (~0.3 | ^1.0.0)
+   embedded_rp2040=15.4.0          --> gnat_arm_elf=15.3.1 (^15)
+   pico_ada_c09_ad_converter=1.9.2 --> embedded_rp2040=15.4.0 (^15.4)
+   pico_ada_c09_ad_converter=1.9.2 --> pico_bsp=2.2.0 (^2.2)
+   pico_ada_c09_ad_converter=1.9.2 --> pico_xbsp=1.9.2 (^1.9)
+   pico_ada_c09_ad_converter=1.9.2 --> rp2040_hal=2.7.1 (^2.7.1)
+   pico_bsp=2.2.0                  --> rp2040_hal=2.7.1 (^2)
+   pico_xbsp=1.9.2                 --> adacl_embedded=8.2.2 (^8.2)
+   pico_xbsp=1.9.2                 --> pico_bsp=2.2.0 (^2.2)
+   pico_xbsp=1.9.2                 --> usb_embedded=1.0.1 (^1.0.0)
+   rp2040_hal=2.7.1                --> atomic=1.1.0 (^1)
+   rp2040_hal=2.7.1                --> cortex_m=1.1.0 (^1)
+   rp2040_hal=2.7.1                --> gnat_arm_elf=15.3.1 (>=14 & /=15.1.2)
+   rp2040_hal=2.7.1                --> hal=1.0.0 (^1)
+   rp2040_hal=2.7.1                --> usb_embedded=1.0.1 (^1)
+   usb_embedded=1.0.1              --> bbqueue=1.0.0 (^1.0.0)
+   usb_embedded=1.0.1              --> hal=1.0.0 (^1.0.0)
+
+
+LOG:

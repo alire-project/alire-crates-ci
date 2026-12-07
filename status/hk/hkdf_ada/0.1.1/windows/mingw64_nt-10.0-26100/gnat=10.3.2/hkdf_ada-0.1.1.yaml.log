@@ -1,0 +1,125 @@
+Test ran at 2026-12-08 00:50:01.096862+00:00
+
+SOLUTION:
+hkdf_ada=0.1.1: SPARK-proved HKDF (RFC 5869) - HKDF_SHA256 proved at Level 2
+Origin: commit 5f9a46d16ead274c46695b413889a6cbd5116bc1 from https://github.com/b-erdem/hkdf_ada.git
+Properties:
+   Author: Baris Erdem
+   Description: SPARK-proved HKDF (RFC 5869) - HKDF_SHA256 proved at Level 2
+   License: Apache-2.0
+   Long_Description: SPARK-proved HKDF (RFC 5869) for Ada 2022, built on `hmac_ada`. The
+HKDF-SHA-256 instantiation is fully proved at SPARK Level 2 (246 checks,
+zero `pragma Assume`). Uses `System.Storage_Elements.Storage_Array` for
+embedded and constrained-runtime (Light, ZFP) compatibility, no heap
+allocation, `pragma Pure`. A separate generic `HKDF` package provides an
+unproved convenience layer for other HMAC functions.
+
+   Maintainer: Baris Erdem <brserdem@proton.me>
+   Maintainers_Logins: b-erdem
+   Name: hkdf_ada
+   Tag: hkdf
+   Tag: rfc5869
+   Tag: kdf
+   Tag: cryptography
+   Tag: spark
+   Tag: embedded
+   Tag: security
+   Version: 0.1.1
+   Website: https://github.com/b-erdem/hkdf_ada
+Dependencies (direct):
+   hmac_ada~0.2.0
+Dependencies (solution):
+   hmac_ada=0.2.0
+Dependencies (graph):
+   hkdf_ada=0.1.1 --> hmac_ada=0.2.0 (~0.2.0)
+
+
+LOG:
+[alr test] Testing hkdf_ada=0.1.1
+[alr test] Spawning retrieval for remote crate: alr -d -n get hkdf_ada=0.1.1
+Note: Deploying hkdf_ada=0.1.1...
+Note: Deploying hmac_ada=0.2.0...
+
+hkdf_ada=0.1.1 successfully retrieved.
+Dependencies were solved as follows:
+
+   + hmac_ada 0.2.0 (new)
+[alr test] Spawning default test for remote crate: alr -d -n build --release -- -cargs:Ada -gnatwn
+Note: Building hkdf_ada=0.1.1/hkdf_ada.gpr...
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\hmac_ada_0.2.0_6cab7904\0a252060f51dafb8c58b70b5a8b338b6511e6d82317f481f67a1499507c8ff63\obj" created
+"C:\Users\runneradmin\AppData\Local\alire\cache\builds\hmac_ada_0.2.0_6cab7904\0a252060f51dafb8c58b70b5a8b338b6511e6d82317f481f67a1499507c8ff63\lib" created
+"obj" created
+"lib" created
+[Ada Compile]     hmac.adb
+[Ada Compile]     hmac_sha256.adb
+[Ada Compile]     sha256.adb
+[Ada Compile]     hkdf.adb
+gnat1: invalid switch: -gnat2022
+hmac_ada.gpr: error: [Ada Compile] hmac.adb (hmac_ada.gpr) failed with status 1
+gnat1: invalid switch: -gnat2022
+hmac_ada.gpr: error: [Ada Compile] hmac_sha256.adb (hmac_ada.gpr) failed with status 1
+gnat1: invalid switch: -gnat2022
+hmac_ada.gpr: error: [Ada Compile] sha256.adb (hmac_ada.gpr) failed with status 1
+gnat1: invalid switch: -gnat2022
+hkdf_ada.gpr: error: [Ada Compile] hkdf.adb (hkdf_ada.gpr) failed with status 1
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\2c0e0ef1-ef76-4bdd-addd-eb9b565837a9\hkdf_ada_0.1.1_5f9a46d1\hkdf_ada.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+ERROR: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\2c0e0ef1-ef76-4bdd-addd-eb9b565837a9\hkdf_ada_0.1.1_5f9a46d1\hkdf_ada.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: ALIRE.CHECKED_ERROR
+stderr: Command ["gprbuild", "-s", "-j0", "-p", "-P", "D:\a\alire-crates-ci\alire-crates-ci\test\2c0e0ef1-ef76-4bdd-addd-eb9b565837a9\hkdf_ada_0.1.1_5f9a46d1\hkdf_ada.gpr", "-cargs:Ada", "-gnatwn"] exited with code 4
+stderr: raised ALIRE.CHECKED_ERROR : alire-stored-error:1
+[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+0x7ff67482da2a Semantic_Versioning.Basic.Restrictions.First_Index at alire.adb:284
+0x7ff67442595b Semantic_Versioning.Basic.Restrictions.First_Index at alire-os_lib-subprocess.adb:111
+0x7ff6746dcba1 Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:22
+0x7ff6746ddd5d Semantic_Versioning.Basic.Restrictions.First_Index at alire-spawn.adb:68
+0x7ff674602d64 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:189
+0x7ff6746011da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+0x7ff67462912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+0x7ff6746982f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+0x7ff674697424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+0x7ff67462922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+0x7ff6746292fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+0x7ff6746017a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+0x7ff674601912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+0x7ff673d73baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+0x7ff673d7341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+0x7ff673d735ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+0x7ff673e25dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+0x7ff673e32b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+0x7ff673d016a0 Alr.Main at alr-main.adb:13
+0x7ff673d05270 Main at b__alr-main.adb:2454
+0x7ff673d0133e __tmainCRTStartup at ???
+0x7ff673d01144 mainCRTStartup at ???
+[C:\Windows\System32\KERNEL32.DLL]
+0x7ffef5bddd35
+[C:\Windows\SYSTEM32\ntdll.dll]
+0x7ffef6eff2ba
+
+stderr: ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED
+stderr: alire-roots.adb:202
+stderr: raised ALIRE.ROOTS.BUILD._WRAPPED_STATEMENTS.BUILD_FAILED : alire-roots.adb:202
+[D:\a\alire-crates-ci\alire-crates-ci\alire_install\bin\alr.exe]
+0x7ff67460313c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:202
+0x7ff6746011da Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:255
+0x7ff67462912d Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2143
+0x7ff6746982f9 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1472
+0x7ff674697424 Semantic_Versioning.Basic.Restrictions.First_Index at alire-solutions.adb:1555
+0x7ff67462922c Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2147
+0x7ff6746292fa Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:2127
+0x7ff6746017a7 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:286
+0x7ff674601912 Semantic_Versioning.Basic.Restrictions.First_Index at alire-roots.adb:114
+0x7ff673d73baa Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:145
+0x7ff673d7341e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:113
+0x7ff673d735ba Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands-build.adb:54
+0x7ff673e25dea Semantic_Versioning.Basic.Restrictions.First_Index at clic-subcommand-instance.adb:749
+0x7ff673e32b0e Semantic_Versioning.Basic.Restrictions.First_Index at alr-commands.adb:632
+0x7ff673d016a0 Alr.Main at alr-main.adb:13
+0x7ff673d05270 Main at b__alr-main.adb:2454
+0x7ff673d0133e __tmainCRTStartup at ???
+0x7ff673d01144 mainCRTStartup at ???
+[C:\Windows\System32\KERNEL32.DLL]
+0x7ffef5bddd35
+[C:\Windows\SYSTEM32\ntdll.dll]
+0x7ffef6eff2ba
+
+ERROR: Compilation failed.
